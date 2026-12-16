@@ -242,7 +242,6 @@
       e: [r[10], r[11], r[12], r[13]] };
   });
   var T0 = G[0].t, T1 = G[G.length - 1].t;
-  var STOP = pdate(D.meta.stop), ART_END = pdate('2004-12-17');
 
   // per-team histories: arrays of {t, r (after), gi, side}
   var H = TEAMS.map(function () { return { hist: [], games: [] }; });
@@ -401,13 +400,6 @@
       var tx = el('text', { x: X(tk.t), y: Hh - Bt + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#888' }, svg); tx.textContent = tk.label;
     });
     var yl = el('text', { transform: 'translate(16,' + ((Tp + Hh - Bt) / 2) + ') rotate(-90)', 'text-anchor': 'middle', 'font-size': 12, fill: '#888' }, svg); yl.textContent = 'Elo';
-    // period markers
-    [[ART_END, 'Article data ends 2004'], [STOP, "Bill's data ends Oct 2022"]].forEach(function (mk) {
-      if (mk[0] > RS.x0 && mk[0] < RS.x1) {
-        el('line', { x1: X(mk[0]), x2: X(mk[0]), y1: Tp, y2: Hh - Bt, stroke: '#bbb', 'stroke-dasharray': '3 4' }, svg);
-        var tx = el('text', { x: X(mk[0]) + 4, y: Tp + 12, 'font-size': 11, fill: '#999' }, svg); tx.textContent = mk[1];
-      }
-    });
     // lines
     var ends = [];
     list.forEach(function (ti, order) {
