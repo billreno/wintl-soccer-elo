@@ -32,6 +32,11 @@
 #wintl-elo .chip button { border: 0; background: transparent; cursor: pointer; font-size: 14px; color: #777; padding: 0 2px; }
 #wintl-elo .chartwrap { position: relative; width: 100%; }
 #wintl-elo svg { display: block; width: 100%; height: auto; touch-action: none; }
+#wintl-elo #rt-tip table.tip-tbl { width: max-content; border-collapse: collapse; font-size: 12px; line-height: 16px; }
+#wintl-elo #rt-tip table.tip-tbl th, #wintl-elo #rt-tip table.tip-tbl td { border: 0; background: none; padding: 1px 0; vertical-align: middle; white-space: nowrap; font-weight: 400; }
+#wintl-elo #rt-tip table.tip-tbl th { font-weight: 600; text-align: left; padding-bottom: 2px; }
+#wintl-elo #rt-tip table.tip-tbl td.sw { padding-right: 2px; }
+#wintl-elo #rt-tip table.tip-tbl td.rk, #wintl-elo #rt-tip table.tip-tbl td.elo { text-align: right; font-variant-numeric: tabular-nums; padding-left: 12px; }
 #wintl-elo .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid rgba(0,0,0,0.18); border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); padding: 6px 9px; font-size: 12px; line-height: 17px; z-index: 5; display: none; max-width: 280px; }
 #wintl-elo table { border-collapse: collapse; width: 100%; font-size: 13px; }
 #wintl-elo th, #wintl-elo td { padding: 6px 6px; border-bottom: 1px solid rgba(0,0,0,0.07); text-align: left; vertical-align: top; }
@@ -177,7 +182,7 @@
       <label class="ctl">From <select id="gm-y1"></select></label>
       <label class="ctl">To <select id="gm-y2"></select></label>
       <label class="ctl">Competition <select id="gm-comp"><option value="">All competitions</option></select></label>
-      <label class="ctl"><input type="checkbox" id="gm-elo"> Biggest Elo swings first</label>
+      <label class="ctl"><input type="checkbox" id="gm-upsets"> Recent upsets</label>
       <button class="btn" id="gm-clear">Clear</button>
       <button class="btn" id="gm-csv">Download CSV</button>
     </div>
@@ -494,11 +499,16 @@
       drawRatings();
       var t = RS.hoverT, rk = rankingAt(t + DAY), list = shownTeams();
       var rows = list.map(function (ti) { return rk.filter(function (o) { return o.ti === ti; })[0]; }).filter(function (o) { return o; }).slice(0, 12);
-      tip.innerHTML = '<b>' + fdate(t) + '</b><br>' + rows.map(function (o) { return '' + swatch(styleOf(o.ti), 24) + '' + esc(TEAMS[o.ti]) + ' · #' + o.rank + ' · ' + r0(o.r); }).join('<br>');
+      tip.innerHTML = '<table class="tip-tbl"><thead><tr><th colspan="4">' + fdate(t) + '</th></tr></thead><tbody>' + rows.map(function (o) { return '<tr><td class="sw">' + swatch(styleOf(o.ti), 24) + '</td><td class="nm">' + esc(TEAMS[o.ti]) + '</td><td class="rk">#' + o.rank + '</td><td class="elo">' + r0(o.r) + '</td></tr>'; }).join('') + '</tbody></table>';
       tip.style.display = 'block';
       var wrap = svg.parentNode.getBoundingClientRect();
-      var left = ev.clientX - wrap.left + 14; if (left + 220 > wrap.width) left = ev.clientX - wrap.left - 230;
-      tip.style.left = left + 'px'; tip.style.top = (ev.clientY - wrap.top + 10) + 'px';
+      // Keep the tooltip inside the chart, flipping to the other side of the pointer near an edge.
+      var cx = ev.clientX - wrap.left, cy = ev.clientY - wrap.top, tw = tip.offsetWidth, th = tip.offsetHeight;
+      var left = cx + 14; if (left + tw > wrap.width) left = cx - 14 - tw;
+      left = Math.max(0, Math.min(left, wrap.width - tw));
+      var top = cy + 10; if (top + th > wrap.height) top = cy - 10 - th;
+      top = Math.max(0, Math.min(top, wrap.height - th));
+      tip.style.left = left + 'px'; tip.style.top = top + 'px';
     });
     svg.addEventListener('pointerleave', function () { RS.hoverT = null; tip.style.display = 'none'; drawRatings(); });
     svg.addEventListener('click', function (ev) {
@@ -596,9 +606,25 @@
       else if (o !== '') { if (String(g.a) !== o && String(g.b) !== o) return false; }
       return true;
     });
-    if ($('gm-elo').checked) list = list.slice().sort(function (x, y) { return Math.abs(y.e[1] - y.e[0]) - Math.abs(x.e[1] - x.e[0]); });
-    else list = list.slice().reverse();
-    return list;
+    if ($('gm-upsets').checked) {
+      var start = T1 - 30 * DAY; // last 30 days, counted back from the latest game date in the data
+      list = list.filter(function (g) { return g.t >= start && isUpset(g); });
+      list.sort(function (x, y) { return Math.abs(y.e[1] - y.e[0]) - Math.abs(x.e[1] - x.e[0]) || y.t - x.t; });
+      return list;
+    }
+    return list.slice().reverse();
+  }
+  // An upset: the lower-rated team won, where ratings are pre-match Elo plus the +50 home advantage on non-neutral games.
+  // A draw counts only if the underdog's expected score was below 0.25.
+  function isUpset(g) {
+    var hs = homeSide(g), HFA = (D.meta && D.meta.hfa) || 50;
+    var ea = g.e[0] + (hs === 1 ? HFA : 0), eb = g.e[2] + (hs === -1 ? HFA : 0);
+    if (ea === eb) return false;
+    var dogA = ea < eb;
+    var weDog = 1 / (1 + Math.pow(10, ((dogA ? eb : ea) - (dogA ? ea : eb)) / 400));
+    var sd = dogA ? g.sa : g.sb, sf = dogA ? g.sb : g.sa;
+    if (sd > sf) return true;
+    return sd === sf && weDog < 0.25;
   }
   function renderGames() {
     GM.list = filteredGames();
@@ -607,13 +633,18 @@
     var html = '<thead><tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>Competition</th></tr></thead><tbody>';
     GM.list.slice(GM.page * GM.size, (GM.page + 1) * GM.size).forEach(function (g) { html += '<tr>' + gamesRowHtml(g) + '</tr>'; });
     $('gm-table').innerHTML = html + '</tbody>';
-    $('gm-count').textContent = GM.list.length.toLocaleString() + ' matches' + ($('gm-elo').checked ? ' · sorted by Elo change' : ' · newest first');
+    var up = $('gm-upsets').checked;
+    if (up) {
+      var from = fdate(T1 - 30 * DAY), to = fdate(T1);
+      $('gm-count').textContent = GM.list.length ? GM.list.length.toLocaleString() + ' recent upset' + (GM.list.length === 1 ? '' : 's') + ' · ' + from + ' to ' + to + ' · biggest Elo swing first'
+        : 'No recent upsets from ' + from + ' to ' + to + (GM.list.length === 0 && ($('gm-team').value || $('gm-opp').value || $('gm-comp').value) ? ' for these filters' : '') + '.';
+    } else $('gm-count').textContent = GM.list.length.toLocaleString() + ' matches · newest first';
     $('gm-page').textContent = 'Page ' + (GM.page + 1) + ' of ' + pages;
   }
-  ['gm-team', 'gm-opp', 'gm-y1', 'gm-y2', 'gm-comp', 'gm-elo'].forEach(function (id) { $(id).addEventListener('change', function () { GM.page = 0; renderGames(); }); });
+  ['gm-team', 'gm-opp', 'gm-y1', 'gm-y2', 'gm-comp', 'gm-upsets'].forEach(function (id) { $(id).addEventListener('change', function () { GM.page = 0; renderGames(); }); });
   $('gm-prev').addEventListener('click', function () { if (GM.page > 0) { GM.page--; renderGames(); } });
   $('gm-next').addEventListener('click', function () { GM.page++; renderGames(); });
-  $('gm-clear').addEventListener('click', function () { $('gm-team').value = ''; $('gm-opp').value = ''; $('gm-y1').value = Y0; $('gm-y2').value = YN; $('gm-comp').value = ''; $('gm-elo').checked = false; GM.page = 0; renderGames(); });
+  $('gm-clear').addEventListener('click', function () { $('gm-team').value = ''; $('gm-opp').value = ''; $('gm-y1').value = Y0; $('gm-y2').value = YN; $('gm-comp').value = ''; $('gm-upsets').checked = false; GM.page = 0; renderGames(); });
   function downloadCsv(name, rows) {
     var csv = rows.map(function (r) { return r.map(function (v) { v = v === null || v === undefined ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }).join(','); }).join('\n');
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
@@ -627,6 +658,7 @@
   $('gm-helpbox').innerHTML = '<p>The small line under each team shows its Elo rating after that match, with the change from before the match in brackets: green for a gain, red for a loss.</p>' +
     '<p>The left team is the home team. On neutral ground the first-listed team is shown on the left and the competition is marked "neutral".</p>' +
     '<p>When working out the expected result, the home team gets a +50 Elo boost, except on neutral ground.</p>' +
+    '<p><b>Recent upsets</b> lists games from the last 30 days, counted back from the latest game in the data. An upset is a win by the lower-rated team, judged on pre-match Elo with the +50 home advantage added on non-neutral games. A draw counts only when the underdog\'s expected score was below 0.25. Upsets are sorted by the size of the Elo swing, largest first.</p>' +
     '<p>K sets how much a result can move the ratings: 20 for friendlies, 30 for other or minor tournaments, 40 for qualifiers, 50 for continental championships, and 60 for the World Cup and Olympics.</p>' +
     '<p>Bigger wins move ratings more: a 1-goal win or a draw counts once, a 2-goal win counts 1.5 times, and a win by 3 or more goals counts (11 + goal margin) / 8 times.</p>';
   $('gm-help').addEventListener('click', function () {

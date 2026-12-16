@@ -152,6 +152,7 @@ Other reports:
 - The Ratings chart has no "Article data ends" / "Bill's data ends" marker lines.
 - Team names in the table under the Ratings chart and in the Games table are not underlined (including on hover) but are still clickable. Team links elsewhere use the underlined `.lnk` style.
 - Hovering over the Ratings chart shows a tooltip and a vertical hover line, but does not change which teams are shown, their order, or their line colours and dash styles; the table under the chart stays as it is without hover.
+- The Ratings chart tooltip is a borderless table: the date as a header, then a colour swatch and team name (left), rank and Elo (right-aligned, tabular numbers), with no "·" separators. It is kept inside the chart near the edges.
 - Lines use each nation's colour from its flag or kit (`tools/data/team_colors.csv`; golds/yellows darkened
   for readability on white). Visible lines with similar colours (delta-E in Lab under 20) are separated by
   using the team's secondary colour when that is distinctive, otherwise by dash patterns (solid, dashed,
@@ -160,11 +161,17 @@ Other reports:
 - Table under the chart: rank, rating, 1-year change, confederation, last match; cells centered.
 
 **Games**
-- Filters: team, opponent, from/to year, competition; "Biggest Elo swings first"; Clear; Download CSV
+- Filters: team, opponent, from/to year, competition; "Recent upsets"; Clear; Download CSV
   (the CSV keeps explicit Elo before/after columns). The Source column and Source filter were removed.
 - Table columns: Date | Home | Score | Away | Competition, all centered. Under each team name is its Elo
   after the match and the change in brackets (green gain, red loss). Neutral matches put the first-listed
   team on the left and mark the competition "neutral · location".
+- "Recent upsets" replaced "Biggest Elo swings first". It lists games from the last 30 days, counted back from the latest
+  game date in the data (T1, currently 2026-12-05), so the window moves with future updates. The other filters still apply.
+  An upset is a win by the lower-rated team, using pre-match Elo plus the +50 home advantage for the home team on non-neutral
+  games. A draw counts only if the underdog's expected score was below 0.25; other draws are left out. Sorted by the size of the
+  Elo swing, largest first. The count line gives the date range and says "No recent upsets ..." when there are none. The ? box
+  explains the rule. The row layout is unchanged.
 - A small "?" button opens a short explanation (the numbers under each team, home/away and neutral display,
   +50 home advantage, K by competition, goal-margin multiplier).
 
