@@ -63,6 +63,8 @@
 #wintl-elo .suglist div:hover { background: rgba(0,0,0,0.06); }
 @media (max-width: 720px) { #wintl-elo .two { grid-template-columns: 1fr; } #wintl-elo h1 { font-size: 22px; } }
 #wintl-elo #rt-table th, #wintl-elo #rt-table td { text-align: center; }
+#wintl-elo #rk-table th, #wintl-elo #rk-table td, #wintl-elo #rk-table th.num, #wintl-elo #rk-table td.num { text-align: center; }
+#wintl-elo #rk-date { text-align: center; }
 #wintl-elo #rt-table .lnk, #wintl-elo #rt-table .lnk:hover, #wintl-elo #gm-table .lnk, #wintl-elo #gm-table .lnk:hover { text-decoration: none; }
 #wintl-elo .datalinks { text-align: center; margin: 18px 0; font-size: 13px; color: #444; }
 #wintl-elo .datalinks .btn { display: inline-block; text-decoration: none; color: #111; margin: 2px 4px; }
@@ -106,6 +108,10 @@
 #wintl-elo .mf-box table th, #wintl-elo .mf-box table td { text-align: center; padding: 6px 4px; white-space: nowrap; }
 #wintl-elo .mf-box table td.rv-opp { white-space: normal; }
 #wintl-elo .mt-box { max-width: 900px; margin: 0 auto; }
+#wintl-elo .mt-sort { text-align: center; font-size: 13px; color: #888; margin: 0 0 6px; }
+#wintl-elo .mt-sort button { background: none; border: 0; padding: 0 3px; font: inherit; font-size: 13px; color: #666; cursor: pointer; text-decoration: none; }
+#wintl-elo .mt-sort button:hover, #wintl-elo .mt-sort button:focus { text-decoration: none; color: #111; }
+#wintl-elo .mt-sort button.on { color: #111; font-weight: 600; }
 #wintl-elo .cmp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; align-items: start; }
 #wintl-elo .cmp-col { min-width: 0; }
 #wintl-elo .cmp-col + .cmp-col { border-left: 1px solid rgba(0,0,0,0.08); padding-left: 24px; }
@@ -151,7 +157,7 @@
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="ratings">Ratings</button>
     <button class="tab" data-tab="games">Games</button>
-    <button class="tab" data-tab="rankings">Rankings by date</button>
+    <button class="tab" data-tab="rankings">Rankings by Date</button>
     <button class="tab" data-tab="teams">Teams</button>
   </div>
 
@@ -204,7 +210,7 @@
       <label class="ctl"><input type="checkbox" id="rk-active"> Only teams active in the previous 4 years</label>
       <button class="btn" id="rk-csv">Download CSV</button>
     </div>
-    <div class="tblwrap" style="max-width: 900px; margin: 0 auto;"><table id="rk-table"></table></div>
+    <div style="max-width: 900px; margin: 10px auto 0;"><div class="tblwrap"><table id="rk-table"></table></div></div>
   </div>
 
   <!-- TEAMS -->
@@ -730,7 +736,7 @@
   }
   function ratingAtOrBefore(ti, t) { return ratingBefore(ti, t + 1); }
   var TZ = { key: null, b0: T0, b1: T1, x0: T0, x1: T1, hoverT: null };
-  // ---------- rankings by date ----------
+  // ---------- Rankings by Date ----------
   var RK = [];
   function renderRankings() {
     var t = pdate($('rk-date').value || fdate(T1 + DAY));
@@ -786,14 +792,14 @@
     var all = rankDaysAll();
     var cols = ids.map(function (ti) { return teamCols(ti)[0]; });
     var totals = ids.map(function (ti) { return all[ti].reduce(function (a, b) { return a + b; }, 0); });
-    var out = '<h2 class="rv-head" style="font-size:20px">Time spent by world rank</h2><p class="rv-caption">Days from ' + (ids.length > 1 ? 'each team\'s' : 'the team\'s') + ' first match to ' + fdate(T1) + ', with its world rank on each day: its place among all teams that had played by then, by rating after their last match.</p>';
+    var out = '<h2 class="rv-head" style="font-size:20px">Time spent by world rank</h2>';
     out += '<div class="br-wrap' + (ids.length > 1 ? ' br-two' : '') + '">';
     if (ids.length > 1) out += '<div class="br-legend">' + ids.map(function (ti, k) { return '<span><i style="background:' + cols[k] + '"></i>' + esc(TEAMS[ti]) + '</span>'; }).join('') + '</div>';
     BR_LABELS.forEach(function (lab, b) {
       out += '<div class="br-row"><div class="br-lab">' + lab + '</div><div class="br-bars">';
       ids.forEach(function (ti, k) {
         var dd = all[ti][b], pct = totals[k] ? dd / totals[k] * 100 : 0;
-        out += '<div class="br-line"><div class="br-track"><div class="br-bar" style="width:' + pct.toFixed(1) + '%;background:' + tint(cols[k], b * 0.15) + '"></div></div><div class="br-val">' + (pct > 0 && pct < 0.5 ? '<1' : Math.round(pct)) + '% · ' + fmtYears(dd) + '</div></div>';
+        out += '<div class="br-line"><div class="br-track"><div class="br-bar" style="width:' + pct.toFixed(1) + '%;background:' + tint(cols[k], b * 0.15) + '"></div></div><div class="br-val">' + Math.round(pct) + '% · ' + fmtYears(dd) + '</div></div>';
       });
       out += '</div></div>';
     });
@@ -801,6 +807,7 @@
     return out + '</div>';
   }
   var RVMORE = {};
+  var MT_SORT = 'swing'; // Meetings box in compare mode: 'swing' | 'recent' | 'oldest'
   function teamStats(ti) {
     var h = hist(ti);
     var peak = h.reduce(function (a, b) { return b.r > a.r ? b : a; }, h[0]);
@@ -835,8 +842,8 @@
       return '<tr>' + cell(ta, wa, ca, 'a') + '<td class="ct-lab">' + label + '</td>' + cell(tb, wb, cb, 'b') + '</tr>';
     }
     function sub(t) { return '<span class="gsub">' + t + '</span>'; }
-    function pc(x) { return (x > 0 && x < 0.5 ? '<1' : Math.round(x)) + '%'; }
-    var out = '<h2 class="rv-head" style="font-size:20px">Comparison</h2><p class="rv-caption">The better value in each row is bold and shown in that team\'s color.</p>';
+    function pc(x) { return Math.round(x) + '%'; }
+    var out = '<h2 class="rv-head" style="font-size:20px">Comparison</h2>';
     out += '<div class="tblwrap"><table class="ct"><thead><tr><th class="ct-val" style="color:' + ca + '">' + esc(TEAMS[A]) + '</th><th class="ct-lab"></th><th class="ct-val" style="color:' + cb + '">' + esc(TEAMS[Bt]) + '</th></tr></thead><tbody>';
     out += row('Current Elo', a.elo, b.elo, r0(a.elo), r0(b.elo), 'hi');
     out += row('Current rank', a.rank === null ? Infinity : a.rank, b.rank === null ? Infinity : b.rank, a.rank === null ? '—' : '#' + a.rank, b.rank === null ? '—' : '#' + b.rank, 'lo');
@@ -844,9 +851,9 @@
     out += row('Best rank', a.best, b.best, '#' + a.best + sub(fdate(a.bestT)), '#' + b.best + sub(fdate(b.bestT)), 'lo');
     out += row('Matches', a.n, b.n, a.n, b.n, null);
     out += row('W–D–L', a.winpct, b.winpct, a.w + '–' + a.d + '–' + a.l, b.w + '–' + b.d + '–' + b.l, 'hi');
-    out += row('Win %', a.winpct, b.winpct, a.winpct.toFixed(1) + '%', b.winpct.toFixed(1) + '%', 'hi');
-    out += row('Goals for per game', a.gfpg, b.gfpg, a.gfpg.toFixed(2), b.gfpg.toFixed(2), 'hi');
-    out += row('Goals against per game', a.gapg, b.gapg, a.gapg.toFixed(2), b.gapg.toFixed(2), 'lo');
+    out += row('Win %', a.winpct, b.winpct, Math.round(a.winpct) + '%', Math.round(b.winpct) + '%', 'hi');
+    out += row('Goals for per game', a.gfpg, b.gfpg, Math.round(a.gfpg), Math.round(b.gfpg), 'hi');
+    out += row('Goals against per game', a.gapg, b.gapg, Math.round(a.gapg), Math.round(b.gapg), 'lo');
     out += row('First match', 0, 0, fdate(a.first), fdate(b.first), null);
     out += '<tr class="ct-sec"><td colspan="3">Time spent by world rank</td></tr>';
     var mx = Math.max.apply(null, a.br.concat(b.br)) || 1;
@@ -860,7 +867,7 @@
       out += '<tr>' + mc(a.br[k], a.brd[k], wa, ca, 'a') + '<td class="ct-lab">' + lab + '</td>' + mc(b.br[k], b.brd[k], wb, cb, 'b') + '</tr>';
     });
     out += '</tbody></table></div>';
-    out += '<p class="rv-caption" style="margin-top:6px">Days from each team\'s first match to ' + fdate(T1) + ', with its world rank on each day: its place among all teams that had played by then, by rating after their last match. A higher share at the top brackets is better.</p>';
+    out += '';
     return out;
   }
   function rivalParts(ti) {
@@ -882,7 +889,7 @@
       if (!rows.length) out += '<p class="muted" style="text-align:center">None.</p>';
       else {
         out += '<div class="tblwrap"><table><thead><tr><th>Opponent</th><th>Net Elo</th><th>Matches</th><th>W–D–L</th><th>Goals</th></tr></thead><tbody>' + (showAll ? rows.slice(0, 10) : rows.slice(0, 5)).map(function (m) {
-          return '<tr><td class="rv-opp"><button class="lnk" data-h2h="' + ti + ':' + m.o + '">' + esc(TEAMS[m.o]) + '</button></td><td class="' + (m.sum > 0 ? 'pos' : 'neg') + '">' + (m.sum > 0 ? '+' : '') + m.sum.toFixed(1) + '</td><td>' + m.n + '</td><td>' + m.w + '–' + m.d + '–' + m.l + '</td><td>' + m.gf + '–' + m.ga + '</td></tr>';
+          return '<tr><td class="rv-opp"><button class="lnk" data-h2h="' + ti + ':' + m.o + '">' + esc(TEAMS[m.o]) + '</button></td><td class="' + (m.sum > 0 ? 'pos' : 'neg') + '">' + (Math.round(m.sum) > 0 ? '+' : '') + Math.round(m.sum) + '</td><td>' + m.n + '</td><td>' + m.w + '–' + m.d + '–' + m.l + '</td><td>' + m.gf + '–' + m.ga + '</td></tr>';
         }).join('') + '</tbody></table></div>';
       }
       if (rows.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show top 5' : 'Show top 10') + '</button></div>';
@@ -913,15 +920,21 @@
       else if (fa < fb) { l++; if (!bestB || fb - fa > bestB.m || (fb - fa === bestB.m && fb > bestB.f)) bestB = { g: g, m: fb - fa, f: fb, fo: fa }; }
       else d++;
     });
-    function bw(x) { return x ? x.f + '–' + x.fo + '<span class="gsub">' + x.g.d + '</span>' : '—'; }
+    function bw(x) { return x ? x.f + '–' + x.fo + '<span class="gsub">' + x.g.d + '</span>' : 'n/a'; }
     var out = '<h2 class="rv-head" style="font-size:20px">Head-to-head</h2>';
-    out += '<div class="cards"><div class="card"><b>' + ms.length + '</b>matches</div><div class="card"><b>' + w + '–' + d + '–' + l + '</b>' + esc(TEAMS[A]) + ' W–D–L</div><div class="card"><b>' + gf + '–' + ga + '</b>goals ' + esc(TEAMS[A]) + '–' + esc(TEAMS[Bt]) + '</div><div class="card"><b>' + bw(bestA) + '</b>biggest ' + esc(TEAMS[A]) + ' win</div><div class="card"><b>' + bw(bestB) + '</b>biggest ' + esc(TEAMS[Bt]) + ' win</div></div>';
+    out += '<div class="cards"><div class="card"><b>' + ms.length + '</b>matches</div><div class="card"><b>' + (ms.length ? w + '–' + d + '–' + l : 'n/a') + '</b>' + esc(TEAMS[A]) + ' W–D–L</div><div class="card"><b>' + (ms.length ? gf + '–' + ga : 'n/a') + '</b>goals ' + esc(TEAMS[A]) + '–' + esc(TEAMS[Bt]) + '</div><div class="card"><b>' + bw(bestA) + '</b>biggest ' + esc(TEAMS[A]) + ' win</div><div class="card"><b>' + bw(bestB) + '</b>biggest ' + esc(TEAMS[Bt]) + ' win</div></div>';
     var fk = 'mt:' + A + ':' + Bt, showAll = !!RVMORE[fk];
     out += '<div class="rv-box mt-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">Meetings</h3>';
     if (!ms.length) out += '<p class="muted" style="text-align:center">These two teams have never played.</p>';
     else {
-      out += '<div class="tblwrap"><table class="gm-new"><thead><tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>Competition</th></tr></thead><tbody>' + ms.slice().reverse().slice(0, showAll ? ms.length : 5).map(function (g) { return '<tr>' + gamesRowHtml(g) + '</tr>'; }).join('') + '</tbody></table></div>';
-      if (ms.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show latest 5' : 'Show all ' + ms.length) + '</button></div>';
+      var swing = function (g) { return Math.abs(g.e[1] - g.e[0]); };
+      var sorted = ms.slice();
+      if (MT_SORT === 'recent') sorted.reverse();
+      else if (MT_SORT === 'swing') sorted.sort(function (x, y) { return swing(y) - swing(x) || y.t - x.t; });
+      var opts = [['swing', 'Elo swing'], ['recent', 'Recent'], ['oldest', 'Oldest']];
+      out += '<div class="mt-sort" role="group" aria-label="Sort meetings">' + opts.map(function (o) { return '<button type="button" data-mtsort="' + o[0] + '"' + (MT_SORT === o[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + o[1] + '</button>'; }).join('<span aria-hidden="true">|</span>') + '</div>';
+      out += '<div class="tblwrap"><table class="gm-new"><thead><tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>Competition</th></tr></thead><tbody>' + sorted.slice(0, showAll ? sorted.length : 5).map(function (g) { return '<tr>' + gamesRowHtml(g) + '</tr>'; }).join('') + '</tbody></table></div>';
+      if (ms.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show top 5' : 'Show all ' + ms.length) + '</button></div>';
     }
     return out + '</div>';
   }
@@ -1024,6 +1037,8 @@
     if (t) { openTeam(+t.getAttribute('data-team')); return; }
     var rm = ev.target.closest && ev.target.closest('[data-rvm]');
     if (rm) { var rk = rm.getAttribute('data-rvm'); RVMORE[rk] = !RVMORE[rk]; renderTeam(); return; }
+    var msb = ev.target.closest && ev.target.closest('[data-mtsort]');
+    if (msb) { MT_SORT = msb.getAttribute('data-mtsort'); renderTeam(); return; }
     var hh = ev.target.closest && ev.target.closest('[data-h2h]');
     if (hh) { var p = hh.getAttribute('data-h2h').split(':'); $('tm-sel').value = p[0]; $('tm-cmp').value = p[1]; renderTeam(); showTab('teams'); window.scrollTo({ top: root.offsetTop, behavior: 'smooth' }); }
   });

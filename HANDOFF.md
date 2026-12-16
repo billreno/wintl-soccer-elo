@@ -175,9 +175,11 @@ Other reports:
 - A small "?" button opens a short explanation (the numbers under each team, home/away and neutral display,
   +50 home advantage, K by competition, goal-margin multiplier).
 
-**Rankings by date**
+**Rankings by Date**
 - Rankings on a chosen date, confederation filter, show 25/50/100/all, optional "active in previous 4 years",
   CSV download. Rank uses each team's rating after its last match before the chosen date.
+  Everything on the tab is centered (controls, heading, caption, table headers and cells), and the table is centered
+  on the page like the Ratings table.
 
 **Teams**
 - Team dropdown and "Compare with" dropdown, each with a small centered **Random** link underneath (no
@@ -190,11 +192,19 @@ Other reports:
   it lost the most total Elo to), top 5 with "Show top 10", and **Most frequent opponents** in the same box
   style, top 5 with "Show top 10".
 - Compare mode (a second country chosen): title "A vs B", both lines on the chart, a head-to-head summary
-  (matches, W–D–L from A's view, goals, biggest win for each side), the list of meetings (Games-style rows,
-  latest 5 with "Show all"), then one aligned comparison table: A value | stat | B value, with the better
+  (matches, W–D–L from A's view, goals, biggest win for each side), the Meetings box (Games-style rows,
+  with a small centered sort control "Elo swing | Recent | Oldest"; Elo swing is the default, largest first),
+  showing the top 5 with "Show all N" / "Show top 5", then one aligned comparison table: A value | stat | B value, with the better
   value bold in that team's colour. Rows: Current Elo, Current rank, Peak Elo (date), Best rank (date),
   Matches, W–D–L, Win %, Goals for per game, Goals against per game, First match, then the six time-by-rank
   brackets as mirrored bars. Below, Rivals and Most frequent opponents boxes are paired side by side
+- Head-to-head summary shows **n/a** where a value is not available: for two teams that never met, the
+  W-D-L record and goals show n/a (matches shows 0); a biggest win for a side that never won shows n/a.
+  The Meetings box says "These two teams have never played." when there are no meetings.
+- No decimals anywhere on the Teams tab (single-team and compare modes): every number and percentage is shown
+  as a whole number (Math.round, display only). Sorting (Rivals, Meetings by Elo swing, and so on) still uses
+  the exact values. Small non-zero shares are no longer shown as "<1%".
+- The explanatory sentences under "Time spent by world rank" and under the Comparison heading were removed.
   (Taken From A | Taken From B, Lost To A | Lost To B, Frequent A | Frequent B).
 - The separate Head-to-head tab was folded into Teams. Clicking a rival or opponent opens the Teams tab with
   that pair selected.
