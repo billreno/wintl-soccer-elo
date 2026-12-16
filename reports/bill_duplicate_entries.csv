@@ -1,0 +1,101 @@
+date,team1,score1,score2,team2,competition,source,flag
+1981-10-16,Taiwan,2,0,Thailand,World Invitation,Published sheet (gamelog),repeat
+1981-10-16,Taiwan,2,0,Thailand,World Invitation,Published sheet (gamelog),repeat
+1981-10-18,Taiwan,0,1,New Zealand,World Invitation,Published sheet (gamelog),repeat
+1981-10-18,Taiwan,0,1,New Zealand,World Invitation,Published sheet (gamelog),repeat
+1994-04-17,USA,3,0,Canada,Friendly,Published sheet (gamelog),repeat
+1994-04-17,Canada,0,3,USA,Friendly,Published sheet (gamelog),repeat
+1995-03-16,Australia,4,0,New Zealand,Algarve,Published sheet (gamelog),conflict
+1995-03-16,Australia,2,0,New Zealand,Algarve,Published sheet (gamelog),conflict
+2001-08-07,Brazil,1,1,Japan,Friendly,Published sheet (gamelog),conflict
+2001-08-07,Brazil,1,0,Japan,Friendly,Published sheet (gamelog),conflict
+2003-08-02,Haiti,0,5,Brazil,Friendly,Published sheet (gamelog),repeat
+2003-08-02,Haiti,0,5,Brazil,Pan America,Published sheet (gamelog),repeat
+2003-08-03,Costa Rica,2,4,Argentina,Friendly,Published sheet (gamelog),repeat
+2003-08-03,Costa Rica,2,4,Argentina,Pan America,Published sheet (gamelog),repeat
+2003-08-06,Mexico,1,0,Costa Rica,Friendly,Published sheet (gamelog),repeat
+2003-08-06,Mexico,1,0,Costa Rica,Pan America,Published sheet (gamelog),repeat
+2003-08-08,Argentina,1,3,Mexico,Friendly,Published sheet (gamelog),repeat
+2003-08-08,Argentina,1,3,Mexico,Pan America,Published sheet (gamelog),repeat
+2003-08-11,Brazil,2,1,Argentina,Friendly,Published sheet (gamelog),repeat
+2003-08-11,Brazil,2,1,Argentina,Pan America,Published sheet (gamelog),repeat
+2003-08-14,Mexico,4,1,Argentina,Friendly,Published sheet (gamelog),repeat
+2003-08-14,Mexico,4,1,Argentina,Pan America,Published sheet (gamelog),repeat
+2004-06-12,Tanzania,4,0,Eritrea,CAF Qualifying,Published sheet (gamelog),conflict
+2004-06-12,Eritrea,1,1,Tanzania,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-11,Congo,0,2,Cameroon,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-11,Cameroon,0,0,Congo,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-11,Malawi,0,4,Ethiopia,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-11,Ethiopia,5,0,Malawi,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-11,Tanzania,0,3,Zimbabwe,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-11,Zimbabwe,4,0,Tanzania,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-24,Mali,2,2,Algeria,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-24,Algeria,1,0,Mali,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-24,Guinea,0,13,Ghana,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-24,Ghana,9,0,Guinea,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-25,Senegal,2,8,Nigeria,CAF Qualifying,Published sheet (gamelog),conflict
+2004-07-25,Nigeria,4,1,Senegal,CAF Qualifying,Published sheet (gamelog),conflict
+2006-01-01,Benin,1,0,Malawi,CAF Qualifying,elo.womens.xlsx · ELO.05-13,conflict
+2006-01-01,Malawi,0,0,Benin,CAF Qualifying,elo.womens.xlsx · ELO.05-13,conflict
+2006-01-01,Sao Tome e Principe,0,3,Togo,CAF Qualifying,elo.womens.xlsx · ELO.05-13,conflict
+2006-01-01,Togo,6,0,Sao Tome e Principe,CAF Qualifying,elo.womens.xlsx · ELO.05-13,conflict
+2011-03-22,India,1,1,Uzbekistan,Olympic Qualifying,elo.womens.xlsx · ELO.05-13,conflict
+2011-03-22,India,1,5,Uzbekistan,Olympic Qualifying,elo.womens.xlsx · ELO.05-13,conflict
+2014-03-06,Taiwan,5,4,Slovakia,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-06,Taiwan,5,4,Slovakia,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-07,Croatia,2,2,Hungary,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-07,Croatia,2,2,Hungary,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-08,Belarus,2,2,Slovakia,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-08,Belarus,2,2,Slovakia,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-09,Croatia,1,3,Poland,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-09,Croatia,1,3,Poland,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-10,Belarus,0,2,Taiwan,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2014-03-10,Belarus,0,2,Taiwan,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Costa Rica,1,0,Bosnia and Herzegovina,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Poland,2,0,Northern Ireland,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Ireland,1,1,Hungary,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Croatia,0,0,Romania,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Ireland,1,1,Hungary,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Poland,2,0,Northern Ireland,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Romania,0,0,Croatia,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-04,Costa Rica,1,0,Bosnia and Herzegovina,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Northern Ireland,0,1,Romania,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Bosnia and Herzegovina,0,0,Wales,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Austria,1,0,Hungary,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Croatia,0,0,Poland,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Austria,1,0,Hungary,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Northern Ireland,0,1,Romania,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Poland,0,0,Croatia,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-06,Bosnia and Herzegovina,0,0,Wales,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Romania,0,2,Poland,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Croatia,2,1,Northern Ireland,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Wales,1,0,Costa Rica,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Ireland,0,2,Austria,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Ireland,0,2,Austria,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Poland,2,0,Romania,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Croatia,2,1,Northern Ireland,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-09,Wales,1,0,Costa Rica,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Costa Rica,1,2,Ireland,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Hungary,3,1,Romania,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Northern Ireland,0,0,Bosnia and Herzegovina,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Croatia,1,1,Wales,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Northern Ireland,0,0,Bosnia and Herzegovina,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Costa Rica,1,2,Ireland,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Hungary,3,1,Romania,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-03-11,Croatia,1,1,Wales,Istria Cup,elo.womens.xlsx · ELO.14-22,repeat
+2015-04-28,Macedonia,0,7,Montenegro,Friendly,elo.womens.xlsx · ELO.14-22,conflict
+2015-04-28,Macedonia,1,7,Montenegro,Friendly,elo.womens.xlsx · ELO.14-22,conflict
+2016-02-11,India,0,0,Nepal,South Asian Games,elo.womens.xlsx · ELO.14-22,repeat
+2016-02-11,Nepal,0,0,India,South Asian Games,elo.womens.xlsx · ELO.14-22,repeat
+2019-02-27,Estonia,0,0,Malta,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2019-02-27,Estonia,0,0,Malta,Something,elo.womens.xlsx · ELO.14-22,repeat
+2019-02-28,Lithuania,0,1,Estonia,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2019-02-28,Cyprus,0,1,Malta,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2019-02-28,Lithuania,0,1,Estonia,Something,elo.womens.xlsx · ELO.14-22,repeat
+2019-02-28,Cyprus,0,1,Malta,Something,elo.womens.xlsx · ELO.14-22,repeat
+2019-03-02,Malta,2,2,Lithuania,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2019-03-02,Cyprus,1,0,Estonia,Friendly,elo.womens.xlsx · ELO.14-22,repeat
+2019-03-02,Malta,2,2,Lithuania,Something,elo.womens.xlsx · ELO.14-22,repeat
+2019-03-02,Cyprus,1,0,Estonia,Something,elo.womens.xlsx · ELO.14-22,repeat
+2019-03-06,Switzerland,0,2,Spain,Algarve,elo.womens.xlsx · ELO.14-22,repeat
+2019-03-06,Switzerland,0,2,Spain,Algarve,elo.womens.xlsx · ELO.14-22,repeat

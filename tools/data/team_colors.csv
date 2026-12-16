@@ -1,0 +1,239 @@
+team,primary,secondary
+Afghanistan,#c8102e,#1f7a3a
+Albania,#d0021b,#1a1a1a
+Algeria,#006633,#d21034
+American Samoa,#0a3161,#b22234
+Andorra,#1f3f95,#d52b1e
+Angola,#cc092f,#1a1a1a
+Anguilla,#f47b20,#1f4fa3
+Antigua and Barbuda,#d7263d,#1b3f8b
+Argentina,#4f9fd6,#1a1a1a
+Armenia,#d90012,#c98f00
+Aruba,#2f7fc1,#c8102e
+Australia,#c8960c,#0b6b3a
+Austria,#d3202f,#1a1a1a
+Azerbaijan,#00a3dd,#1f9e4a
+Bahamas,#00a3b5,#c29a10
+Bahrain,#ce1126,
+Bangladesh,#006a4e,#f42a41
+Barbados,#1f4fa3,#c29a10
+Belarus,#c8313e,#4aa657
+Belgium,#d32f2f,#c8a415
+Belize,#1f4f9e,#d32f2f
+Benin,#0b8a3e,#b8900a
+Bermuda,#c8102e,#1f3f8b
+Bhutan,#e07b00,#d9a400
+Bolivia,#0b7a3b,#d52b1e
+Bonaire,#c29a10,#1a1a1a
+Bosnia and Herzegovina,#1f4fa3,#b8900a
+Botswana,#5aa9dd,#1a1a1a
+Brazil,#d9a400,#0b7a3b
+British Virgin Islands,#0b6b3a,#c8102e
+Bulgaria,#0b8a3e,#d62612
+Burkina Faso,#d3202f,#0b8a3e
+Burundi,#c8102e,#1f9e4a
+Cambodia,#1f3f8b,#d21034
+Cameroon,#0b7a3b,#d3202f
+Canada,#d52b1e,
+Cape Verde,#1f3f8b,#d3202f
+Catalonia,#d4a800,#c8102e
+Cayman Islands,#b22234,#1f3f8b
+Central African Republic,#1f4fa3,#d4a800
+Chad,#1f3f8b,#d4a800
+Chile,#d52b1e,#1f3f8b
+China,#de2910,#b8900a
+Colombia,#d4a800,#1f3f8b
+Comoros,#1f9e4a,#3a7bd5
+Congo,#0b8a3e,#d3202f
+Congo DR,#2f80c8,#d3202f
+Cook Islands,#1f4fa3,#0b7a3b
+Costa Rica,#d3202f,#1f3f8b
+Croatia,#e0303a,#1f3f8b
+Cuba,#1f3f8b,#d3202f
+Curacao,#1f4fa3,#b8900a
+Cyprus,#c87533,#d4760a
+Czechia,#d7141a,#11457e
+Denmark,#c60c30,
+Djibouti,#4aa3df,#3aa655
+Dominica,#0b6b3a,#d4a800
+Dominican Republic,#1f3f8b,#d3202f
+Ecuador,#d4a800,#1f3f8b
+Egypt,#c8102e,#1a1a1a
+El Salvador,#1f4fa3,
+England,#cf142b,#1b2a5e
+Equatorial Guinea,#3aa655,#d3202f
+Eritrea,#3a9bd5,#d3202f
+Estonia,#3f8fd2,#1a1a1a
+Eswatini,#2f6fb5,#d4a800
+Ethiopia,#0b8a3e,#d4a800
+Faroe Islands,#1f4fa3,#d3202f
+Fiji,#4aa3d8,#1a1a1a
+Finland,#1f4f9e,
+France,#1f3f95,#d3202f
+Froya,#1f4fa3,#d3202f
+Gabon,#0b8a3e,#3a7bd5
+Gambia,#c8102e,#1f4fa3
+Georgia,#e03c31,
+Germany,#1a1a1a,#d4a800
+Ghana,#d4a800,#0b6b3a
+Gibraltar,#d3202f,#1a1a1a
+Gotland,#d3202f,
+Gozo,#d3202f,#1f3f8b
+Greece,#1f5fbf,
+Greenland,#d3202f,#1a1a1a
+Grenada,#d3202f,#d4a800
+Guadeloupe,#1f3f8b,#d4a800
+Guam,#1f4fa3,#d3202f
+Guatemala,#3f8fd2,
+Guernsey,#d4a800,#0b6b3a
+Guinea,#d3202f,#0b8a3e
+Guinea-Bissau,#d3202f,#0b8a3e
+Guyana,#0b8a3e,#d4a800
+Haiti,#1f3f8b,#d3202f
+Hitra,#1f4fa3,#d4a800
+Honduras,#3f8fd2,
+Hong Kong,#de2910,
+Hungary,#c8102e,#2f8f46
+Iceland,#1f4fa3,#d3202f
+India,#e07b1a,#0b6b3a
+Indonesia,#d3202f,
+Iran,#d3202f,#239f40
+Iraq,#d3202f,#0b8a3e
+Ireland,#169b62,#e07b1a
+Isle of Man,#d3202f,#d4a800
+Isle of Wight,#1f4fa3,#d4a800
+Israel,#1f5fbf,
+Italy,#1f6fc4,
+Ivory Coast,#e07b1a,#0b8a3e
+Jamaica,#0b7a3b,#d4a800
+Japan,#1d3f8f,
+Jersey,#d3202f,#d4a800
+Jordan,#d3202f,#0b7a3b
+Kazakhstan,#00a3c4,#d4a800
+Kenya,#bb1e10,#0b6b3a
+Kiribati,#d3202f,#1f4fa3
+Kosovo,#1f4fa3,#d4a800
+Kuwait,#0b7a3b,#d3202f
+Kyrgyzstan,#e0303a,#d4a800
+Laos,#d3202f,#1f3f8b
+Latvia,#9e3039,
+Lebanon,#d3202f,#0b8a3e
+Lesotho,#1f4fa3,#0b8a3e
+Liberia,#bf0a30,#1f3f8b
+Libya,#239f40,#d3202f
+Liechtenstein,#1f3f8b,#d3202f
+Lithuania,#d4a800,#0b6b3a
+Luxembourg,#3aa0d8,#d3202f
+Macau,#0b7a5a,#d4a800
+Macedonia,#d3202f,#d4a800
+Madagascar,#d3202f,#0b8a3e
+Malawi,#d3202f,#0b8a3e
+Malaysia,#1f3f8b,#d3202f
+Maldives,#d21034,#0b7a3b
+Mali,#0b8a3e,#d4a800
+Malta,#d3202f,
+Martinique,#0b8a3e,#1a1a1a
+Mauritania,#0b6b3a,#d4a800
+Mauritius,#d3202f,#1f3f8b
+Mayotte,#d3202f,#1a1a1a
+Menorca,#1f4fa3,#d3202f
+Mexico,#0b6b3a,#d3202f
+Moldova,#1f4fa3,#d4a800
+Mongolia,#d3202f,#1f5fbf
+Montenegro,#c8102e,#d4a800
+Morocco,#c1272d,#0b6b3a
+Mozambique,#0b8a3e,#d4a800
+Myanmar,#d4a800,#d3202f
+Namibia,#1f3f8b,#d3202f
+Nepal,#dc143c,#1f3f8b
+Netherlands,#f36c21,#1f3f8b
+New Caledonia,#1f4fa3,#d3202f
+New Zealand,#1a1a1a,
+Nicaragua,#2f80c8,
+Niger,#e07b1a,#0b8a3e
+Nigeria,#0b8a3e,
+North Korea,#d3202f,#1f3f8b
+Northern Ireland,#0b6b3a,
+Northern Mariana Islands,#1f4fa3,#8a8f98
+Norway,#ba0c2f,#1f3f8b
+Orkney,#d4a800,#d3202f
+Pakistan,#0b6b3a,
+Palestine,#d3202f,#0b8a3e
+Panama,#d3202f,#1f3f8b
+Papua New Guinea,#d3202f,#1a1a1a
+Paraguay,#d3202f,#1f3f8b
+Peru,#d91023,
+Philippines,#1f3f8b,#d3202f
+Poland,#dc143c,
+Portugal,#d3202f,#0b6b3a
+Prince Edward Island,#d3202f,#0b6b3a
+Puerto Rico,#d3202f,#1f3f8b
+Qatar,#8a1538,
+Reunion,#1f4fa3,#d3202f
+Rhodes,#1f5fbf,
+Romania,#d4a800,#1f3f8b
+Russia,#d3202f,#1f3f8b
+Rwanda,#2f80c8,#d4a800
+Saare County,#1f5fbf,#1a1a1a
+Samoa,#d3202f,#1f3f8b
+San Marino,#4aa3d8,
+Sao Tome e Principe,#0b8a3e,#d4a800
+Saudi Arabia,#0b6b3a,
+Scotland,#1f3f8b,
+Senegal,#0b8a3e,#d4a800
+Serbia,#c6363c,#1f3f8b
+Seychelles,#1f4fa3,#d4a800
+Shetland,#1f4fa3,
+Sierra Leone,#1eb53a,#1f5fbf
+Singapore,#d3202f,
+Slovakia,#1f4fa3,#d3202f
+Slovenia,#0b6b3a,#1f4fa3
+Solomon Islands,#1f5fbf,#0b8a3e
+South Africa,#0b7a3b,#d4a800
+South Korea,#d3202f,#1f3f8b
+South Sudan,#1a1a1a,#d3202f
+Spain,#c8102e,#d4a800
+Sri Lanka,#8d1b3d,#e07b1a
+St. Kitts and Nevis,#0b8a3e,#d3202f
+St. Lucia,#3aa0d8,#d4a800
+St. Vincent / Grenadines,#1f4fa3,#d4a800
+Sudan,#d3202f,#0b8a3e
+Suriname,#b40a2d,#0b8a3e
+Surrey,#1f3f8b,#d4a800
+Sweden,#b8900a,#1f5fbf
+Switzerland,#d52b1e,
+Syria,#d3202f,#0b8a3e
+Székely Land,#1f5fbf,#d4a800
+Sápmi,#d3202f,#1f5fbf
+Tahiti,#d3202f,#1a1a1a
+Taiwan,#1f3f8b,#d3202f
+Tajikistan,#d3202f,#0b8a3e
+Tamil Eelam,#d4a800,#d3202f
+Tanzania,#1eb53a,#1f5fbf
+Thailand,#1f3f8b,#d3202f
+Tibet,#d3202f,#1f5fbf
+Timor-Leste,#d3202f,#d4a800
+Togo,#0b6b3a,#d4a800
+Tonga,#d3202f,
+Trinidad and Tobago,#da1a35,#1a1a1a
+Tunisia,#e70013,
+Turkey,#e30a17,
+Turkmenistan,#0b8a4b,#d3202f
+Turks and Caicos Islands,#1f3f8b,#d4a800
+US Virgin Islands,#d4a800,#1f3f8b
+USA,#1b2a5e,#c8102e
+Uganda,#d4a800,#d3202f
+Ukraine,#1f5fbf,#b8900a
+United Arab Emirates,#d3202f,#0b8a3e
+Uruguay,#3f8fd2,#1a1a1a
+Uzbekistan,#1f9bd1,#0b8a3e
+Vanuatu,#d3202f,#0b8a3e
+Venezuela,#7a1f2b,#1f3f8b
+Vietnam,#da251d,#d4a800
+Wales,#d30731,#0b6b3a
+Western Isles,#1a1a1a,#d4a800
+Ynys Môn,#d4a800,#d3202f
+Zambia,#198a00,#d3202f
+Zanzibar,#1f5fbf,#0b8a3e
+Zimbabwe,#d4a800,#0b6b3a
+Åland,#1f5fbf,#d3202f
