@@ -91,9 +91,9 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1975-06-14	Sweden	2	0	England	Friendly	Sweden	no
 1975-06-29	Italy	0	2	Czechia	Friendly	Italy	no
 1975-07-02	Italy	2	2	Czechia	Friendly	Italy	no
-1975-07-24	Finland	0	3	Sweden	Nordic FC	Denmark	yes
+1975-07-25	Finland	0	4	Sweden	Nordic FC	Denmark	yes
 1975-07-25	Denmark	9	0	Finland	Nordic FC	Denmark	no
-1975-07-26	Denmark	4	0	Sweden	Nordic FC	Denmark	no
+1975-07-27	Denmark	3	0	Sweden	Nordic FC	Denmark	no
 1975-08-17	Finland	0	2	Sweden	Friendly	Finland	no
 1975-08-25	Thailand	3	2	Australia	AFC Champ	Hong Kong	yes
 1975-08-25	Hong Kong	0	2	New Zealand	AFC Champ	Hong Kong	no
@@ -205,7 +205,6 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1979-07-20	Netherlands	2	0	Wales	Euro	Netherlands	no
 1979-07-21	Italy	2	1	Norway	Euro	Italy	no
 1979-07-22	Denmark	2	0	Scotland	Euro	Denmark	no
-1979-07-22	England	2	0	Finland	Euro	England	no
 1979-07-22	Sweden	1	1	Netherlands	Euro	Sweden	no
 1979-07-23	England	2	0	Switzerland	Euro	Italy	yes
 1979-07-25	Italy	3	1	England	Euro	Italy	no
@@ -328,7 +327,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1982-07-14	Denmark	1	1	Norway	Nordic FC	Denmark	no
 1982-07-14	Finland	0	4	Sweden	Nordic FC	Denmark	yes
 1982-07-16	Denmark	1	0	Finland	Nordic FC	Denmark	no
-1982-07-16	Norway	1	0	Sweden	Nordic FC	Denmark	yes
+1982-07-16	Norway	1	1	Sweden	Nordic FC	Denmark	yes
 1982-07-18	Denmark	2	1	Sweden	Nordic FC	Denmark	no
 1982-07-18	Finland	1	1	Norway	Nordic FC	Denmark	yes
 1982-08-18	Finland	0	6	Sweden	Euro Qualifying	Finland	no
@@ -465,7 +464,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1985-05-04	Belgium	3	1	France	Euro Qualifying	Belgium	no
 1985-05-05	Ireland	1	0	Northern Ireland	Euro Qualifying	Ireland	no
 1985-05-11	Finland	0	2	Denmark	Euro Qualifying	Finland	no
-1985-05-25	Northern Ireland	1	7	England	Euro Qualifying	Northern Ireland	no
+1985-05-25	Northern Ireland	1	8	England	Euro Qualifying	Northern Ireland	no
 1985-05-25	France	0	4	Sweden	Euro Qualifying	France	no
 1985-05-25	Hungary	2	3	Italy	Euro Qualifying	Hungary	no
 1985-05-29	Netherlands	1	1	Norway	Friendly	Netherlands	no
@@ -692,8 +691,8 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1988-08-27	Serbia	4	1	Bulgaria	Friendly	Serbia	no
 1988-09-04	Denmark	3	2	Norway	Euro Qualifying	Denmark	no
 1988-09-04	England	1	1	Finland	Euro Qualifying	England	no
+1988-09-17	Switzerland	0	10	Germany	Euro Qualifying	Switzerland	no
 1988-09-18	England	1	3	Norway	Euro Qualifying	England	no
-1988-09-18	Switzerland	0	0	Germany	Euro Qualifying	Switzerland	no
 1988-09-18	Sweden	4	0	Ireland	Euro Qualifying	Sweden	no
 1988-10-01	Netherlands	1	0	Sweden	Euro Qualifying	Netherlands	no
 1988-10-01	Belgium	5	0	Bulgaria	Euro Qualifying	Belgium	no
@@ -750,7 +749,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1989-10-14	Czechia	2	0	Bulgaria	Euro Qualifying	Czechia	no
 1989-10-14	Switzerland	0	4	Denmark	Euro Qualifying	Switzerland	no
 1989-10-15	Poland	1	3	France	Euro Qualifying	Poland	no
-1989-10-15	Norway	4	4	Belgium	Euro Qualifying	Norway	no
+1989-10-15	Norway	4	0	Belgium	Euro Qualifying	Norway	no
 1989-10-22	Sweden	4	1	Poland	Euro Qualifying	Sweden	no
 1989-10-28	Bulgaria	0	3	Hungary	Euro Qualifying	Bulgaria	no
 1989-10-31	England	1	1	Italy	Friendly	England	no
@@ -1202,7 +1201,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1993-09-22	Latvia	0	1	Slovakia	Euro Qualifying	Latvia	no
 1993-09-24	Norway	1	3	Germany	Friendly	Norway	no
 1993-09-24	France	2	1	Russia	Friendly	France	no
-1993-09-25	Slovenia	0	0	England	Euro Qualifying	Slovenia	no
+1993-09-25	Slovenia	0	10	England	Euro Qualifying	Slovenia	no
 1993-09-26	Finland	1	1	Hungary	Euro Qualifying	Finland	no
 1993-09-26	Iceland	2	1	Netherlands	Euro Qualifying	Iceland	no
 1993-09-29	Denmark	6	1	Bulgaria	Euro Qualifying	Denmark	no
@@ -1380,8 +1379,8 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1994-10-16	Australia	7	0	Papua New Guinea	OFC Champ	Australia	no
 1994-10-18	Switzerland	3	0	Slovakia	Friendly	Switzerland	no
 1994-10-18	Australia	1	0	New Zealand	OFC Champ	Australia	no
-1994-10-18	Papua New Guinea	1	0	Australia	OFC Champ	Papua New Guinea	no
-1994-10-20	Papua New Guinea	0	4	New Zealand	OFC Champ	Papua New Guinea	no
+1994-10-19	Papua New Guinea	0	4	Australia	OFC Champ	Papua New Guinea	no
+1994-10-20	Papua New Guinea	0	6	New Zealand	OFC Champ	Papua New Guinea	no
 1994-10-22	Austria	3	3	Czechia	Friendly	Austria	no
 1994-10-27	Germany	4	0	Russia	Euro Qualifying	Germany	no
 1994-10-29	Norway	4	2	Italy	Euro Qualifying	Norway	no
@@ -1434,8 +1433,8 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1995-03-18	Italy	4	1	Portugal	Algarve	Italy	no
 1995-03-18	Finland	1	1	Netherlands	Algarve	Finland	no
 1995-03-18	Norway	3	3	USA	Algarve	Norway	no
-1995-03-18	Sweden	2	2	Denmark	Algarve	Sweden	no
 1995-03-18	South Africa	1	7	Nigeria	CAF Champ	South Africa	no
+1995-03-19	Sweden	3	2	Denmark	Algarve	Sweden	no
 1995-03-24	France	2	0	Hungary	Friendly	France	no
 1995-03-26	Germany	3	2	Sweden	Euro	Germany	no
 1995-04-02	Spain	3	5	Hungary	Something	Spain	no
@@ -1679,7 +1678,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1996-05-11	China	3	0	Japan	USA Women's Cup	China	no
 1996-05-12	Sweden	1	1	Spain	Euro Qualifying	Sweden	no
 1996-05-12	USA	6	0	Canada	USA Women's Cup	USA	no
-1996-05-15	China	3	0	Canada	USA Women's Cup	China	no
+1996-05-15	China	5	0	Canada	USA Women's Cup	China	no
 1996-05-16	USA	4	0	Japan	USA Women's Cup	USA	no
 1996-05-16	Lithuania	2	1	Estonia	Friendly	Lithuania	no
 1996-05-17	Estonia	0	0	Latvia	Friendly	Estonia	no
@@ -1990,7 +1989,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1998-03-04	Chile	5	0	Venezuela	CONMEBOL Champ	Chile	no
 1998-03-05	Ecuador	5	2	Bolivia	CONMEBOL Champ	Ecuador	no
 1998-03-05	Argentina	2	1	Uruguay	CONMEBOL Champ	Argentina	no
-1998-03-05	Brazil	2	1	Colombia	CONMEBOL Champ	Brazil	no
+1998-03-05	Brazil	12	1	Colombia	CONMEBOL Champ	Brazil	no
 1998-03-06	Chile	0	1	Peru	CONMEBOL Champ	Chile	no
 1998-03-06	Brazil	14	0	Venezuela	CONMEBOL Champ	Brazil	no
 1998-03-07	Ecuador	3	0	Paraguay	CONMEBOL Champ	Ecuador	no
@@ -2037,7 +2036,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1998-04-10	Uganda	0	1	Egypt	CAF Champ	Uganda	no
 1998-04-11	Eswatini	0	6	South Africa	CAF Champ	Eswatini	no
 1998-04-11	France	2	3	Italy	UEFA Qualifying	France	no
-1998-04-12	Lesotho	4	2	Mozambique	CAF Champ	Lesotho	no
+1998-04-12	Lesotho	2	4	Mozambique	CAF Champ	Lesotho	no
 1998-04-12	Guinea	0	8	Ghana	CAF Champ	Guinea	no
 1998-04-12	Bulgaria	3	0	Greece	UEFA Qualifying	Bulgaria	no
 1998-04-15	Romania	5	0	Moldova	Friendly	Romania	no
@@ -2456,7 +2455,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 1999-11-13	India	0	3	Vietnam	AFC Champ	Philippines	yes
 1999-11-13	Taiwan	1	1	North Korea	AFC Champ	Philippines	yes
 1999-11-13	Hong Kong	0	12	China	AFC Champ	Philippines	yes
-1999-11-13	South Korea	11	0	Guam	AFC Champ	Philippines	yes
+1999-11-13	South Korea	8	0	Guam	AFC Champ	Philippines	yes
 1999-11-14	Thailand	0	1	Uzbekistan	AFC Champ	Philippines	yes
 1999-11-14	Philippines	0	6	Japan	AFC Champ	Philippines	no
 1999-11-14	Scotland	2	1	Czechia	UEFA Qualifying	Scotland	no
@@ -2935,7 +2934,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2001-11-28	Italy	3	0	Spain	UEFA Qualifying	Italy	no
 2001-11-28	Greece	1	2	Moldova	UEFA Qualifying	Greece	no
 2001-11-29	Guatemala	1	1	Honduras	Central American Games	Guatemala	no
-2001-11-29	Costa Rica	4	0	El Salvador	Central American Games	Costa Rica	no
+2001-11-29	Costa Rica	3	1	El Salvador	Central American Games	Costa Rica	no
 2001-12-01	Guatemala	4	0	El Salvador	Central American Games	Guatemala	no
 2001-12-01	Costa Rica	4	1	Honduras	Central American Games	Costa Rica	no
 2001-12-03	Singapore	0	14	Japan	AFC Champ	Taiwan	yes
@@ -3163,8 +3162,8 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2002-09-15	Denmark	1	1	France	UEFA Qualifying	Denmark	no
 2002-09-16	Iceland	2	2	England	UEFA Qualifying	Iceland	no
 2002-09-20	Zambia	1	4	South Africa	CAF Qualifying	Zambia	no
-2002-09-20	Gabon	1	1	Cameroon	CAF Qualifying	Gabon	no
 2002-09-20	Tanzania	0	5	Zimbabwe	CAF Qualifying	Tanzania	no
+2002-09-21	Gabon	0	0	Cameroon	CAF Qualifying	Gabon	no
 2002-09-21	Angola	1	0	Congo DR	CAF Qualifying	Angola	no
 2002-09-21	Senegal	0	3	Ghana	CAF Qualifying	Senegal	no
 2002-09-21	Mali	0	0	Morocco	CAF Qualifying	Mali	no
@@ -3310,7 +3309,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2003-03-27	Germany	5	0	Scotland	UEFA Qualifying	Germany	no
 2003-03-28	Switzerland	4	0	Slovakia	Friendly	Switzerland	no
 2003-03-29	South Africa	0	2	Nigeria	Friendly	South Africa	no
-2003-03-30	Italy	6	0	Serbia	UEFA Qualifying	Italy	no
+2003-03-30	Italy	8	0	Serbia	UEFA Qualifying	Italy	no
 2003-04-02	Bulgaria	0	4	Romania	Friendly	Bulgaria	no
 2003-04-03	Greece	0	2	Russia	Friendly	Greece	no
 2003-04-04	Cook Islands	1	5	Papua New Guinea	OFC Qualifying	Cook Islands	no
@@ -3392,7 +3391,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2003-06-11	Vietnam	4	2	Uzbekistan	AFC Champ	Thailand	yes
 2003-06-11	China	12	0	India	AFC Champ	Thailand	yes
 2003-06-12	South Korea	4	0	Singapore	AFC Champ	Thailand	yes
-2003-06-12	Thailand	0	4	North Korea	AFC Champ	Thailand	no
+2003-06-12	Thailand	0	14	North Korea	AFC Champ	Thailand	no
 2003-06-12	Mexico	0	4	Canada	Friendly	Mexico	no
 2003-06-13	Philippines	0	4	Taiwan	AFC Champ	Thailand	yes
 2003-06-13	Japan	7	0	Myanmar	AFC Champ	Thailand	yes
@@ -3412,7 +3411,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2003-06-19	North Korea	3	0	Japan	AFC Champ	Thailand	yes
 2003-06-19	China	3	1	South Korea	AFC Champ	Thailand	yes
 2003-06-21	Japan	0	1	South Korea	AFC Champ	Thailand	yes
-2003-06-21	North Korea	1	1	China	AFC Champ	Thailand	yes
+2003-06-21	North Korea	2	1	China	AFC Champ	Thailand	yes
 2003-06-28	Ireland	2	2	Romania	UEFA Qualifying	Ireland	no
 2003-06-29	Tonga	3	2	Vanuatu	Friendly	Tonga	no
 2003-06-29	Guam	1	0	Fiji	Friendly	Guam	no
@@ -3796,15 +3795,14 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2004-05-29	Equatorial Guinea	2	2	Congo	CAF Qualifying	Equatorial Guinea	no
 2004-05-29	Tanzania	4	0	Eritrea	African Championship qualification	Tanzania	no
 2004-05-30	Israel	3	1	Kazakhstan	UEFA Qualifying	Israel	no
-2004-05-30	Congo	2	0	Equatorial Guinea	CAF Qualifying	Congo	no
 2004-06-02	Iceland	0	3	France	UEFA Qualifying	Iceland	no
 2004-06-04	Greece	1	0	Serbia	Friendly	Greece	no
 2004-06-05	Czechia	4	1	Ukraine	UEFA Qualifying	Czechia	no
 2004-06-06	USA	1	1	Japan	Friendly	USA	no
 2004-06-06	Greece	3	3	Serbia	Friendly	Greece	no
+2004-06-12	Congo	2	0	Equatorial Guinea	CAF Qualifying	Congo	no
 2004-06-12	Tanzania	4	0	Eritrea	CAF Qualifying	Tanzania	no
 2004-06-12	Eritrea	1	1	Tanzania	CAF Qualifying	Eritrea	no
-2004-06-12	Congo	2	0	Equatorial Guinea	African Championship qualification	Congo	no
 2004-06-25	Ireland	5	0	Malta	UEFA Qualifying	Ireland	no
 2004-06-26	Italy	2	1	Sweden	UEFA Qualifying	Italy	no
 2004-06-29	China	0	2	Australia	Friendly	China	no
@@ -3812,29 +3810,23 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2004-07-03	USA	1	0	Canada	Friendly	USA	no
 2004-07-05	Greece	0	1	Russia	Friendly	Greece	no
 2004-07-08	Mexico	1	2	Australia	Friendly	Mexico	no
-2004-07-10	Senegal	2	8	Nigeria	African Championship qualification	Senegal	no
+2004-07-10	Senegal	2	8	Nigeria	CAF Qualifying	Senegal	no
 2004-07-11	Mexico	2	0	Australia	Friendly	Mexico	no
 2004-07-11	Congo	0	2	Cameroon	CAF Qualifying	Congo	no
-2004-07-11	Cameroon	0	0	Congo	CAF Qualifying	Cameroon	no
 2004-07-11	Malawi	0	4	Ethiopia	CAF Qualifying	Malawi	no
-2004-07-11	Ethiopia	5	0	Malawi	CAF Qualifying	Ethiopia	no
 2004-07-11	Tanzania	0	3	Zimbabwe	CAF Qualifying	Tanzania	no
-2004-07-11	Zimbabwe	4	0	Tanzania	CAF Qualifying	Zimbabwe	no
-2004-07-11	Mali	2	2	Algeria	African Championship qualification	Mali	no
-2004-07-11	Guinea	0	13	Ghana	African Championship qualification	Guinea	no
+2004-07-11	Mali	2	2	Algeria	CAF Qualifying	Mali	no
+2004-07-11	Guinea	0	13	Ghana	CAF Qualifying	Guinea	no
 2004-07-21	USA	3	1	Australia	Friendly	USA	no
 2004-07-21	Germany	0	1	Norway	Friendly	Germany	no
 2004-07-23	Germany	3	1	Nigeria	Friendly	Germany	no
 2004-07-24	Sweden	0	4	Norway	Friendly	Sweden	no
-2004-07-24	Mali	2	2	Algeria	CAF Qualifying	Mali	no
 2004-07-24	Algeria	1	0	Mali	CAF Qualifying	Algeria	no
-2004-07-24	Guinea	0	13	Ghana	CAF Qualifying	Guinea	no
 2004-07-24	Ghana	9	0	Guinea	CAF Qualifying	Ghana	no
-2004-07-25	Senegal	2	8	Nigeria	CAF Qualifying	Senegal	no
+2004-07-25	Cameroon	0	0	Congo	CAF Qualifying	Cameroon	no
+2004-07-25	Ethiopia	5	0	Malawi	CAF Qualifying	Ethiopia	no
+2004-07-25	Zimbabwe	4	0	Tanzania	CAF Qualifying	Zimbabwe	no
 2004-07-25	Nigeria	4	1	Senegal	CAF Qualifying	Nigeria	no
-2004-07-25	Cameroon	0	0	Congo	African Championship qualification	Cameroon	no
-2004-07-25	Ethiopia	5	0	Malawi	African Championship qualification	Ethiopia	no
-2004-07-25	Zimbabwe	4	0	Tanzania	African Championship qualification	Zimbabwe	no
 2004-07-30	Japan	3	0	Canada	Friendly	Japan	no
 2004-07-30	Slovenia	0	2	Czechia	Friendly	Slovenia	no
 2004-08-01	USA	3	1	China	Friendly	USA	no
@@ -5136,12 +5128,12 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2007-12-10	Vietnam	2	1	Myanmar	SE Asian Games	Vietnam	no
 2007-12-12	Laos	0	5	Myanmar	SE Asian Games	Laos	no
 2007-12-13	Thailand	2	0	Vietnam	SE Asian Games	Thailand	no
+2007-12-15	Namibia	6	1	Botswana	CAF Qualifying	Namibia	no
 2007-12-16	China	1	0	New Zealand	Friendly	China	no
-2007-12-16	Algeria	1	2	Morocco	CAF Qualifying	Algeria	no
-2007-12-16	Zambia	3	2	Zimbabwe	CAF Qualifying	Zambia	no
-2007-12-16	Tanzania	0	1	Eritrea	CAF Qualifying	Tanzania	no
-2007-12-16	Namibia	1	6	Botswana	CAF Qualifying	Namibia	no
-2007-12-16	Ivory Coast	0	2	Senegal	CAF Qualifying	Ivory Coast	no
+2007-12-16	Algeria	2	1	Morocco	CAF Qualifying	Algeria	no
+2007-12-16	Zambia	2	3	Zimbabwe	CAF Qualifying	Zambia	no
+2007-12-16	Tanzania	1	0	Eritrea	CAF Qualifying	Tanzania	no
+2007-12-16	Ivory Coast	2	0	Senegal	CAF Qualifying	Ivory Coast	no
 2007-12-19	China	4	0	New Zealand	Friendly	China	no
 2008-01-15	USA	4	0	Canada	Four Nations	USA	no
 2008-01-15	China	2	0	Finland	Four Nations	China	no
@@ -5202,15 +5194,15 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2008-03-07	Ireland	1	4	Iceland	Algarve	Ireland	no
 2008-03-07	Norway	3	1	China	Algarve	Norway	no
 2008-03-07	Morocco	0	6	France	Friendly	Morocco	no
+2008-03-07	Algeria	1	2	Tunisia	CAF Qualifying	Algeria	no
 2008-03-08	Papua New Guinea	0	2	New Zealand	Olympic Qualifying	Papua New Guinea	no
 2008-03-08	Slovakia	1	1	Slovenia	Friendly	Slovakia	no
-2008-03-08	Algeria	2	1	Tunisia	CAF Qualifying	Algeria	no
 2008-03-08	Congo DR	1	1	Congo	CAF Qualifying	Congo DR	no
-2008-03-08	South Africa	0	2	Zimbabwe	CAF Qualifying	South Africa	no
-2008-03-08	Cameroon	1	2	Tanzania	CAF Qualifying	Cameroon	no
-2008-03-08	Nigeria	1	10	Namibia	CAF Qualifying	Nigeria	no
-2008-03-08	Mali	0	3	Guinea	CAF Qualifying	Mali	no
-2008-03-08	Ghana	0	3	Ivory Coast	CAF Qualifying	Ghana	no
+2008-03-08	South Africa	2	0	Zimbabwe	CAF Qualifying	South Africa	no
+2008-03-08	Cameroon	2	1	Tanzania	CAF Qualifying	Cameroon	no
+2008-03-08	Nigeria	10	1	Namibia	CAF Qualifying	Nigeria	no
+2008-03-08	Mali	3	0	Guinea	CAF Qualifying	Mali	no
+2008-03-08	Ghana	3	0	Ivory Coast	CAF Qualifying	Ghana	no
 2008-03-09	Japan	3	1	Russia	Cyprus Cup	Japan	no
 2008-03-09	Canada	0	2	Scotland	Cyprus Cup	Canada	no
 2008-03-10	Denmark	1	0	Finland	Algarve	Denmark	no
@@ -8898,7 +8890,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2016-03-05	Netherlands	1	4	Norway	Olympic Qualifying	Netherlands	no
 2016-03-05	Sweden	1	0	Switzerland	Olympic Qualifying	Netherlands	yes
 2016-03-05	United Arab Emirates	1	0	Maldives	Friendly	United Arab Emirates	no
-2016-03-05	Botswana	6	0	Mauritius	CAF Qualifying	Cameroon	yes
+2016-03-05	Botswana	7	0	Mauritius	CAF Qualifying	Cameroon	yes
 2016-03-05	Burkina Faso	0	0	Tunisia	CAF Qualifying	Cameroon	yes
 2016-03-05	Mali	0	0	Morocco	CAF Qualifying	Cameroon	yes
 2016-03-05	Zambia	3	1	Namibia	CAF Qualifying	Cameroon	yes
@@ -8950,7 +8942,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2016-03-19	Tunisia	2	0	Burkina Faso	CAF Qualifying	Cameroon	yes
 2016-03-19	Morocco	1	2	Mali	CAF Qualifying	Cameroon	yes
 2016-03-19	Guinea	1	0	Senegal	CAF Qualifying	Cameroon	yes
-2016-03-19	Egypt	5	0	Libya	CAF Qualifying	Cameroon	yes
+2016-03-20	Egypt	4	0	Libya	CAF Qualifying	Cameroon	yes
 2016-03-20	Zimbabwe	1	1	Tanzania	CAF Qualifying	Cameroon	yes
 2016-03-25	Cameroon	0	2	South Africa	Friendly	Cameroon	no
 2016-03-25	Ethiopia	1	1	Algeria	CAF Qualifying	Cameroon	yes
@@ -9618,7 +9610,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2017-09-18	France	3	1	Spain	Friendly	France	no
 2017-09-19	Romania	0	1	Italy	WCQ	Romania	no
 2017-09-19	Belarus	1	0	Albania	WCQ	Belarus	no
-2017-09-19	Norway	6	0	Slovakia	WCQ	Norway	no
+2017-09-19	Norway	6	1	Slovakia	WCQ	Norway	no
 2017-09-19	Czechia	0	1	Germany	WCQ	Czechia	no
 2017-09-19	Croatia	0	2	Sweden	WCQ	Croatia	no
 2017-09-19	Hungary	1	6	Denmark	WCQ	Hungary	no
@@ -9903,7 +9895,6 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2018-04-09	Venezuela	8	0	Bolivia	WCQ	Chile	yes
 2018-04-09	Ecuador	3	6	Argentina	WCQ	Chile	yes
 2018-04-09	France	1	0	Canada	Friendly	France	no
-2018-04-09	Equatorial Guinea	2	0	Kenya	Africa Cup of Nations qualification	Equatorial Guinea	no
 2018-04-10	Bosnia and Herzegovina	0	2	England	WCQ	Bosnia and Herzegovina	no
 2018-04-10	Slovenia	0	4	Germany	WCQ	Slovenia	no
 2018-04-10	Albania	1	0	Belarus	WCQ	Albania	no
@@ -9969,7 +9960,6 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2018-05-05	Dominican Republic	1	5	Cuba	WCQ	Dominican Republic	no
 2018-05-07	Dominican Republic	0	0	Puerto Rico	WCQ	Dominican Republic	no
 2018-05-07	Cuba	11	0	Aruba	WCQ	Dominican Republic	yes
-2018-05-07	Burkina Faso	2	1	Gambia	Africa Cup of Nations qualification	Burkina Faso	no
 2018-05-09	Anguilla	1	2	Aruba	WCQ	Dominican Republic	yes
 2018-05-09	Cuba	2	2	Puerto Rico	WCQ	Dominican Republic	yes
 2018-05-09	Guadeloupe	0	13	Jamaica	WCQ	Haiti	yes
@@ -10350,7 +10340,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2018-11-24	Equatorial Guinea	0	6	Nigeria	CAF Champ	Ghana	yes
 2018-11-24	New Caledonia	2	0	Samoa	WCQ	New Caledonia	no
 2018-11-24	Tonga	1	0	Cook Islands	WCQ	New Caledonia	yes
-2018-11-25	Fiji	0	0	New Zealand	WCQ	New Caledonia	yes
+2018-11-25	Fiji	0	10	New Zealand	WCQ	New Caledonia	yes
 2018-11-25	Afghanistan	0	6	Iran	CAFA Championship	Uzbekistan	yes
 2018-11-25	Uzbekistan	11	0	Tajikistan	CAFA Championship	Uzbekistan	no
 2018-11-27	Cameroon	0	0	Nigeria	CAF Champ	Ghana	yes
@@ -10427,7 +10417,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2019-02-27	England	2	1	Brazil	Something	USA	yes
 2019-02-27	USA	2	2	Japan	Something	USA	no
 2019-02-27	Jordan	0	6	Northern Ireland	Something	Turkmenistan	yes
-2019-02-27	Turkmenistan	0	1	Romania	Something	Turkmenistan	no
+2019-02-27	Turkmenistan	0	13	Romania	Something	Turkmenistan	no
 2019-02-27	India	0	1	Uzbekistan	Something	Turkmenistan	yes
 2019-02-27	Sweden	4	1	Switzerland	Algarve	Portugal	yes
 2019-02-27	Spain	2	0	Netherlands	Algarve	Portugal	yes
@@ -10732,13 +10722,13 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2019-07-28	Paraguay	0	0	Colombia	Something	Paraguay	no
 2019-07-31	Zimbabwe	4	1	Angola	Something	Zimbabwe	no
 2019-07-31	Malawi	2	0	Madagascar	Something	Malawi	no
-2019-07-31	South Africa	1	0	Comoros	Something	South Africa	no
+2019-07-31	South Africa	17	0	Comoros	Something	South Africa	no
 2019-07-31	Mexico	1	2	Paraguay	Something	Mexico	no
 2019-07-31	Jamaica	0	2	Colombia	Something	Jamaica	no
 2019-07-31	Panama	0	1	Argentina	Something	Panama	no
 2019-07-31	Costa Rica	3	1	Peru	Something	Costa Rica	no
 2019-08-01	Mozambique	1	3	Eswatini	Something	Mozambique	no
-2019-08-01	Zambia	1	0	Mauritius	Something	Zambia	no
+2019-08-01	Zambia	15	0	Mauritius	Something	Zambia	no
 2019-08-01	Namibia	0	1	Botswana	Something	Namibia	no
 2019-08-02	Comoros	1	5	Madagascar	Something	Comoros	no
 2019-08-02	Zimbabwe	4	0	Mozambique	Something	Zimbabwe	no
@@ -10751,7 +10741,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2019-08-03	Argentina	0	0	Costa Rica	Something	Argentina	no
 2019-08-03	Panama	1	1	Peru	Something	Panama	no
 2019-08-03	USA	3	0	Ireland	Friendly	United States	yes
-2019-08-05	Malawi	1	0	Comoros	Something	Malawi	no
+2019-08-05	Malawi	13	0	Comoros	Something	Malawi	no
 2019-08-05	South Africa	3	0	Madagascar	Something	South Africa	no
 2019-08-05	Zimbabwe	7	0	Eswatini	Something	Zimbabwe	no
 2019-08-05	Mozambique	1	3	Angola	Something	Mozambique	no
@@ -10952,7 +10942,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2019-11-12	Northern Ireland	0	0	Wales	UEFA Qualifying	Northern Ireland	no
 2019-11-12	Greece	1	1	Ireland	UEFA Qualifying	Greece	no
 2019-11-12	Israel	1	3	Bosnia and Herzegovina	UEFA Qualifying	Israel	no
-2019-11-12	Denmark	1	0	Georgia	UEFA Qualifying	Denmark	no
+2019-11-12	Denmark	14	0	Georgia	UEFA Qualifying	Denmark	no
 2019-11-12	Portugal	1	1	Finland	UEFA Qualifying	Portugal	no
 2019-11-12	Cameroon	2	1	Ivory Coast	Olympic Qualifying	Cameroon	no
 2019-11-12	Netherlands	4	1	Slovenia	UEFA Qualifying	Netherlands	no
@@ -10968,7 +10958,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2019-11-16	Burundi	5	0	Zanzibar	CECAFA	Burundi	no
 2019-11-16	Tanzania	9	0	South Sudan	CECAFA	Tanzania	no
 2019-11-17	Ethiopia	0	2	Kenya	CECAFA	Ethiopia	no
-2019-11-17	Uganda	1	0	Djibouti	CECAFA	Uganda	no
+2019-11-17	Uganda	13	0	Djibouti	CECAFA	Uganda	no
 2019-11-18	Burundi	0	4	Tanzania	CECAFA	Burundi	no
 2019-11-18	South Sudan	5	0	Zanzibar	CECAFA	South Sudan	no
 2019-11-19	Uganda	1	0	Ethiopia	CECAFA	Uganda	no
@@ -11577,7 +11567,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2021-10-18	Myanmar	4	0	Lebanon	AFC Qualifying	Myanmar	no
 2021-10-18	Sierra Leone	0	2	Gambia	CAF Qualifying	Sierra Leone	no
 2021-10-18	United Arab Emirates	2	1	Guam	AFC Qualifying	United Arab Emirates	no
-2021-10-20	Algeria	1	0	Sudan	CAF Qualifying	Algeria	no
+2021-10-20	Algeria	14	0	Sudan	CAF Qualifying	Algeria	no
 2021-10-20	Angola	1	5	Botswana	CAF Qualifying	Angola	no
 2021-10-20	Burkina Faso	2	1	Benin	CAF Qualifying	Burkina Faso	no
 2021-10-20	Central African Republic	0	1	Cameroon	CAF Qualifying	Central African Republic	no
@@ -11688,7 +11678,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2021-11-19	El Salvador	0	1	Honduras	Friendly	El Salvador	no
 2021-11-25	Albania	0	7	Norway	WCQ	Albania	no
 2021-11-25	Azerbaijan	0	4	Russia	WCQ	Azerbaijan	no
-2021-11-25	Belgium	1	0	Armenia	WCQ	Belgium	no
+2021-11-25	Belgium	19	0	Armenia	WCQ	Belgium	no
 2021-11-25	Bosnia and Herzegovina	0	3	Denmark	WCQ	Bosnia and Herzegovina	no
 2021-11-25	Brazil	6	1	India	Something	Brazil	no
 2021-11-25	Chile	1	0	Venezuela	Something	Chile	no
@@ -11739,7 +11729,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2021-11-30	Denmark	3	1	Russia	WCQ	Denmark	no
 2021-11-30	Dominican Republic	1	1	Trinidad and Tobago	Friendly	Dominican Republic	no
 2021-11-30	Ecuador	2	2	Argentina	Friendly	Ecuador	no
-2021-11-30	England	2	0	Latvia	WCQ	England	no
+2021-11-30	England	20	0	Latvia	WCQ	England	no
 2021-11-30	France	2	0	Wales	WCQ	France	no
 2021-11-30	Hungary	4	2	Ukraine	WCQ	Hungary	no
 2021-11-30	South Korea	0	2	New Zealand	Friendly	South Korea	no
@@ -11761,7 +11751,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2021-12-01	Venezuela	2	1	India	Something	Venezuela	no
 2021-12-18	Montenegro	1	0	Bosnia and Herzegovina	Friendly	Montenegro	no
 2022-01-20	China	4	0	Taiwan	AFC Champ	China	no
-2022-01-21	Australia	1	0	Indonesia	AFC Champ	Australia	no
+2022-01-21	Australia	18	0	Indonesia	AFC Champ	Australia	no
 2022-01-21	Japan	5	0	Myanmar	AFC Champ	Japan	no
 2022-01-21	South Korea	3	0	Vietnam	AFC Champ	South Korea	no
 2022-01-21	Thailand	0	1	Philippines	AFC Champ	Thailand	no
@@ -11885,7 +11875,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2022-02-22	Mali	1	0	Senegal	CAF Qualifying	Mali	no
 2022-02-22	Morocco	4	0	Moldova	Friendly	Morocco	no
 2022-02-22	Namibia	1	1	Zambia	CAF Qualifying	Namibia	no
-2022-02-22	Nicaragua	1	0	Turks and Caicos Islands	WCQ	Nicaragua	no
+2022-02-22	Nicaragua	19	0	Turks and Caicos Islands	WCQ	Nicaragua	no
 2022-02-22	Paraguay	2	0	Uruguay	Friendly	Paraguay	no
 2022-02-22	Scotland	0	0	Hungary	Pinatar	Scotland	no
 2022-02-22	Slovakia	2	0	Poland	Pinatar	Slovakia	no
@@ -12124,7 +12114,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2022-07-07	Cambodia	0	3	Vietnam	AFF Championship	Philippines	yes
 2022-07-08	Trinidad and Tobago	0	4	Costa Rica	WCQ	Mexico	yes
 2022-07-08	Panama	0	1	Canada	WCQ	Mexico	yes
-2022-07-08	Morocco	1	1	Senegal	WCQ	Morocco	no
+2022-07-08	Morocco	1	0	Senegal	WCQ	Morocco	no
 2022-07-08	Burkina Faso	2	2	Uganda	WCQ	Morocco	yes
 2022-07-08	Bolivia	1	6	Ecuador	WCQ	Colombia	yes
 2022-07-08	Spain	4	1	Finland	Euro	England	yes
@@ -12309,7 +12299,7 @@ date	home_team	home_goals	away_goals	away_team	competition	location	neutral
 2022-09-06	Armenia	0	7	Belgium	WCQ	Armenia	no
 2022-09-06	Norway	5	0	Albania	WCQ	Norway	no
 2022-09-06	Poland	7	0	Kosovo	WCQ	Poland	no
-2022-09-06	Switzerland	1	0	Moldova	WCQ	Switzerland	no
+2022-09-06	Switzerland	15	0	Moldova	WCQ	Switzerland	no
 2022-09-06	Italy	2	0	Romania	WCQ	Italy	no
 2022-09-06	Portugal	4	0	Turkey	WCQ	Portugal	no
 2022-09-06	Israel	0	2	Serbia	WCQ	Israel	no
