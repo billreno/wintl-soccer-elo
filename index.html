@@ -83,6 +83,31 @@
 #wintl-elo .rv-more button:hover { color: #111; text-decoration: underline; }
 @media (max-width: 760px) { #wintl-elo .rv-grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { #wintl-elo table.gm-new th, #wintl-elo table.gm-new td { padding: 5px 3px; font-size: 12px; } #wintl-elo table.gm-new td.gdate { white-space: normal; } #wintl-elo .rv-grid table th, #wintl-elo .rv-grid table td { font-size: 12px; padding: 6px 2px; } }
+#wintl-elo .br-wrap { max-width: 720px; margin: 0 auto 6px; }
+#wintl-elo .br-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 10px; margin: 6px 0; }
+#wintl-elo .br-lab { text-align: right; font-size: 13px; color: #333; white-space: nowrap; }
+#wintl-elo .br-line { display: grid; grid-template-columns: minmax(0, 1fr) 118px; align-items: center; gap: 8px; margin: 2px 0; }
+#wintl-elo .br-track { background: #f1f1f1; border-radius: 4px; height: 16px; overflow: hidden; }
+#wintl-elo .br-bar { height: 100%; border-radius: 4px; min-width: 0; }
+#wintl-elo .br-val { font-size: 12px; color: #444; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#wintl-elo .br-legend { text-align: center; font-size: 13px; margin: 0 0 6px; }
+#wintl-elo .br-legend span { margin: 0 8px; }
+#wintl-elo .br-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+#wintl-elo .br-total { text-align: center; font-size: 12px; color: #777; margin-top: 6px; }
+#wintl-elo .mf-single { max-width: 520px; margin: 22px auto 0; }
+#wintl-elo .mf-box, #wintl-elo .mt-box { border: 1px solid rgba(0,0,0,0.12); border-radius: 10px; padding: 12px 10px 8px; background: #fff; box-sizing: border-box; }
+#wintl-elo .mf-box table, #wintl-elo .mt-box table { width: 100%; }
+#wintl-elo .mf-box table th, #wintl-elo .mf-box table td { text-align: center; padding: 6px 4px; white-space: nowrap; }
+#wintl-elo .mf-box table td.rv-opp { white-space: normal; }
+#wintl-elo .mt-box { max-width: 900px; margin: 0 auto; }
+#wintl-elo .cmp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 26px; align-items: start; }
+#wintl-elo .cmp-col { min-width: 0; }
+#wintl-elo .cmp-col + .cmp-col { border-left: 1px solid rgba(0,0,0,0.08); padding-left: 24px; }
+#wintl-elo .cmp-name { text-align: center; font-size: 22px; margin: 0 0 8px; }
+#wintl-elo .rv-grid.rv-stack { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+#wintl-elo .cmp-col .br-wrap { max-width: 100%; }
+@media (max-width: 860px) { #wintl-elo .cmp-cols { grid-template-columns: minmax(0, 1fr); } #wintl-elo .cmp-col + .cmp-col { border-left: none; padding-left: 0; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 18px; } }
+@media (max-width: 560px) { #wintl-elo .br-row { grid-template-columns: 70px minmax(0, 1fr); gap: 6px; } #wintl-elo .br-line { grid-template-columns: minmax(0, 1fr) 96px; gap: 6px; } #wintl-elo .br-val { font-size: 11px; } }
 </style>
 </head>
 <body>
@@ -92,7 +117,6 @@
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="ratings">Ratings</button>
     <button class="tab" data-tab="games">Games</button>
-    <button class="tab" data-tab="h2h">Head-to-head</button>
     <button class="tab" data-tab="rankings">Rankings by date</button>
     <button class="tab" data-tab="teams">Teams</button>
   </div>
@@ -133,19 +157,6 @@
     <div class="gm-helpbox" id="gm-helpbox" hidden></div>
     <div class="tblwrap"><table id="gm-table" class="gm-new"></table></div>
     <div class="pager"><button class="btn" id="gm-prev">‹ Prev</button><span id="gm-page"></span><button class="btn" id="gm-next">Next ›</button></div>
-  </div>
-
-  <!-- H2H -->
-  <div class="panel" id="p-h2h">
-    <h2>Head-to-head</h2>
-    <div class="controls">
-      <label class="ctl">Team A <select id="hh-a"></select></label>
-      <label class="ctl">Team B <select id="hh-b"></select></label>
-    </div>
-    <div class="cards" id="hh-cards"></div>
-    <div class="chartwrap"><svg id="hh-svg" viewBox="0 0 1100 380" aria-label="Head-to-head Elo lines"></svg><div class="tip" id="hh-tip"></div></div>
-    <div class="chartwrap"><svg id="hh-brush" viewBox="0 0 1100 70" aria-label="Time range"></svg></div>
-    <div class="tblwrap"><table id="hh-table"></table></div>
   </div>
 
   <!-- RANKINGS -->
@@ -292,7 +303,6 @@
     tabs.forEach(function (b) { b.classList.toggle('on', b.dataset.tab === name); });
     root.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + name); });
     if (name === 'ratings') drawRatings();
-    if (name === 'h2h') drawH2H();
   }
   tabs.forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); }); });
 
@@ -302,7 +312,7 @@
     sel.innerHTML = (anyLabel ? '<option value="">' + anyLabel + '</option>' : '') + names.map(function (x) { return '<option value="' + x[1] + '">' + esc(x[0]) + '</option>'; }).join('');
   }
   ['gm-team', 'gm-opp'].forEach(function (id) { fillTeamSelect($(id), id === 'gm-team' ? 'Any team' : 'Any opponent'); });
-  ['hh-a', 'hh-b', 'tm-sel'].forEach(function (id) { fillTeamSelect($(id)); });
+  ['tm-sel'].forEach(function (id) { fillTeamSelect($(id)); });
   fillTeamSelect($('tm-cmp'), '—');
   ['rt-fed', 'rk-fed'].forEach(function (id) { FEDS.forEach(function (f, i) { if (!f) return; var o = document.createElement('option'); o.value = i; o.textContent = f; $(id).appendChild(o); }); });
   COMPS.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return a[0].localeCompare(b[0]); }).forEach(function (x) { var o = document.createElement('option'); o.value = x[1]; o.textContent = x[0]; $('gm-comp').appendChild(o); });
@@ -666,71 +676,7 @@
     return pts;
   }
   function ratingAtOrBefore(ti, t) { return ratingBefore(ti, t + 1); }
-  var HZ = { key: null, b0: T0, b1: T1, x0: T0, x1: T1, hoverT: null };
   var TZ = { key: null, b0: T0, b1: T1, x0: T0, x1: T1, hoverT: null };
-  function drawH2H() {
-    var A = +$('hh-a').value, Bt = +$('hh-b').value;
-    var svg = $('hh-svg'); svg.innerHTML = '';
-    if (A === Bt) { $('hh-cards').innerHTML = '<div class="card">Pick two different teams.</div>'; $('hh-table').innerHTML = ''; return; }
-    var ms = G.filter(function (g) { return (g.a === A && g.b === Bt) || (g.a === Bt && g.b === A); });
-    var w = 0, d = 0, l = 0, gf = 0, ga = 0;
-    ms.forEach(function (g) { var fa = g.a === A ? g.sa : g.sb, fb = g.a === A ? g.sb : g.sa; gf += fa; ga += fb; if (fa > fb) w++; else if (fa < fb) l++; else d++; });
-    var lastA = ratingBefore(A, T1 + DAY), lastB = ratingBefore(Bt, T1 + DAY);
-    $('hh-cards').innerHTML = '<div class="card"><b>' + ms.length + '</b>matches</div><div class="card"><b>' + w + '–' + d + '–' + l + '</b>' + esc(TEAMS[A]) + ' W–D–L</div><div class="card"><b>' + gf + '–' + ga + '</b>goals ' + esc(TEAMS[A]) + '–' + esc(TEAMS[Bt]) + '</div><div class="card"><b>' + (lastA === null ? '—' : r0(lastA)) + ' vs ' + (lastB === null ? '—' : r0(lastB)) + '</b>current Elo</div>';
-    // chart of both teams
-    var W = 1100, Hh = 380, L = 60, Rt = 120, Tp = 14, Btm = 36;
-    var hkey = A + ':' + Bt;
-    if (HZ.key !== hkey) { var sp = spanOf([A, Bt]); HZ.key = hkey; HZ.b0 = sp[0]; HZ.b1 = sp[1]; HZ.x0 = sp[0]; HZ.x1 = sp[1]; HZ.hoverT = null; }
-    var X = function (t) { return L + (t - HZ.x0) / (HZ.x1 - HZ.x0) * (W - L - Rt); };
-    var ymin = Infinity, ymax = -Infinity;
-    [A, Bt].forEach(function (ti) {
-      var hh0 = hist(ti), pv = null;
-      hh0.forEach(function (p) { if (p.t < HZ.x0) { pv = p; return; } if (p.t > HZ.x1) return; ymin = Math.min(ymin, p.r); ymax = Math.max(ymax, p.r); });
-      if (pv) { ymin = Math.min(ymin, pv.r); ymax = Math.max(ymax, pv.r); }
-    });
-    if (!isFinite(ymin)) { ymin = 0; ymax = 1; }
-    var st = niceStep(ymax - ymin || 100, 5); ymin = Math.floor(ymin / st) * st; ymax = Math.ceil(ymax / st) * st;
-    var Y = function (r) { return Tp + (ymax - r) / (ymax - ymin) * (Hh - Tp - Btm); };
-    for (var v = ymin; v <= ymax; v += st) { el('line', { x1: L, x2: W - Rt, y1: Y(v), y2: Y(v), stroke: '#eee' }, svg); var tx = el('text', { x: L - 8, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#888' }, svg); tx.textContent = v; }
-    xTicks(HZ.x0, HZ.x1).forEach(function (tk) { var tx = el('text', { x: X(tk.t), y: Hh - Btm + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#888' }, svg); tx.textContent = tk.label; });
-    var hst = assignStyles((ratingBefore(A, T1 + DAY) || 0) >= (ratingBefore(Bt, T1 + DAY) || 0) ? [A, Bt] : [Bt, A]);
-    [A, Bt].forEach(function (ti, o) {
-      var h = hist(ti), hs = hst[ti];
-      var pts = stepPts(h, HZ.x0, HZ.x1, X, Y);
-      var pl = el('polyline', { points: pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '), fill: 'none', stroke: hs.c, 'stroke-width': 2 }, svg);
-      applyDash(pl, hs);
-      if (h.length) { var tx = el('text', { x: W - Rt + 8, y: Y(h[h.length - 1].r) + 4 + (o ? 12 : -6), 'font-size': 12, fill: hs.c }, svg); tx.textContent = TEAMS[ti]; }
-    });
-    ms.forEach(function (g) { if (g.t >= HZ.x0 && g.t <= HZ.x1) el('circle', { cx: X(g.t), cy: Hh - Btm + 2, r: 2.5, fill: '#333' }, svg); });
-    if (HZ.hoverT !== null) el('line', { x1: X(HZ.hoverT), x2: X(HZ.hoverT), y1: Tp, y2: Hh - Btm, stroke: '#333', 'stroke-width': 1, opacity: 0.5 }, svg);
-    svg._X = X; svg._L = L; svg._R = W - Rt;
-    drawBrushFor('hh-brush', HZ, [A, Bt].map(function (ti) { return { ti: ti, c: hst[ti].c }; }));
-    var html = '<thead><tr><th>Date</th><th>Team 1</th><th class="num">Score</th><th>Team 2</th><th>Competition</th><th>Location</th><th class="num">Team 1 Elo</th><th class="num">±</th><th class="num">Team 2 Elo</th></tr></thead><tbody>';
-    ms.slice().reverse().forEach(function (g) { html += '<tr>' + gameRowHtml(g) + '</tr>'; });
-    $('hh-table').innerHTML = html + '</tbody>';
-  }
-  $('hh-a').addEventListener('change', drawH2H); $('hh-b').addEventListener('change', drawH2H);
-  (function () {
-    var svg = $('hh-svg'), tip = $('hh-tip');
-    function toSvgX(ev) { var rc = svg.getBoundingClientRect(); return (ev.clientX - rc.left) / rc.width * 1100; }
-    svg.addEventListener('pointermove', function (ev) {
-      if (!svg._X) return;
-      var px = toSvgX(ev); if (px < svg._L || px > svg._R) return;
-      var t = HZ.x0 + (px - svg._L) / (svg._R - svg._L) * (HZ.x1 - HZ.x0);
-      HZ.hoverT = Math.max(HZ.x0, Math.min(HZ.x1, t));
-      drawH2H();
-      var A = +$('hh-a').value, Bt = +$('hh-b').value;
-      tip.innerHTML = '<b>' + fdate(HZ.hoverT) + '</b>' + [A, Bt].map(function (ti) { var r = ratingAtOrBefore(ti, HZ.hoverT); return '<br>' + esc(TEAMS[ti]) + ' · ' + (r === null ? '—' : r0(r)); }).join('');
-      tip.style.display = 'block';
-      var wrap = svg.parentNode.getBoundingClientRect();
-      var left = ev.clientX - wrap.left + 14; if (left + 180 > wrap.width) left = ev.clientX - wrap.left - 190;
-      tip.style.left = left + 'px'; tip.style.top = (ev.clientY - wrap.top + 10) + 'px';
-    });
-    svg.addEventListener('pointerleave', function () { HZ.hoverT = null; tip.style.display = 'none'; drawH2H(); });
-    attachBrush('hh-brush', HZ, drawH2H);
-  })();
-  (function () { var i = TEAMS.indexOf('USA'), j = TEAMS.indexOf('Germany'); if (i >= 0) $('hh-a').value = i; if (j >= 0) $('hh-b').value = j; })();
-
   // ---------- rankings by date ----------
   var RK = [];
   function renderRankings() {
@@ -755,26 +701,64 @@
   });
 
   // ---------- team page ----------
+  // ---------- time spent by world rank ----------
+  var RANKDAYS = null;
+  function rankBracket(r) { return r === 1 ? 0 : r <= 5 ? 1 : r <= 10 ? 2 : r <= 20 ? 3 : r <= 50 ? 4 : 5; }
+  function rankDaysAll() {
+    if (RANKDAYS) return RANKDAYS;
+    var acc = TEAMS.map(function () { return [0, 0, 0, 0, 0, 0]; });
+    var dates = [];
+    G.forEach(function (g) { if (!dates.length || dates[dates.length - 1] !== g.t) dates.push(g.t); });
+    for (var di = 0; di < dates.length; di++) {
+      var day = dates[di];
+      var end = di + 1 < dates.length ? dates[di + 1] : T1 + DAY; // rank holds until the next match day
+      var days = Math.round((end - day) / DAY);
+      if (days <= 0) continue;
+      rankingAt(day + DAY).forEach(function (o) { acc[o.ti][rankBracket(o.rank)] += days; });
+    }
+    RANKDAYS = acc;
+    return acc;
+  }
+  var BR_LABELS = ['#1', '2–5', '6–10', '11–20', '21–50', '51 or lower'];
+  function tint(hex, f) {
+    var c = hexRgb(hex);
+    return 'rgb(' + c.map(function (v) { return Math.round(v + (255 - v) * f); }).join(',') + ')';
+  }
+  function fmtYears(days) {
+    var y = Math.floor(days / 365.2425), d = Math.round(days - y * 365.2425);
+    if (d >= 365) { y++; d = 0; }
+    return y + ' yr ' + d + ' d';
+  }
+  function bracketHtml(ids) {
+    var all = rankDaysAll();
+    var cols = ids.map(function (ti) { return teamCols(ti)[0]; });
+    var totals = ids.map(function (ti) { return all[ti].reduce(function (a, b) { return a + b; }, 0); });
+    var out = '<h2 class="rv-head" style="font-size:20px">Time spent by world rank</h2><p class="rv-caption">Days from ' + (ids.length > 1 ? 'each team\'s' : 'the team\'s') + ' first match to ' + fdate(T1) + ', with its world rank on each day: its place among all teams that had played by then, by rating after their last match.</p>';
+    out += '<div class="br-wrap' + (ids.length > 1 ? ' br-two' : '') + '">';
+    if (ids.length > 1) out += '<div class="br-legend">' + ids.map(function (ti, k) { return '<span><i style="background:' + cols[k] + '"></i>' + esc(TEAMS[ti]) + '</span>'; }).join('') + '</div>';
+    BR_LABELS.forEach(function (lab, b) {
+      out += '<div class="br-row"><div class="br-lab">' + lab + '</div><div class="br-bars">';
+      ids.forEach(function (ti, k) {
+        var dd = all[ti][b], pct = totals[k] ? dd / totals[k] * 100 : 0;
+        out += '<div class="br-line"><div class="br-track"><div class="br-bar" style="width:' + pct.toFixed(1) + '%;background:' + tint(cols[k], b * 0.15) + '"></div></div><div class="br-val">' + (pct > 0 && pct < 0.5 ? '<1' : Math.round(pct)) + '% · ' + fmtYears(dd) + '</div></div>';
+      });
+      out += '</div></div>';
+    });
+    out += '<div class="br-total">' + ids.map(function (ti, k) { return esc(TEAMS[ti]) + ': ' + totals[k].toLocaleString('en-US') + ' days since first match (' + fdate(hist(ti)[0].t) + ')'; }).join(' · ') + '</div>';
+    return out + '</div>';
+  }
   var RVMORE = {};
-  function renderTeam() {
-    var ti = +$('tm-sel').value, ci = $('tm-cmp').value;
+  function teamStats(ti) {
     var h = hist(ti);
-    if (!h.length) { $('tm-body').innerHTML = ''; return; }
     var peak = h.reduce(function (a, b) { return b.r > a.r ? b : a; }, h[0]);
     var bestRank = Infinity, bestRankT = null;
-    // rank after each of the team's matches
     h.forEach(function (p) { var rk = rankingAt(p.t + 1); for (var k = 0; k < rk.length; k++) if (rk[k].ti === ti) { if (rk[k].rank < bestRank) { bestRank = rk[k].rank; bestRankT = p.t; } break; } });
     var w = 0, d = 0, l = 0;
     H[ti].games.forEach(function (gi) { var g = G[gi]; var f = g.a === ti ? g.sa : g.sb, o = g.a === ti ? g.sb : g.sa; if (f > o) w++; else if (f < o) l++; else d++; });
     var cur = rankingAt(T1 + DAY).filter(function (o) { return o.ti === ti; })[0];
-    $('tm-title').textContent = TEAMS[ti];
-    $('tm-cards').innerHTML = '<div class="cards"><div class="card"><b>' + r0(h[h.length - 1].r) + '</b>current Elo · #' + (cur ? cur.rank : '—') + '</div><div class="card"><b>' + r0(peak.r) + '</b>peak · ' + fdate(peak.t) + '</div><div class="card"><b>#' + bestRank + '</b>best rank · ' + fdate(bestRankT) + '</div><div class="card"><b>' + w + '–' + d + '–' + l + '</b>' + H[ti].games.length + ' matches W–D–L</div><div class="card"><b>' + fdate(h[0].t) + '</b>first match</div></div>';
-    var html = '';
-    // opponents summary
-    var opp = {};
-    H[ti].games.forEach(function (gi) { var g = G[gi]; var o = g.a === ti ? g.b : g.a; var f = g.a === ti ? g.sa : g.sb, fo = g.a === ti ? g.sb : g.sa; opp[o] = opp[o] || { n: 0, w: 0, d: 0, l: 0 }; opp[o].n++; if (f > fo) opp[o].w++; else if (f < fo) opp[o].l++; else opp[o].d++; });
-    var opps = Object.keys(opp).map(function (k) { return [+k, opp[k]]; }).sort(function (a, b) { return b[1].n - a[1].n; });
-    // Rivals: opponents this team gained the most Elo from / lost the most Elo to
+    return '<div class="cards"><div class="card"><b>' + r0(h[h.length - 1].r) + '</b>current Elo · #' + (cur ? cur.rank : '—') + '</div><div class="card"><b>' + r0(peak.r) + '</b>peak · ' + fdate(peak.t) + '</div><div class="card"><b>#' + bestRank + '</b>best rank · ' + fdate(bestRankT) + '</div><div class="card"><b>' + w + '–' + d + '–' + l + '</b>' + H[ti].games.length + ' matches W–D–L</div></div>';
+  }
+  function rivalsHtml(ti, compact) {
     var rv = {};
     H[ti].games.forEach(function (gi) {
       var g = G[gi], e = g.e, home = g.a === ti, o = home ? g.b : g.a;
@@ -788,7 +772,7 @@
     var taken = rvAll.filter(function (m) { return m.sum > 0.005; }).sort(function (a, b) { return b.sum - a.sum || b.n - a.n; });
     var lost = rvAll.filter(function (m) { return m.sum < -0.005; }).sort(function (a, b) { return a.sum - b.sum || b.n - a.n; });
     function rvBox(title, rows, key) {
-      var showAll = !!RVMORE[key + ':' + ti];
+      var fk = key + ':' + ti, showAll = !!RVMORE[fk];
       var out = '<div class="rv-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + title + '</h3>';
       if (!rows.length) out += '<p class="muted" style="text-align:center">None.</p>';
       else {
@@ -796,19 +780,67 @@
           return '<tr><td class="rv-opp"><button class="lnk" data-h2h="' + ti + ':' + m.o + '">' + esc(TEAMS[m.o]) + '</button></td><td class="' + (m.sum > 0 ? 'pos' : 'neg') + '">' + (m.sum > 0 ? '+' : '') + m.sum.toFixed(1) + '</td><td>' + m.n + '</td><td>' + m.w + '–' + m.d + '–' + m.l + '</td><td>' + m.gf + '–' + m.ga + '</td></tr>';
         }).join('') + '</tbody></table></div>';
       }
-      if (rows.length > 5) out += '<div class="rv-more"><button data-rvm="' + key + '">' + (showAll ? 'Show top 5' : 'Show top 10') + '</button></div>';
+      if (rows.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show top 5' : 'Show top 10') + '</button></div>';
       return out + '</div>';
     }
-    html += '<h2 class="rv-head" style="font-size:20px">Rivals</h2><p class="rv-caption">Opponents ' + esc(TEAMS[ti]) + ' has gained the most Elo from, and lost the most Elo to, over all matches. Net Elo is the total rating change in those matches; W–D–L and goals are from this team\'s side. Click an opponent to open the head-to-head.</p>';
-    html += '<div class="rv-grid">' + rvBox('Taken From', taken, 'tf') + rvBox('Lost To', lost, 'lt') + '</div>';
-    html += '<h3 style="text-align:center;margin:22px 0 6px">Most frequent opponents</h3><div class="tblwrap" style="max-width:560px;margin:0 auto"><table><thead><tr><th>Opponent</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th></tr></thead><tbody>' + opps.slice(0, 15).map(function (x) { return '<tr><td><button class="lnk" data-h2h="' + ti + ':' + x[0] + '">' + esc(TEAMS[x[0]]) + '</button></td><td class="num">' + x[1].n + '</td><td class="num">' + x[1].w + '</td><td class="num">' + x[1].d + '</td><td class="num">' + x[1].l + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    var html = '<h2 class="rv-head" style="font-size:20px">Rivals' + (compact ? ' · ' + esc(TEAMS[ti]) : '') + '</h2><p class="rv-caption">Opponents ' + esc(TEAMS[ti]) + ' has gained the most Elo from, and lost the most Elo to, over all matches. Net Elo is the total rating change in those matches; W–D–L and goals are from this team\'s side. Click an opponent to compare the two teams.</p>';
+    return html + '<div class="rv-grid' + (compact ? ' rv-stack' : '') + '">' + rvBox('Taken From', taken, 'tf') + rvBox('Lost To', lost, 'lt') + '</div>';
+  }
+  function freqHtml(ti) {
+    var opp = {};
+    H[ti].games.forEach(function (gi) { var g = G[gi]; var o = g.a === ti ? g.b : g.a; var f = g.a === ti ? g.sa : g.sb, fo = g.a === ti ? g.sb : g.sa; opp[o] = opp[o] || { n: 0, w: 0, d: 0, l: 0 }; opp[o].n++; if (f > fo) opp[o].w++; else if (f < fo) opp[o].l++; else opp[o].d++; });
+    var opps = Object.keys(opp).map(function (k) { return [+k, opp[k]]; }).sort(function (a, b) { return b[1].n - a[1].n; });
+    var fk = 'mf:' + ti, showAll = !!RVMORE[fk];
+    var out = '<div class="rv-box mf-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">Most frequent opponents</h3><div class="tblwrap"><table><thead><tr><th>Opponent</th><th>P</th><th>W</th><th>D</th><th>L</th></tr></thead><tbody>' + opps.slice(0, showAll ? 10 : 5).map(function (x) { return '<tr><td class="rv-opp"><button class="lnk" data-h2h="' + ti + ':' + x[0] + '">' + esc(TEAMS[x[0]]) + '</button></td><td>' + x[1].n + '</td><td>' + x[1].w + '</td><td>' + x[1].d + '</td><td>' + x[1].l + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (opps.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show top 5' : 'Show top 10') + '</button></div>';
+    return out + '</div>';
+  }
+  function h2hHtml(A, Bt) {
+    var ms = G.filter(function (g) { return (g.a === A && g.b === Bt) || (g.a === Bt && g.b === A); });
+    var w = 0, d = 0, l = 0, gf = 0, ga = 0, bestA = null, bestB = null;
+    ms.forEach(function (g) {
+      var fa = g.a === A ? g.sa : g.sb, fb = g.a === A ? g.sb : g.sa; gf += fa; ga += fb;
+      if (fa > fb) { w++; if (!bestA || fa - fb > bestA.m || (fa - fb === bestA.m && fa > bestA.f)) bestA = { g: g, m: fa - fb, f: fa, fo: fb }; }
+      else if (fa < fb) { l++; if (!bestB || fb - fa > bestB.m || (fb - fa === bestB.m && fb > bestB.f)) bestB = { g: g, m: fb - fa, f: fb, fo: fa }; }
+      else d++;
+    });
+    function bw(x) { return x ? x.f + '–' + x.fo + '<span class="gsub">' + x.g.d + '</span>' : '—'; }
+    var out = '<h2 class="rv-head" style="font-size:20px">Head-to-head</h2>';
+    out += '<div class="cards"><div class="card"><b>' + ms.length + '</b>matches</div><div class="card"><b>' + w + '–' + d + '–' + l + '</b>' + esc(TEAMS[A]) + ' W–D–L</div><div class="card"><b>' + gf + '–' + ga + '</b>goals ' + esc(TEAMS[A]) + '–' + esc(TEAMS[Bt]) + '</div><div class="card"><b>' + bw(bestA) + '</b>biggest ' + esc(TEAMS[A]) + ' win</div><div class="card"><b>' + bw(bestB) + '</b>biggest ' + esc(TEAMS[Bt]) + ' win</div></div>';
+    var fk = 'mt:' + A + ':' + Bt, showAll = !!RVMORE[fk];
+    out += '<div class="rv-box mt-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">Meetings</h3>';
+    if (!ms.length) out += '<p class="muted" style="text-align:center">These two teams have never played.</p>';
+    else {
+      out += '<div class="tblwrap"><table class="gm-new"><thead><tr><th>Date</th><th>Home</th><th>Score</th><th>Away</th><th>Competition</th></tr></thead><tbody>' + ms.slice().reverse().slice(0, showAll ? ms.length : 5).map(function (g) { return '<tr>' + gamesRowHtml(g) + '</tr>'; }).join('') + '</tbody></table></div>';
+      if (ms.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show latest 5' : 'Show all ' + ms.length) + '</button></div>';
+    }
+    return out + '</div>';
+  }
+  function renderTeam() {
+    var ti = +$('tm-sel').value, ci = $('tm-cmp').value;
+    var cmp = ci !== '' && +ci !== ti ? +ci : null;
+    var h = hist(ti);
+    if (!h.length) { $('tm-body').innerHTML = ''; return; }
+    $('tm-title').textContent = cmp === null ? TEAMS[ti] : TEAMS[ti] + ' vs ' + TEAMS[cmp];
+    $('tm-cards').innerHTML = cmp === null ? teamStats(ti) : '';
+    var html = '';
+    if (cmp === null) {
+      html += bracketHtml([ti]);
+      html += rivalsHtml(ti, false);
+      html += '<div class="mf-single">' + freqHtml(ti) + '</div>';
+    } else {
+      html += h2hHtml(ti, cmp);
+      html += '<div class="cmp-cols">' + [ti, cmp].map(function (x) {
+        return '<div class="cmp-col"><h2 class="cmp-name">' + esc(TEAMS[x]) + '</h2>' + teamStats(x) + bracketHtml([x]) + rivalsHtml(x, true) + '<div class="mf-single">' + freqHtml(x) + '</div></div>';
+      }).join('') + '</div>';
+    }
     $('tm-body').innerHTML = html;
     var svg = $('tm-svg'); var W = 1100, Hh = 380, L = 60, Rt = 120, Tp = 14, Btm = 36;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var tkey = ti + ':' + ci;
-    if (TZ.key !== tkey) { var tsp = spanOf(ci !== '' && +ci !== ti ? [ti, +ci] : [ti]); TZ.key = tkey; TZ.b0 = tsp[0]; TZ.b1 = tsp[1]; TZ.x0 = tsp[0]; TZ.x1 = tsp[1]; TZ.hoverT = null; }
+    if (TZ.key !== tkey) { var tsp = spanOf(cmp !== null ? [ti, cmp] : [ti]); TZ.key = tkey; TZ.b0 = tsp[0]; TZ.b1 = tsp[1]; TZ.x0 = tsp[0]; TZ.x1 = tsp[1]; TZ.hoverT = null; }
     var X = function (t) { return L + (t - TZ.x0) / (TZ.x1 - TZ.x0) * (W - L - Rt); };
-    var sIds = [ti]; if (ci !== '' && +ci !== ti) sIds.push(+ci);
+    var sIds = [ti]; if (cmp !== null) sIds.push(cmp);
     var sOrder = sIds.length > 1 && (ratingBefore(sIds[1], T1 + DAY) || 0) > (ratingBefore(sIds[0], T1 + DAY) || 0) ? [sIds[1], sIds[0]] : sIds;
     var sst = assignStyles(sOrder);
     var series = sIds.map(function (x) { return [x, sst[x]]; });
@@ -825,6 +857,7 @@
       applyDash(pl, s[1]);
       if (pts.length) { var t3 = el('text', { x: W - Rt + 8, y: pts[pts.length - 1][1] + 4, 'font-size': 12, fill: s[1].c }, svg); t3.textContent = TEAMS[s[0]]; }
     });
+    if (cmp !== null) G.forEach(function (g) { if (((g.a === ti && g.b === cmp) || (g.a === cmp && g.b === ti)) && g.t >= TZ.x0 && g.t <= TZ.x1) el('circle', { cx: X(g.t), cy: Hh - Btm + 2, r: 2.5, fill: '#333' }, svg); });
     if (TZ.hoverT !== null) el('line', { x1: X(TZ.hoverT), x2: X(TZ.hoverT), y1: Tp, y2: Hh - Btm, stroke: '#333', 'stroke-width': 1, opacity: 0.5 }, svg);
     svg._L = L; svg._R = W - Rt;
     drawBrushFor('tm-brush', TZ, series.map(function (s) { return { ti: s[0], c: s[1].c }; }));
@@ -859,15 +892,15 @@
     var t = ev.target.closest && ev.target.closest('[data-team]');
     if (t) { openTeam(+t.getAttribute('data-team')); return; }
     var rm = ev.target.closest && ev.target.closest('[data-rvm]');
-    if (rm) { var rk = rm.getAttribute('data-rvm') + ':' + (+$('tm-sel').value); RVMORE[rk] = !RVMORE[rk]; renderTeam(); return; }
+    if (rm) { var rk = rm.getAttribute('data-rvm'); RVMORE[rk] = !RVMORE[rk]; renderTeam(); return; }
     var hh = ev.target.closest && ev.target.closest('[data-h2h]');
-    if (hh) { var p = hh.getAttribute('data-h2h').split(':'); $('hh-a').value = p[0]; $('hh-b').value = p[1]; showTab('h2h'); }
+    if (hh) { var p = hh.getAttribute('data-h2h').split(':'); $('tm-sel').value = p[0]; $('tm-cmp').value = p[1]; renderTeam(); showTab('teams'); window.scrollTo({ top: root.offsetTop, behavior: 'smooth' }); }
   });
   (function () { var i = TEAMS.indexOf('USA'); if (i >= 0) $('tm-sel').value = i; })();
 
   $('we-method').innerHTML = "\n<p><b>Sources.</b> Bill's games: 1968-02-23 to 2004-12-17 from the published Google Sheet linked from the article (gamelog tab), 3,758 matches; 2005-01-27 to 2022-10-11 from Bill's workbook elo.womens.xlsx (tabs ELO.05-13 and ELO.14-22), 7,805 matches. Added from martj42's public women's international results dataset (source \"martj42\"): 803 matches on or before 2022-10-11 that were missing from Bill's data (1956-09-23 onwards, including Island Games and CONIFA matches), plus all 2,799 martj42 matches after 2022-10-11. 74 score disagreements with martj42 were checked against outside sources and corrected. Ratings are computed from the first match (1956-09-23) with these games included.</p>\n<p><b>Method.</b> Expected score = 1 / (1 + 10^((opponent − team − HA) / 400)), where HA is +50 for the team playing at home and 0 on neutral ground. Change = K × G × (result − expected); result is 1 win, 0.5 draw, 0 loss. G = 1 for a margin of 0 or 1, 1.5 for 2, and (11 + margin) / 8 for 3 or more. K = 20 friendly, 60 World Cup or Olympics, 50 continental championships and similar tournaments, 40 qualifiers and invitational cups, 30 other tournaments. Starting ratings are Bill's own per-team values (Sweden 1700).</p>\n<p><b>Home advantage.</b> The home advantage of 50 was chosen by re-running the full rating history with home-advantage values from 0 to 200 and picking the value whose pre-match expected scores best predicted the actual results of non-neutral matches (lowest mean squared error, the Brier score; log loss gives nearly the same answer). The best fit was about 50–55 overall and on matches from 1990 and from 2005 onward, clearly below the +100 used before, so it was rounded to 50.</p>\n<p>Teams that appear only in the added martj42 games (mostly Island Games and CONIFA sides) have no starting rating from Bill; they start at 100, the lowest starting rating Bill assigned to any team.</p>\n<p>Team names follow Bill's conventions (e.g. Czechoslovakia and Czech Republic shown as Czechia; West Germany as Germany; USSR as Russia; Yugoslavia and Serbia and Montenegro as Serbia; Great Britain as England). Flags: \"repeat?\" marks the same two teams listed twice on the same date with the same score in Bill's data; \"conflict?\" marks the same case with different scores.</p>\n";
 
-  drawRatings(); renderGames(); drawH2H(); renderRankings(); renderTeam();
+  drawRatings(); renderGames(); renderRankings(); renderTeam();
   window.addEventListener('resize', function () { drawRatings(); });
 })();
 </script>
