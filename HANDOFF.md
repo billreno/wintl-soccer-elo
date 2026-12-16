@@ -206,6 +206,7 @@ Other reports:
   the exact values. Small non-zero shares are no longer shown as "<1%".
 - The explanatory sentences under "Time spent by world rank" and under the Comparison heading were removed.
 - The explanatory sentence under the Rivals title was removed (single-team and compare modes).
+- **Best results / Worst results:** two boxes directly after the Rivals boxes (single-team: side by side, before Most frequent opponents; compare: paired side by side, Best for both teams then Worst for both teams, before Most frequent opponents). Best lists the team's individual matches with the biggest Elo gain, Worst the biggest Elo loss, against any opponent (only gains for Best, only losses for Worst; ties go to the more recent match). Columns: Date | Opponent (clickable to compare, not underlined) with the competition in small gray underneath | Score from this team's side | Elo change (+/-, whole number). Top 5 with "Show top 10". They follow the time-range slider; with no matches in the range the box says "No matches in the selected range.", and if the team played but had no gain (or no loss) it shows n/a.
 - **Time-range slider:** a second slider sits directly under the Rivals title. It looks and works like the chart slider
   at the top of the Teams tab, and the two are linked both ways (they share one range state, `TZ`). The selected range
   filters all Teams stats in single-team and compare modes: the cards (Elo and rank at the end of the range, peak and low

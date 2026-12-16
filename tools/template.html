@@ -152,6 +152,12 @@
 #wintl-elo .pair-grid table { width: 100%; table-layout: fixed; }
 #wintl-elo .pair-grid table th, #wintl-elo .pair-grid table td { text-align: center; padding: 6px 4px; white-space: nowrap; }
 #wintl-elo .pair-grid table td.rv-opp { white-space: normal; }
+#wintl-elo .bw-grid .rv-box { min-width: 0; border: 1px solid rgba(0,0,0,0.12); border-radius: 10px; padding: 12px 10px 8px; background: #fff; box-sizing: border-box; }
+#wintl-elo .bw-grid table { width: 100%; table-layout: fixed; }
+#wintl-elo .bw-grid table th, #wintl-elo .bw-grid table td { text-align: center; padding: 6px 4px; vertical-align: middle; }
+#wintl-elo .bw-grid table td.bw-opp, #wintl-elo .bw-grid table td.bw-date { white-space: normal; }
+#wintl-elo .bw-box .lnk, #wintl-elo .bw-box .lnk:hover { text-decoration: none; }
+#wintl-elo .pair-grid.bw-pair { margin-top: 16px; }
 #wintl-elo .pair-name { text-align: center; font-size: 17px; font-weight: 600; }
 @media (max-width: 760px) { #wintl-elo .pair-grid { grid-template-columns: minmax(0, 1fr); } #wintl-elo .pair-grid > .pair-name + .pair-name { display: none; } #wintl-elo table.ct .ct-val { width: 37%; } #wintl-elo table.ct .ct-lab { width: 26%; font-size: 12px; } #wintl-elo .ct-mwrap { grid-template-columns: minmax(0, 1fr) 62px; gap: 4px; } #wintl-elo td.ct-b .ct-mwrap { grid-template-columns: 62px minmax(0, 1fr); } #wintl-elo .pair-grid table th, #wintl-elo .pair-grid table td { font-size: 12px; padding: 6px 2px; } }
 </style>
@@ -964,6 +970,27 @@
     var html = '<h2 class="rv-head" style="font-size:20px">Rivals</h2>' + '<div class="tm-range"><div class="chartwrap"><svg id="tm-brush2" viewBox="0 0 1100 70" aria-label="Time range"></svg></div><p class="rng-lab" id="tm-range-2"></p><div class="tm-reset-row"><button type="button" class="tm-reset" id="tm-reset2">Reset</button></div></div>';
     return html + '<div class="rv-grid">' + p.tf + p.lt + '</div>';
   }
+  // Best / Worst results: individual matches with the biggest Elo gain / loss for this team, within the selected range.
+  function resultsBox(ti, best) {
+    var rows = [];
+    teamGamesInRange(ti).forEach(function (gi) {
+      var g = G[gi], home = g.a === ti;
+      var ch = home ? g.e[1] - g.e[0] : g.e[3] - g.e[2];
+      if (best ? ch > 0.005 : ch < -0.005) rows.push({ g: g, o: home ? g.b : g.a, f: home ? g.sa : g.sb, fo: home ? g.sb : g.sa, ch: ch });
+    });
+    rows.sort(function (x, y) { return (best ? y.ch - x.ch : x.ch - y.ch) || y.g.t - x.g.t; });
+    var fk = (best ? 'best:' : 'worst:') + ti, showAll = !!RVMORE[fk];
+    var out = '<div class="rv-box bw-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + (best ? 'Best results' : 'Worst results') + '</h3>';
+    if (!rows.length) out += '<p class="muted" style="text-align:center">' + (teamGamesInRange(ti).length ? 'n/a' : 'No matches in the selected range.') + '</p>';
+    else {
+      out += '<div class="tblwrap"><table><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th>Elo change</th></tr></thead><tbody>' + rows.slice(0, showAll ? 10 : 5).map(function (m) {
+        var v = Math.round(m.ch);
+        return '<tr><td class="bw-date">' + m.g.d + '</td><td class="bw-opp"><button class="lnk" data-h2h="' + ti + ':' + m.o + '">' + esc(TEAMS[m.o]) + '</button><span class="gsub">' + esc(COMPS[m.g.comp]) + '</span></td><td>' + m.f + '–' + m.fo + '</td><td class="' + (v > 0 ? 'pos' : v < 0 ? 'neg' : '') + '">' + (v > 0 ? '+' : '') + v + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    }
+    if (rows.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show top 5' : 'Show top 10') + '</button></div>';
+    return out + '</div>';
+  }
   function freqHtml(ti) {
     var opp = {};
     H[ti].games.forEach(function (gi) { var g = G[gi]; if (!inRange(g.t)) return; var o = g.a === ti ? g.b : g.a; var f = g.a === ti ? g.sa : g.sb, fo = g.a === ti ? g.sb : g.sa; opp[o] = opp[o] || { n: 0, w: 0, d: 0, l: 0 }; opp[o].n++; if (f > fo) opp[o].w++; else if (f < fo) opp[o].l++; else opp[o].d++; });
@@ -1012,6 +1039,7 @@
     if (cmp === null) {
       html += bracketHtml([ti]);
       html += rivalsHtml(ti, false);
+      html += '<div class="rv-grid bw-grid" style="margin-top:20px">' + resultsBox(ti, true) + resultsBox(ti, false) + '</div>';
       html += '<div class="mf-single">' + freqHtml(ti) + '</div>';
     } else {
       html += h2hHtml(ti, cmp);
@@ -1019,6 +1047,7 @@
       var pa = rivalParts(ti), pb = rivalParts(cmp);
       html += '<h2 class="rv-head" style="font-size:20px">Rivals</h2>' + '<div class="tm-range"><div class="chartwrap"><svg id="tm-brush2" viewBox="0 0 1100 70" aria-label="Time range"></svg></div><p class="rng-lab" id="tm-range-2"></p><div class="tm-reset-row"><button type="button" class="tm-reset" id="tm-reset2">Reset</button></div></div>';
       html += '<div class="pair-grid"><div class="pair-name">' + esc(TEAMS[ti]) + '</div><div class="pair-name">' + esc(TEAMS[cmp]) + '</div>' + pa.tf + pb.tf + pa.lt + pb.lt + '</div>';
+      html += '<div class="pair-grid bw-pair">' + resultsBox(ti, true) + resultsBox(cmp, true) + resultsBox(ti, false) + resultsBox(cmp, false) + '</div>';
       html += '<h2 class="rv-head" style="font-size:20px">Most frequent opponents</h2><div class="pair-grid">' + freqHtml(ti).replace('<h3 style="text-align:center;margin:0 0 4px;font-size:16px">Most frequent opponents</h3>', '<h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + esc(TEAMS[ti]) + '</h3>') + freqHtml(cmp).replace('<h3 style="text-align:center;margin:0 0 4px;font-size:16px">Most frequent opponents</h3>', '<h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + esc(TEAMS[cmp]) + '</h3>') + '</div>';
     }
     $('tm-body').innerHTML = html;
