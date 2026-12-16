@@ -972,12 +972,19 @@
     svg.addEventListener('pointerleave', function () { TZ.hoverT = null; renderTeam(); });
     attachBrush('tm-brush', TZ, renderTeam);
   }
+  var TOP20 = null;
   function randomTeam(exclude) {
-    var pool = [], all = [];
-    TEAMS.forEach(function (n, i) { if (i === exclude || !H[i].games.length) return; all.push(i); if (H[i].games.length >= 20) pool.push(i); });
-    if (!pool.length) pool = all;
+    if (!TOP20) {
+      TOP20 = TEAMS.map(function (n, i) { return i; }).filter(function (i) { return H[i].hist.length; })
+        .sort(function (x, y) { return H[y].hist[H[y].hist.length - 1].r - H[x].hist[H[x].hist.length - 1].r; }).slice(0, 20);
+    }
+    var top = TOP20.filter(function (i) { return i !== exclude; });
+    var rest = [];
+    TEAMS.forEach(function (n, i) { if (i !== exclude && H[i].games.length && TOP20.indexOf(i) < 0) rest.push(i); });
+    var pool = (Math.random() < 0.05 && rest.length) ? rest : top;
     return pool[Math.floor(Math.random() * pool.length)];
   }
+
   $('tm-rnd-a').addEventListener('click', function () {
     var cur = +$('tm-sel').value, pick = randomTeam(cur);
     $('tm-sel').value = pick;
