@@ -58,6 +58,7 @@
 #wintl-elo .suglist div:hover { background: rgba(0,0,0,0.06); }
 @media (max-width: 720px) { #wintl-elo .two { grid-template-columns: 1fr; } #wintl-elo h1 { font-size: 22px; } }
 #wintl-elo #rt-table th, #wintl-elo #rt-table td { text-align: center; }
+#wintl-elo #rt-table .lnk, #wintl-elo #rt-table .lnk:hover, #wintl-elo #gm-table .lnk, #wintl-elo #gm-table .lnk:hover { text-decoration: none; }
 #wintl-elo .datalinks { text-align: center; margin: 18px 0; font-size: 13px; color: #444; }
 #wintl-elo .datalinks .btn { display: inline-block; text-decoration: none; color: #111; margin: 2px 4px; }
 #wintl-elo .datalinks .btn:hover { background: rgba(0,0,0,0.05); }
@@ -351,13 +352,13 @@
   $('we-sub').textContent = G.length.toLocaleString() + ' matches · ' + TEAMS.length + ' teams · ' + fshort(T0) + ' to ' + fshort(T1);
 
   // ---------- ratings chart ----------
-  var XS = Math.max(T0, Date.UTC(1977, 0, 1));
+  var XS = Math.max(T0, Date.UTC(2006, 0, 1));
   var RS = { n: 5, fed: '', pinned: [], hidden: [], x0: XS, x1: T1 + 30 * DAY, hoverT: null };
   var SVGNS = 'http://www.w3.org/2000/svg';
   function el(name, attrs, parent) { var e = document.createElementNS(SVGNS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
   function shownTeams() {
-    var t = RS.hoverT !== null ? RS.hoverT : RS.x1;
+    var t = RS.x1; // teams shown are fixed by the end of the visible range; hovering does not change them
     var rk = rankingAt(t + DAY); // include matches on that day
     var list = rk.filter(function (o) { return RS.fed === '' || String(FEDOF[o.ti]) === RS.fed; })
       .filter(function (o) { return RS.hidden.indexOf(o.ti) < 0; })
@@ -462,7 +463,7 @@
   }
 
   function drawRankTable() {
-    var t = RS.hoverT !== null ? RS.hoverT : Math.min(RS.x1, T1);
+    var t = Math.min(RS.x1, T1); // table stays as in the non-hover state; hover values are in the tooltip
     var rk = rankingAt(t + DAY);
     var list = shownTeams();
     var rows = rk.filter(function (o) { return list.indexOf(o.ti) >= 0; });
@@ -492,7 +493,7 @@
       RS.hoverT = Math.max(RS.x0, Math.min(RS.x1, tFromX(px)));
       drawRatings();
       var t = RS.hoverT, rk = rankingAt(t + DAY), list = shownTeams();
-      var rows = rk.filter(function (o) { return list.indexOf(o.ti) >= 0; }).slice(0, 12);
+      var rows = list.map(function (ti) { return rk.filter(function (o) { return o.ti === ti; })[0]; }).filter(function (o) { return o; }).slice(0, 12);
       tip.innerHTML = '<b>' + fdate(t) + '</b><br>' + rows.map(function (o) { return '' + swatch(styleOf(o.ti), 24) + '' + esc(TEAMS[o.ti]) + ' · #' + o.rank + ' · ' + r0(o.r); }).join('<br>');
       tip.style.display = 'block';
       var wrap = svg.parentNode.getBoundingClientRect();

@@ -148,7 +148,10 @@ Other reports:
 **Ratings** (default tab)
 - Title "Top N in Women's International Soccer"; **default top 5** on load and after Reset.
 - Controls: teams shown slider, confederation dropdown, "Add a team…" to pin teams, Reset.
-- Chart time window starts at **1977** by default (data begins 1956); draggable brush strip under the chart.
+- Chart time window shows the **last 20 years** by default, from 2006-01-01 to the latest data (on load and after Reset). The slider can still go back to 1956, where the data begins. The default top 5 is the current top 5 by rating. Draggable brush strip under the chart.
+- The Ratings chart has no "Article data ends" / "Bill's data ends" marker lines.
+- Team names in the table under the Ratings chart and in the Games table are not underlined (including on hover) but are still clickable. Team links elsewhere use the underlined `.lnk` style.
+- Hovering over the Ratings chart shows a tooltip and a vertical hover line, but does not change which teams are shown, their order, or their line colours and dash styles; the table under the chart stays as it is without hover.
 - Lines use each nation's colour from its flag or kit (`tools/data/team_colors.csv`; golds/yellows darkened
   for readability on white). Visible lines with similar colours (delta-E in Lab under 20) are separated by
   using the team's secondary colour when that is distinctive, otherwise by dash patterns (solid, dashed,
