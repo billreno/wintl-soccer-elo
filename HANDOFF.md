@@ -205,6 +205,16 @@ Other reports:
   as a whole number (Math.round, display only). Sorting (Rivals, Meetings by Elo swing, and so on) still uses
   the exact values. Small non-zero shares are no longer shown as "<1%".
 - The explanatory sentences under "Time spent by world rank" and under the Comparison heading were removed.
+- **Time-range slider:** a second slider sits directly under the Rivals title. It looks and works like the chart slider
+  at the top of the Teams tab, and the two are linked both ways (they share one range state, `TZ`). The selected range
+  filters all Teams stats in single-team and compare modes: the cards (Elo and rank at the end of the range, peak and low
+  Elo within the range, best rank, record), the rank-bracket days, Rivals, Most frequent opponents, Head-to-head, Meetings
+  and the comparison table. A small "Selected range: from to" label sits under each slider. While the slider is at the full
+  range, nothing is filtered, so the stats are the same as before this feature. Peak, low and best rank within a range include
+  the rating and rank the team carried into the start of the range. Values with no data in the range show n/a.
+- Dragging updates both sliders and the chart immediately; the stats are recomputed 150 ms after the last movement (debounced).
+- A small centered **Reset** button under the second slider restores the full range. The top slider had no reset button before,
+  so none was added there.
   (Taken From A | Taken From B, Lost To A | Lost To B, Frequent A | Frequent B).
 - The separate Head-to-head tab was folded into Teams. Clicking a rival or opponent opens the Teams tab with
   that pair selected.
