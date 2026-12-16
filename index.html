@@ -108,8 +108,9 @@
 #wintl-elo .cmp-col .br-wrap { max-width: 100%; }
 @media (max-width: 860px) { #wintl-elo .cmp-cols { grid-template-columns: minmax(0, 1fr); } #wintl-elo .cmp-col + .cmp-col { border-left: none; padding-left: 0; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 18px; } }
 @media (max-width: 560px) { #wintl-elo .br-row { grid-template-columns: 70px minmax(0, 1fr); gap: 6px; } #wintl-elo .br-line { grid-template-columns: minmax(0, 1fr) 96px; gap: 6px; } #wintl-elo .br-val { font-size: 11px; } }
-#wintl-elo .tm-pick { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
-#wintl-elo .rnd { background: none; border: none; padding: 0 4px; font: inherit; font-size: 12px; font-style: italic; color: #666; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+#wintl-elo .tm-pick { display: inline-grid; grid-template-columns: auto auto; column-gap: 6px; row-gap: 2px; align-items: center; font-size: 13px; color: #444; }
+#wintl-elo .tm-pick .rnd { grid-column: 2; justify-self: center; }
+#wintl-elo .rnd { background: none; border: none; padding: 0 4px; font: inherit; font-size: 12px; font-style: italic; color: #666; cursor: pointer; text-decoration: none; }
 #wintl-elo .rnd:hover { color: #111; }
 #wintl-elo table.ct { width: 100%; max-width: 820px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
 #wintl-elo table.ct th, #wintl-elo table.ct td { text-align: center; padding: 7px 6px; vertical-align: middle; }
@@ -204,8 +205,8 @@
   <div class="panel" id="p-teams">
     <h2 id="tm-title">Teams</h2>
     <div class="controls">
-      <div class="tm-pick"><label class="ctl">Team <select id="tm-sel"></select></label><button type="button" class="rnd" id="tm-rnd-a">Random</button></div>
-      <div class="tm-pick"><label class="ctl">Compare with <select id="tm-cmp"><option value="">—</option></select></label><button type="button" class="rnd" id="tm-rnd-b">Random</button></div>
+      <div class="tm-pick"><label for="tm-sel">Team</label><select id="tm-sel"></select><button type="button" class="rnd" id="tm-rnd-a">Random</button></div>
+      <div class="tm-pick"><label for="tm-cmp">Compare with</label><select id="tm-cmp"><option value="">—</option></select><button type="button" class="rnd" id="tm-rnd-b">Random</button></div>
     </div>
     <div id="tm-cards"></div>
     <div class="chartwrap"><svg id="tm-svg" viewBox="0 0 1100 380"></svg><div class="tip" id="tm-tip"></div></div>
