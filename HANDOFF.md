@@ -163,6 +163,9 @@ Other reports:
 **Games**
 - Filters: team, opponent, from/to year, competition; "Recent upsets"; Clear; Download CSV
   (the CSV keeps explicit Elo before/after columns). The Source column and Source filter were removed.
+  The competition dropdown lists "All competitions" first, then competitions grouped by K value (60, 50, 40, 30, 20),
+  highest first, and alphabetically within each group. Groups are separated by a disabled option showing a plain line
+  (no K values or labels); separators cannot be selected and filtering is unchanged.
 - Table columns: Date | Home | Score | Away | Competition, all centered. Under each team name is its Elo
   after the match and the change in brackets (green gain, red loss). Neutral matches put the first-listed
   team on the left and mark the competition "neutral · location".
@@ -180,6 +183,11 @@ Other reports:
   CSV download. Rank uses each team's rating after its last match before the chosen date.
   Everything on the tab is centered (controls, heading, caption, table headers and cells), and the table is centered
   on the page like the Ratings table.
+  Columns: # | Team | Rating | Conf. | 1 yr change | 5 yr change | Matches. The "Last match" column was removed.
+  "5 yr change" is the team's Elo on the selected date minus its Elo on the same calendar date 5 years earlier
+  (Feb 29 maps to Feb 28), as a signed whole number in the same green/red style as "1 yr change"; n/a if the team had no rating then.
+  The 1 yr change keeps its em dash when unavailable. The CSV export has rank, team, rating, confederation, change_1yr, change_5yr, matches.
+  The columns are not sortable. Team names are clickable but not underlined, including on hover, like the Ratings and Games tables.
 
 **Teams**
 - Team dropdown and "Compare with" dropdown, each with a small centered **Random** link underneath (no
@@ -192,14 +200,14 @@ Other reports:
   it lost the most total Elo to), top 5 with "Show top 10", and **Most frequent opponents** in the same box
   style, top 5 with "Show top 10".
 - Compare mode (a second country chosen): title "A vs B", both lines on the chart, a head-to-head summary
-  (W–D–L record from A's view with the match count in small gray italic underneath, goals, biggest win for each side), the Meetings box (Games-style rows,
+  (W–D–L record from the point of view of whichever team has more wins, labeled "<Team> leading", or "Series tied" when wins are equal, with the match count in small gray italic underneath; goals, labeled "Goals Scored", and "Best A Result" / "Best B Result" boxes showing each side's biggest win by goal margin), the Meetings box (Games-style rows,
   with a small centered sort control "Elo swing | Recent | Oldest"; Elo swing is the default, largest first),
   showing the top 5 with "Show all N" / "Show top 5", then one aligned comparison table: A value | stat | B value, with the better
   value bold in that team's colour. Rows: Current Elo, Current rank, Peak Elo (date), Best rank (date),
   Record (W–D–L with the match count in small gray italic underneath), Win %, Goals for per game, Goals against per game, First match, then the six time-by-rank
   brackets as mirrored bars. Below, Rivals and Most frequent opponents boxes are paired side by side
-- Head-to-head summary shows **n/a** where a value is not available: for two teams that never met, the
-  W-D-L record and goals show n/a (matches shows 0); a biggest win for a side that never won shows n/a.
+- Head-to-Head summary shows **n/a** where a value is not available: for two teams that never met, the
+  W-D-L record and goals show n/a (matches shows 0); a "Best X Result" box for a side that never won shows n/a. With no meetings the record label is n/a too.
   The Meetings box says "These two teams have never played." when there are no meetings.
 - No decimals anywhere on the Teams tab (single-team and compare modes): every number and percentage is shown
   as a whole number (Math.round, display only). Sorting (Rivals, Meetings by Elo swing, and so on) still uses

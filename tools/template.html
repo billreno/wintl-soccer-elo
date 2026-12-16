@@ -65,7 +65,7 @@
 #wintl-elo #rt-table th, #wintl-elo #rt-table td { text-align: center; }
 #wintl-elo #rk-table th, #wintl-elo #rk-table td, #wintl-elo #rk-table th.num, #wintl-elo #rk-table td.num { text-align: center; }
 #wintl-elo #rk-date { text-align: center; }
-#wintl-elo #rt-table .lnk, #wintl-elo #rt-table .lnk:hover, #wintl-elo #gm-table .lnk, #wintl-elo #gm-table .lnk:hover { text-decoration: none; }
+#wintl-elo #rt-table .lnk, #wintl-elo #rt-table .lnk:hover, #wintl-elo #gm-table .lnk, #wintl-elo #gm-table .lnk:hover, #wintl-elo #rk-table .lnk, #wintl-elo #rk-table .lnk:hover { text-decoration: none; }
 #wintl-elo .datalinks { text-align: center; margin: 18px 0; font-size: 13px; color: #444; }
 #wintl-elo .datalinks .btn { display: inline-block; text-decoration: none; color: #111; margin: 2px 4px; }
 #wintl-elo .datalinks .btn:hover { background: rgba(0,0,0,0.05); }
@@ -292,7 +292,9 @@
       var lg = lastGameBefore(i, t);
       if (!lg) continue;
       var prev = ratingBefore(i, t - 365 * DAY);
-      out.push({ ti: i, r: lg.r, last: lg.t, chg: prev === null ? null : lg.r - prev });
+      var d5 = new Date(t); d5.setUTCFullYear(d5.getUTCFullYear() - 5);
+      var prev5 = ratingBefore(i, d5.getTime());
+      out.push({ ti: i, r: lg.r, last: lg.t, chg: prev === null ? null : lg.r - prev, chg5: prev5 === null ? null : lg.r - prev5 });
     }
     out.sort(function (x, y) { return y.r - x.r; });
     out.forEach(function (o, k) { o.rank = k + 1; });
@@ -367,7 +369,14 @@
   ['tm-sel'].forEach(function (id) { fillTeamSelect($(id)); });
   fillTeamSelect($('tm-cmp'), '—');
   ['rt-fed', 'rk-fed'].forEach(function (id) { FEDS.forEach(function (f, i) { if (!f) return; var o = document.createElement('option'); o.value = i; o.textContent = f; $(id).appendChild(o); }); });
-  COMPS.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return a[0].localeCompare(b[0]); }).forEach(function (x) { var o = document.createElement('option'); o.value = x[1]; o.textContent = x[0]; $('gm-comp').appendChild(o); });
+  // Competition dropdown: grouped by K value, highest first, alphabetical within each group; groups separated by a disabled divider option.
+  var COMPK = {};
+  G.forEach(function (g) { COMPK[g.comp] = Math.max(COMPK[g.comp] || 0, g.k); });
+  var compList = COMPS.map(function (c, i) { return [c, i]; }).sort(function (a, b) { return (COMPK[b[1]] || 0) - (COMPK[a[1]] || 0) || a[0].localeCompare(b[0]); });
+  compList.forEach(function (x, n) {
+    if (n > 0 && (COMPK[x[1]] || 0) !== (COMPK[compList[n - 1][1]] || 0)) { var sep = document.createElement('option'); sep.disabled = true; sep.className = 'comp-sep'; sep.value = '__sep'; sep.textContent = '\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500'; $('gm-comp').appendChild(sep); }
+    var o = document.createElement('option'); o.value = x[1]; o.textContent = x[0]; $('gm-comp').appendChild(o);
+  });
   var Y0 = new Date(T0).getUTCFullYear(), YN = new Date(T1).getUTCFullYear();
   for (var y = Y0; y <= YN; y++) { ['gm-y1', 'gm-y2'].forEach(function (id) { var o = document.createElement('option'); o.value = y; o.textContent = y; $(id).appendChild(o); }); }
   $('gm-y2').value = YN;
@@ -778,17 +787,17 @@
     rk = rk.filter(function (o) { return fed === '' || String(FEDOF[o.ti]) === fed; }).filter(function (o) { return !active || o.last >= t - 4 * 365 * DAY; });
     rk.forEach(function (o, k) { o.frank = k + 1; });
     RK = rk;
-    var html = '<thead><tr><th class="num">#</th><th>Team</th><th class="num">Rating</th><th>Conf.</th><th class="num">1 yr change</th><th>Last match</th><th class="num">Matches</th></tr></thead><tbody>';
+    var html = '<thead><tr><th class="num">#</th><th>Team</th><th class="num">Rating</th><th>Conf.</th><th class="num">1 yr change</th><th class="num">5 yr change</th><th class="num">Matches</th></tr></thead><tbody>';
     rk.slice(0, n).forEach(function (o) {
       var played = H[o.ti].hist.filter(function (p) { return p.t < t; }).length;
-      html += '<tr><td class="num">' + o.frank + '</td><td><button class="lnk" data-team="' + o.ti + '">' + esc(TEAMS[o.ti]) + '</button></td><td class="num">' + r0(o.r) + '</td><td>' + esc(FEDS[FEDOF[o.ti]] || '') + '</td><td class="num ' + (o.chg > 0 ? 'pos' : o.chg < 0 ? 'neg' : '') + '">' + (o.chg === null ? '—' : sgn(o.chg)) + '</td><td class="muted">' + fdate(o.last) + '</td><td class="num">' + played + '</td></tr>';
+      html += '<tr><td class="num">' + o.frank + '</td><td><button class="lnk" data-team="' + o.ti + '">' + esc(TEAMS[o.ti]) + '</button></td><td class="num">' + r0(o.r) + '</td><td>' + esc(FEDS[FEDOF[o.ti]] || '') + '</td><td class="num ' + (o.chg > 0 ? 'pos' : o.chg < 0 ? 'neg' : '') + '">' + (o.chg === null ? '—' : sgn(o.chg)) + '</td><td class="num ' + (o.chg5 > 0 ? 'pos' : o.chg5 < 0 ? 'neg' : '') + '">' + (o.chg5 === null ? 'n/a' : sgn(o.chg5)) + '</td><td class="num">' + played + '</td></tr>';
     });
     $('rk-table').innerHTML = html + '</tbody>';
   }
   ['rk-date', 'rk-fed', 'rk-n', 'rk-active'].forEach(function (id) { $(id).addEventListener('change', renderRankings); });
   $('rk-csv').addEventListener('click', function () {
-    var rows = [['rank', 'team', 'rating', 'confederation', 'change_1yr', 'last_match']];
-    RK.forEach(function (o) { rows.push([o.frank, TEAMS[o.ti], o.r.toFixed(2), FEDS[FEDOF[o.ti]] || '', o.chg === null ? '' : o.chg.toFixed(2), fdate(o.last)]); });
+    var rows = [['rank', 'team', 'rating', 'confederation', 'change_1yr', 'change_5yr', 'matches']];
+    RK.forEach(function (o) { rows.push([o.frank, TEAMS[o.ti], o.r.toFixed(2), FEDS[FEDOF[o.ti]] || '', o.chg === null ? '' : o.chg.toFixed(2), o.chg5 === null ? 'n/a' : o.chg5.toFixed(2), H[o.ti].hist.filter(function (p) { return p.t < pdate($('rk-date').value || fdate(T1 + DAY)); }).length]); });
     downloadCsv('rankings_' + $('rk-date').value + '.csv', rows);
   });
 
@@ -1009,9 +1018,11 @@
       else if (fa < fb) { l++; if (!bestB || fb - fa > bestB.m || (fb - fa === bestB.m && fb > bestB.f)) bestB = { g: g, m: fb - fa, f: fb, fo: fa }; }
       else d++;
     });
+    var leadLab = !ms.length ? 'n/a' : w > l ? esc(TEAMS[A]) + ' leading' : l > w ? esc(TEAMS[Bt]) + ' leading' : 'Series tied';
+    var recTxt = l > w ? l + '–' + d + '–' + w : w + '–' + d + '–' + l;
     function bw(x) { return x ? x.f + '–' + x.fo + '<span class="gsub">' + x.g.d + '</span>' : 'n/a'; }
-    var out = '<h2 class="rv-head" style="font-size:20px">Head-to-head</h2>';
-    out += '<div class="cards"><div class="card"><b>' + (ms.length ? w + '–' + d + '–' + l : 'n/a') + '</b>' + (ms.length ? '<span class="rec-n">' + ms.length + (ms.length === 1 ? ' match' : ' matches') + '</span>' : '') + esc(TEAMS[A]) + ' W–D–L</div><div class="card"><b>' + (ms.length ? gf + '–' + ga : 'n/a') + '</b>goals ' + esc(TEAMS[A]) + '–' + esc(TEAMS[Bt]) + '</div><div class="card"><b>' + bw(bestA) + '</b>biggest ' + esc(TEAMS[A]) + ' win</div><div class="card"><b>' + bw(bestB) + '</b>biggest ' + esc(TEAMS[Bt]) + ' win</div></div>';
+    var out = '<h2 class="rv-head" style="font-size:20px">Head-to-Head</h2>';
+    out += '<div class="cards"><div class="card"><b>' + (ms.length ? recTxt : 'n/a') + '</b>' + (ms.length ? '<span class="rec-n">' + ms.length + (ms.length === 1 ? ' match' : ' matches') + '</span>' : '') + leadLab + '</div><div class="card"><b>' + (ms.length ? gf + '–' + ga : 'n/a') + '</b>Goals Scored</div><div class="card"><b>' + bw(bestA) + '</b>Best ' + esc(TEAMS[A]) + ' Result</div><div class="card"><b>' + bw(bestB) + '</b>Best ' + esc(TEAMS[Bt]) + ' Result</div></div>';
     var fk = 'mt:' + A + ':' + Bt, showAll = !!RVMORE[fk];
     out += '<div class="rv-box mt-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">Meetings</h3>';
     if (!ms.length) out += '<p class="muted" style="text-align:center">' + (rangeFull() ? 'These two teams have never played.' : 'These two teams did not play in the selected range.') + '</p>';
