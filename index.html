@@ -108,6 +108,33 @@
 #wintl-elo .cmp-col .br-wrap { max-width: 100%; }
 @media (max-width: 860px) { #wintl-elo .cmp-cols { grid-template-columns: minmax(0, 1fr); } #wintl-elo .cmp-col + .cmp-col { border-left: none; padding-left: 0; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 18px; } }
 @media (max-width: 560px) { #wintl-elo .br-row { grid-template-columns: 70px minmax(0, 1fr); gap: 6px; } #wintl-elo .br-line { grid-template-columns: minmax(0, 1fr) 96px; gap: 6px; } #wintl-elo .br-val { font-size: 11px; } }
+#wintl-elo .tm-pick { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+#wintl-elo .rnd { background: none; border: none; padding: 0 4px; font: inherit; font-size: 12px; font-style: italic; color: #666; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+#wintl-elo .rnd:hover { color: #111; }
+#wintl-elo table.ct { width: 100%; max-width: 820px; margin: 0 auto; border-collapse: collapse; table-layout: fixed; }
+#wintl-elo table.ct th, #wintl-elo table.ct td { text-align: center; padding: 7px 6px; vertical-align: middle; }
+#wintl-elo table.ct thead th { font-size: 18px; border-bottom: 2px solid rgba(0,0,0,0.15); }
+#wintl-elo table.ct td { border-bottom: 1px solid rgba(0,0,0,0.07); }
+#wintl-elo table.ct .ct-val { width: 38%; font-size: 15px; font-variant-numeric: tabular-nums; }
+#wintl-elo table.ct .ct-lab { width: 24%; font-size: 13px; color: #555; }
+#wintl-elo table.ct .ct-best { font-weight: 700; }
+#wintl-elo table.ct tr.ct-sec td { font-weight: 600; font-size: 14px; padding-top: 14px; border-bottom: 1px solid rgba(0,0,0,0.15); }
+#wintl-elo .ct-mwrap { display: grid; grid-template-columns: minmax(0, 1fr) 78px; align-items: center; gap: 8px; }
+#wintl-elo td.ct-b .ct-mwrap { grid-template-columns: 78px minmax(0, 1fr); }
+#wintl-elo .ct-track { background: #f1f1f1; border-radius: 4px; height: 14px; overflow: hidden; display: flex; }
+#wintl-elo td.ct-a .ct-track { justify-content: flex-end; }
+#wintl-elo .ct-bar { height: 100%; border-radius: 4px; }
+#wintl-elo .ct-mtxt { line-height: 1.15; }
+#wintl-elo td.ct-a .ct-mtxt { text-align: left; }
+#wintl-elo td.ct-b .ct-mtxt { text-align: right; }
+#wintl-elo .ct-pct { font-size: 14px; }
+#wintl-elo .pair-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; align-items: stretch; }
+#wintl-elo .pair-grid > .rv-box { min-width: 0; border: 1px solid rgba(0,0,0,0.12); border-radius: 10px; padding: 12px 10px 8px; background: #fff; box-sizing: border-box; }
+#wintl-elo .pair-grid table { width: 100%; table-layout: fixed; }
+#wintl-elo .pair-grid table th, #wintl-elo .pair-grid table td { text-align: center; padding: 6px 4px; white-space: nowrap; }
+#wintl-elo .pair-grid table td.rv-opp { white-space: normal; }
+#wintl-elo .pair-name { text-align: center; font-size: 17px; font-weight: 600; }
+@media (max-width: 760px) { #wintl-elo .pair-grid { grid-template-columns: minmax(0, 1fr); } #wintl-elo .pair-grid > .pair-name + .pair-name { display: none; } #wintl-elo table.ct .ct-val { width: 37%; } #wintl-elo table.ct .ct-lab { width: 26%; font-size: 12px; } #wintl-elo .ct-mwrap { grid-template-columns: minmax(0, 1fr) 62px; gap: 4px; } #wintl-elo td.ct-b .ct-mwrap { grid-template-columns: 62px minmax(0, 1fr); } #wintl-elo .pair-grid table th, #wintl-elo .pair-grid table td { font-size: 12px; padding: 6px 2px; } }
 </style>
 </head>
 <body>
@@ -177,8 +204,8 @@
   <div class="panel" id="p-teams">
     <h2 id="tm-title">Teams</h2>
     <div class="controls">
-      <label class="ctl">Team <select id="tm-sel"></select></label>
-      <label class="ctl">Compare with <select id="tm-cmp"><option value="">—</option></select></label>
+      <div class="tm-pick"><label class="ctl">Team <select id="tm-sel"></select></label><button type="button" class="rnd" id="tm-rnd-a">Random</button></div>
+      <div class="tm-pick"><label class="ctl">Compare with <select id="tm-cmp"><option value="">—</option></select></label><button type="button" class="rnd" id="tm-rnd-b">Random</button></div>
     </div>
     <div id="tm-cards"></div>
     <div class="chartwrap"><svg id="tm-svg" viewBox="0 0 1100 380"></svg><div class="tip" id="tm-tip"></div></div>
@@ -758,7 +785,59 @@
     var cur = rankingAt(T1 + DAY).filter(function (o) { return o.ti === ti; })[0];
     return '<div class="cards"><div class="card"><b>' + r0(h[h.length - 1].r) + '</b>current Elo · #' + (cur ? cur.rank : '—') + '</div><div class="card"><b>' + r0(peak.r) + '</b>peak · ' + fdate(peak.t) + '</div><div class="card"><b>#' + bestRank + '</b>best rank · ' + fdate(bestRankT) + '</div><div class="card"><b>' + w + '–' + d + '–' + l + '</b>' + H[ti].games.length + ' matches W–D–L</div></div>';
   }
-  function rivalsHtml(ti, compact) {
+  function teamNumbers(ti) {
+    var h = hist(ti);
+    var peak = h.reduce(function (a, b) { return b.r > a.r ? b : a; }, h[0]);
+    var bestRank = Infinity, bestRankT = null;
+    h.forEach(function (p) { var rk = rankingAt(p.t + 1); for (var k = 0; k < rk.length; k++) if (rk[k].ti === ti) { if (rk[k].rank < bestRank) { bestRank = rk[k].rank; bestRankT = p.t; } break; } });
+    var w = 0, d = 0, l = 0, gf = 0, ga = 0;
+    H[ti].games.forEach(function (gi) { var g = G[gi]; var f = g.a === ti ? g.sa : g.sb, o = g.a === ti ? g.sb : g.sa; gf += f; ga += o; if (f > o) w++; else if (f < o) l++; else d++; });
+    var cur = rankingAt(T1 + DAY).filter(function (o) { return o.ti === ti; })[0];
+    var n = H[ti].games.length;
+    var rd = rankDaysAll()[ti], tot = rd.reduce(function (a, b) { return a + b; }, 0);
+    return { elo: h[h.length - 1].r, rank: cur ? cur.rank : null, peak: peak.r, peakT: peak.t, best: bestRank, bestT: bestRankT, n: n, w: w, d: d, l: l, winpct: n ? w / n * 100 : 0, gfpg: n ? gf / n : 0, gapg: n ? ga / n : 0, first: h[0].t, br: rd.map(function (x) { return tot ? x / tot * 100 : 0; }), brd: rd };
+  }
+  function compareTableHtml(A, Bt) {
+    var a = teamNumbers(A), b = teamNumbers(Bt);
+    var ca = teamCols(A)[0], cb = teamCols(Bt)[0];
+    function cell(txt, better, col, side) {
+      return '<td class="ct-val ct-' + side + (better ? ' ct-best' : '') + '"' + (better ? ' style="color:' + col + '"' : '') + '>' + txt + '</td>';
+    }
+    function row(label, va, vb, ta, tb, better) {
+      var wa = false, wb = false;
+      if (better === 'hi') { wa = va > vb; wb = vb > va; } else if (better === 'lo') { wa = va < vb; wb = vb < va; }
+      return '<tr>' + cell(ta, wa, ca, 'a') + '<td class="ct-lab">' + label + '</td>' + cell(tb, wb, cb, 'b') + '</tr>';
+    }
+    function sub(t) { return '<span class="gsub">' + t + '</span>'; }
+    function pc(x) { return (x > 0 && x < 0.5 ? '<1' : Math.round(x)) + '%'; }
+    var out = '<h2 class="rv-head" style="font-size:20px">Comparison</h2><p class="rv-caption">The better value in each row is bold and shown in that team\'s color.</p>';
+    out += '<div class="tblwrap"><table class="ct"><thead><tr><th class="ct-val" style="color:' + ca + '">' + esc(TEAMS[A]) + '</th><th class="ct-lab"></th><th class="ct-val" style="color:' + cb + '">' + esc(TEAMS[Bt]) + '</th></tr></thead><tbody>';
+    out += row('Current Elo', a.elo, b.elo, r0(a.elo), r0(b.elo), 'hi');
+    out += row('Current rank', a.rank === null ? Infinity : a.rank, b.rank === null ? Infinity : b.rank, a.rank === null ? '—' : '#' + a.rank, b.rank === null ? '—' : '#' + b.rank, 'lo');
+    out += row('Peak Elo', a.peak, b.peak, r0(a.peak) + sub(fdate(a.peakT)), r0(b.peak) + sub(fdate(b.peakT)), 'hi');
+    out += row('Best rank', a.best, b.best, '#' + a.best + sub(fdate(a.bestT)), '#' + b.best + sub(fdate(b.bestT)), 'lo');
+    out += row('Matches', a.n, b.n, a.n, b.n, null);
+    out += row('W–D–L', a.winpct, b.winpct, a.w + '–' + a.d + '–' + a.l, b.w + '–' + b.d + '–' + b.l, 'hi');
+    out += row('Win %', a.winpct, b.winpct, a.winpct.toFixed(1) + '%', b.winpct.toFixed(1) + '%', 'hi');
+    out += row('Goals for per game', a.gfpg, b.gfpg, a.gfpg.toFixed(2), b.gfpg.toFixed(2), 'hi');
+    out += row('Goals against per game', a.gapg, b.gapg, a.gapg.toFixed(2), b.gapg.toFixed(2), 'lo');
+    out += row('First match', 0, 0, fdate(a.first), fdate(b.first), null);
+    out += '<tr class="ct-sec"><td colspan="3">Time spent by world rank</td></tr>';
+    var mx = Math.max.apply(null, a.br.concat(b.br)) || 1;
+    BR_LABELS.forEach(function (lab, k) {
+      var wa = a.br[k] > b.br[k], wb = b.br[k] > a.br[k];
+      function mc(x, days, best, col, side) {
+        var bar = '<div class="ct-bar" style="width:' + (x / mx * 100).toFixed(1) + '%;background:' + tint(col, k * 0.15) + '"></div>';
+        var val = '<span class="ct-pct' + (best ? ' ct-best' : '') + '"' + (best ? ' style="color:' + col + '"' : '') + '>' + pc(x) + '</span><span class="gsub">' + fmtYears(days) + '</span>';
+        return '<td class="ct-val ct-m ct-' + side + '"><div class="ct-mwrap">' + (side === 'a' ? '<div class="ct-track">' + bar + '</div><div class="ct-mtxt">' + val + '</div>' : '<div class="ct-mtxt">' + val + '</div><div class="ct-track">' + bar + '</div>') + '</div></td>';
+      }
+      out += '<tr>' + mc(a.br[k], a.brd[k], wa, ca, 'a') + '<td class="ct-lab">' + lab + '</td>' + mc(b.br[k], b.brd[k], wb, cb, 'b') + '</tr>';
+    });
+    out += '</tbody></table></div>';
+    out += '<p class="rv-caption" style="margin-top:6px">Days from each team\'s first match to ' + fdate(T1) + ', with its world rank on each day: its place among all teams that had played by then, by rating after their last match. A higher share at the top brackets is better.</p>';
+    return out;
+  }
+  function rivalParts(ti) {
     var rv = {};
     H[ti].games.forEach(function (gi) {
       var g = G[gi], e = g.e, home = g.a === ti, o = home ? g.b : g.a;
@@ -783,8 +862,12 @@
       if (rows.length > 5) out += '<div class="rv-more"><button data-rvm="' + fk + '">' + (showAll ? 'Show top 5' : 'Show top 10') + '</button></div>';
       return out + '</div>';
     }
-    var html = '<h2 class="rv-head" style="font-size:20px">Rivals' + (compact ? ' · ' + esc(TEAMS[ti]) : '') + '</h2><p class="rv-caption">Opponents ' + esc(TEAMS[ti]) + ' has gained the most Elo from, and lost the most Elo to, over all matches. Net Elo is the total rating change in those matches; W–D–L and goals are from this team\'s side. Click an opponent to compare the two teams.</p>';
-    return html + '<div class="rv-grid' + (compact ? ' rv-stack' : '') + '">' + rvBox('Taken From', taken, 'tf') + rvBox('Lost To', lost, 'lt') + '</div>';
+    return { tf: rvBox('Taken From', taken, 'tf'), lt: rvBox('Lost To', lost, 'lt') };
+  }
+  function rivalsHtml(ti, compact) {
+    var p = rivalParts(ti);
+    var html = '<h2 class="rv-head" style="font-size:20px">Rivals</h2><p class="rv-caption">Opponents ' + esc(TEAMS[ti]) + ' has gained the most Elo from, and lost the most Elo to, over all matches. Net Elo is the total rating change in those matches; W–D–L and goals are from this team\'s side. Click an opponent to compare the two teams.</p>';
+    return html + '<div class="rv-grid">' + p.tf + p.lt + '</div>';
   }
   function freqHtml(ti) {
     var opp = {};
@@ -830,9 +913,11 @@
       html += '<div class="mf-single">' + freqHtml(ti) + '</div>';
     } else {
       html += h2hHtml(ti, cmp);
-      html += '<div class="cmp-cols">' + [ti, cmp].map(function (x) {
-        return '<div class="cmp-col"><h2 class="cmp-name">' + esc(TEAMS[x]) + '</h2>' + teamStats(x) + bracketHtml([x]) + rivalsHtml(x, true) + '<div class="mf-single">' + freqHtml(x) + '</div></div>';
-      }).join('') + '</div>';
+      html += compareTableHtml(ti, cmp);
+      var pa = rivalParts(ti), pb = rivalParts(cmp);
+      html += '<h2 class="rv-head" style="font-size:20px">Rivals</h2><p class="rv-caption">Opponents each team has gained the most Elo from, and lost the most Elo to, over all matches. Net Elo is the total rating change in those matches. Click an opponent to compare the two teams.</p>';
+      html += '<div class="pair-grid"><div class="pair-name">' + esc(TEAMS[ti]) + '</div><div class="pair-name">' + esc(TEAMS[cmp]) + '</div>' + pa.tf + pb.tf + pa.lt + pb.lt + '</div>';
+      html += '<h2 class="rv-head" style="font-size:20px">Most frequent opponents</h2><div class="pair-grid">' + freqHtml(ti).replace('<h3 style="text-align:center;margin:0 0 4px;font-size:16px">Most frequent opponents</h3>', '<h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + esc(TEAMS[ti]) + '</h3>') + freqHtml(cmp).replace('<h3 style="text-align:center;margin:0 0 4px;font-size:16px">Most frequent opponents</h3>', '<h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + esc(TEAMS[cmp]) + '</h3>') + '</div>';
     }
     $('tm-body').innerHTML = html;
     var svg = $('tm-svg'); var W = 1100, Hh = 380, L = 60, Rt = 120, Tp = 14, Btm = 36;
@@ -886,6 +971,19 @@
     svg.addEventListener('pointerleave', function () { TZ.hoverT = null; renderTeam(); });
     attachBrush('tm-brush', TZ, renderTeam);
   }
+  function randomTeam(exclude) {
+    var pool = [], all = [];
+    TEAMS.forEach(function (n, i) { if (i === exclude || !H[i].games.length) return; all.push(i); if (H[i].games.length >= 20) pool.push(i); });
+    if (!pool.length) pool = all;
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
+  $('tm-rnd-a').addEventListener('click', function () {
+    var cur = +$('tm-sel').value, pick = randomTeam(cur);
+    $('tm-sel').value = pick;
+    if ($('tm-cmp').value !== '' && +$('tm-cmp').value === pick) $('tm-cmp').value = '';
+    renderTeam();
+  });
+  $('tm-rnd-b').addEventListener('click', function () { $('tm-cmp').value = randomTeam(+$('tm-sel').value); renderTeam(); });
   $('tm-sel').addEventListener('change', renderTeam); $('tm-cmp').addEventListener('change', renderTeam);
   function openTeam(ti) { $('tm-sel').value = ti; renderTeam(); showTab('teams'); window.scrollTo({ top: root.offsetTop, behavior: 'smooth' }); }
   root.addEventListener('click', function (ev) {
