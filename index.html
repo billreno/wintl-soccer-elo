@@ -245,7 +245,8 @@
   $('we-sub').textContent = G.length.toLocaleString() + ' matches · ' + TEAMS.length + ' teams · ' + fshort(T0) + ' to ' + fshort(T1) + ' · team ratings only';
 
   // ---------- ratings chart ----------
-  var RS = { n: 10, fed: '', pinned: [], hidden: [], x0: T0, x1: T1 + 30 * DAY, hoverT: null };
+  var XS = Math.max(T0, Date.UTC(1977, 0, 1));
+  var RS = { n: 10, fed: '', pinned: [], hidden: [], x0: XS, x1: T1 + 30 * DAY, hoverT: null };
   var SVGNS = 'http://www.w3.org/2000/svg';
   function el(name, attrs, parent) { var e = document.createElementNS(SVGNS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
 
@@ -430,7 +431,7 @@
       drawRatings(); renderGames(); drawH2H(); renderRankings(); renderTeam();
     });
   });
-  $('rt-reset').addEventListener('click', function () { RS.n = 10; RS.fed = ''; RS.pinned = []; RS.hidden = []; RS.x0 = T0; RS.x1 = T1 + 30 * DAY; $('rt-n').value = 10; $('rt-n-val').textContent = 10; $('rt-fed').value = ''; drawRatings(); });
+  $('rt-reset').addEventListener('click', function () { RS.n = 10; RS.fed = ''; RS.pinned = []; RS.hidden = []; RS.x0 = XS; RS.x1 = T1 + 30 * DAY; $('rt-n').value = 10; $('rt-n-val').textContent = 10; $('rt-fed').value = ''; drawRatings(); });
   $('rt-chips').addEventListener('click', function (ev) {
     var u = ev.target.getAttribute('data-unpin'), h = ev.target.getAttribute('data-unhide');
     if (u !== null) RS.pinned = RS.pinned.filter(function (x) { return x !== +u; });
