@@ -70,12 +70,10 @@
     <button class="tab" data-tab="rankings">Rankings by date</button>
     <button class="tab" data-tab="teams">Teams</button>
   </div>
-  <div class="datalinks">All matches, simplified for reuse: <a class="btn" id="dl-txt" href="matches.txt" target="_blank" rel="noopener">All matches (plain text)</a> <a class="btn" id="dl-csv" href="matches.csv" download="wintl_matches.csv">Download CSV</a></div>
 
   <!-- RATINGS -->
   <div class="panel on" id="p-ratings">
     <h2 id="rt-title">Top 10 in Women's International Soccer</h2>
-    <p class="caption">Team Elo after each match. Move the pointer across the chart to see the rankings on a date; drag the handles on the strip below to zoom in time; click a line or a team name to open that team.</p>
     <div class="controls">
       <label class="ctl">Teams shown <input type="range" id="rt-n" min="1" max="30" value="10"> <b id="rt-n-val">10</b></label>
       <select id="rt-fed"><option value="">All confederations</option></select>
@@ -146,6 +144,7 @@
     <div id="tm-body"></div>
   </div>
 
+  <div class="datalinks">All matches: <a class="btn" id="dl-txt" href="matches.txt" target="_blank" rel="noopener">All matches (plain text)</a> <a class="btn" id="dl-csv" href="matches.csv" download="wintl_matches.csv">Download CSV</a></div>
   <details>
     <summary>Data and method</summary>
     <div id="we-method"></div>
@@ -236,7 +235,7 @@
   $('gm-y2').value = YN;
   $('rk-date').min = fdate(T0); $('rk-date').max = fdate(T1 + DAY); $('rk-date').value = fdate(T1 + DAY);
 
-  $('we-sub').textContent = G.length.toLocaleString() + ' matches · ' + TEAMS.length + ' teams · ' + fshort(T0) + ' to ' + fshort(T1) + ' · team ratings only';
+  $('we-sub').textContent = G.length.toLocaleString() + ' matches · ' + TEAMS.length + ' teams · ' + fshort(T0) + ' to ' + fshort(T1);
 
   // ---------- ratings chart ----------
   var XS = Math.max(T0, Date.UTC(1977, 0, 1));
