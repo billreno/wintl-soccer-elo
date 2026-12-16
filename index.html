@@ -72,6 +72,7 @@
 #wintl-elo table.gm-new th, #wintl-elo table.gm-new td { text-align: center; vertical-align: middle; }
 #wintl-elo table.gm-new td.gdate { white-space: nowrap; }
 #wintl-elo table.gm-new td.gscore { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#wintl-elo .rec-n { display: block; font-size: 12px; line-height: 16px; color: #888; font-style: italic; font-weight: 400; }
 #wintl-elo .gsub { display: block; font-size: 11px; line-height: 15px; color: #888; font-variant-numeric: tabular-nums; }
 #wintl-elo .gm-help-row { text-align: right; max-width: 100%; margin: -4px 0 4px; }
 #wintl-elo .qbtn { font: inherit; font-size: 12px; font-weight: 600; width: 22px; height: 22px; line-height: 20px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.3); background: #fff; color: #333; cursor: pointer; padding: 0; }
@@ -871,7 +872,7 @@
       '<div class="card"><b>' + (peak ? r0(peak.r) : NA) + '</b>peak' + (peak ? ' · ' + fdate(peak.t) : '') + '</div>' +
       '<div class="card"><b>' + (low ? r0(low.r) : NA) + '</b>low' + (low ? ' · ' + fdate(low.t) : '') + '</div>' +
       '<div class="card"><b>' + (bestRankT ? '#' + bestRank : NA) + '</b>best rank' + (bestRankT ? ' · ' + fdate(bestRankT) : '') + '</div>' +
-      '<div class="card"><b>' + (games.length ? w + '–' + d + '–' + l : NA) + '</b>' + games.length + ' matches W–D–L</div></div>';
+      '<div class="card"><b>' + (games.length ? w + '–' + d + '–' + l : NA) + '</b>' + (games.length ? '<span class="rec-n">' + games.length + (games.length === 1 ? ' match' : ' matches') + '</span>' : '') + '</div></div>';
   }
   function teamNumbers(ti) {
     var pts = rangePoints(ti);
@@ -909,8 +910,8 @@
     out += row('Current rank', a.rank === null ? Infinity : a.rank, b.rank === null ? Infinity : b.rank, a.rank === null ? 'n/a' : '#' + a.rank, b.rank === null ? 'n/a' : '#' + b.rank, 'lo');
     out += row('Peak Elo', a.peak === null ? -Infinity : a.peak, b.peak === null ? -Infinity : b.peak, a.peak === null ? 'n/a' : r0(a.peak) + sub(fdate(a.peakT)), b.peak === null ? 'n/a' : r0(b.peak) + sub(fdate(b.peakT)), 'hi');
     out += row('Best rank', a.bestT ? a.best : Infinity, b.bestT ? b.best : Infinity, a.bestT ? '#' + a.best + sub(fdate(a.bestT)) : 'n/a', b.bestT ? '#' + b.best + sub(fdate(b.bestT)) : 'n/a', 'lo');
-    out += row('Matches', a.n, b.n, a.n, b.n, null);
-    out += row('W–D–L', a.winpct === null ? -Infinity : a.winpct, b.winpct === null ? -Infinity : b.winpct, a.n ? a.w + '–' + a.d + '–' + a.l : 'n/a', b.n ? b.w + '–' + b.d + '–' + b.l : 'n/a', 'hi');
+    function recCell(x) { return x.n ? x.w + '–' + x.d + '–' + x.l + '<span class="rec-n">' + x.n + (x.n === 1 ? ' match' : ' matches') + '</span>' : 'n/a'; }
+    out += row('Record', a.winpct === null ? -Infinity : a.winpct, b.winpct === null ? -Infinity : b.winpct, recCell(a), recCell(b), 'hi');
     out += row('Win %', a.winpct, b.winpct, a.winpct === null ? 'n/a' : Math.round(a.winpct) + '%', b.winpct === null ? 'n/a' : Math.round(b.winpct) + '%', 'hi');
     out += row('Goals for per game', a.gfpg === null ? -Infinity : a.gfpg, b.gfpg === null ? -Infinity : b.gfpg, a.gfpg === null ? 'n/a' : Math.round(a.gfpg), b.gfpg === null ? 'n/a' : Math.round(b.gfpg), 'hi');
     out += row('Goals against per game', a.gapg === null ? Infinity : a.gapg, b.gapg === null ? Infinity : b.gapg, a.gapg === null ? 'n/a' : Math.round(a.gapg), b.gapg === null ? 'n/a' : Math.round(b.gapg), 'lo');
@@ -960,7 +961,7 @@
   }
   function rivalsHtml(ti, compact) {
     var p = rivalParts(ti);
-    var html = '<h2 class="rv-head" style="font-size:20px">Rivals</h2>' + '<div class="tm-range"><div class="chartwrap"><svg id="tm-brush2" viewBox="0 0 1100 70" aria-label="Time range"></svg></div><p class="rng-lab" id="tm-range-2"></p><div class="tm-reset-row"><button type="button" class="tm-reset" id="tm-reset2">Reset</button></div></div>' + '<p class="rv-caption">Opponents ' + esc(TEAMS[ti]) + ' has gained the most Elo from, and lost the most Elo to, over all matches. Net Elo is the total rating change in those matches; W–D–L and goals are from this team\'s side. Click an opponent to compare the two teams.</p>';
+    var html = '<h2 class="rv-head" style="font-size:20px">Rivals</h2>' + '<div class="tm-range"><div class="chartwrap"><svg id="tm-brush2" viewBox="0 0 1100 70" aria-label="Time range"></svg></div><p class="rng-lab" id="tm-range-2"></p><div class="tm-reset-row"><button type="button" class="tm-reset" id="tm-reset2">Reset</button></div></div>';
     return html + '<div class="rv-grid">' + p.tf + p.lt + '</div>';
   }
   function freqHtml(ti) {
@@ -983,7 +984,7 @@
     });
     function bw(x) { return x ? x.f + '–' + x.fo + '<span class="gsub">' + x.g.d + '</span>' : 'n/a'; }
     var out = '<h2 class="rv-head" style="font-size:20px">Head-to-head</h2>';
-    out += '<div class="cards"><div class="card"><b>' + ms.length + '</b>matches</div><div class="card"><b>' + (ms.length ? w + '–' + d + '–' + l : 'n/a') + '</b>' + esc(TEAMS[A]) + ' W–D–L</div><div class="card"><b>' + (ms.length ? gf + '–' + ga : 'n/a') + '</b>goals ' + esc(TEAMS[A]) + '–' + esc(TEAMS[Bt]) + '</div><div class="card"><b>' + bw(bestA) + '</b>biggest ' + esc(TEAMS[A]) + ' win</div><div class="card"><b>' + bw(bestB) + '</b>biggest ' + esc(TEAMS[Bt]) + ' win</div></div>';
+    out += '<div class="cards"><div class="card"><b>' + (ms.length ? w + '–' + d + '–' + l : 'n/a') + '</b>' + (ms.length ? '<span class="rec-n">' + ms.length + (ms.length === 1 ? ' match' : ' matches') + '</span>' : '') + esc(TEAMS[A]) + ' W–D–L</div><div class="card"><b>' + (ms.length ? gf + '–' + ga : 'n/a') + '</b>goals ' + esc(TEAMS[A]) + '–' + esc(TEAMS[Bt]) + '</div><div class="card"><b>' + bw(bestA) + '</b>biggest ' + esc(TEAMS[A]) + ' win</div><div class="card"><b>' + bw(bestB) + '</b>biggest ' + esc(TEAMS[Bt]) + ' win</div></div>';
     var fk = 'mt:' + A + ':' + Bt, showAll = !!RVMORE[fk];
     out += '<div class="rv-box mt-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">Meetings</h3>';
     if (!ms.length) out += '<p class="muted" style="text-align:center">' + (rangeFull() ? 'These two teams have never played.' : 'These two teams did not play in the selected range.') + '</p>';
@@ -1016,7 +1017,7 @@
       html += h2hHtml(ti, cmp);
       html += compareTableHtml(ti, cmp);
       var pa = rivalParts(ti), pb = rivalParts(cmp);
-      html += '<h2 class="rv-head" style="font-size:20px">Rivals</h2>' + '<div class="tm-range"><div class="chartwrap"><svg id="tm-brush2" viewBox="0 0 1100 70" aria-label="Time range"></svg></div><p class="rng-lab" id="tm-range-2"></p><div class="tm-reset-row"><button type="button" class="tm-reset" id="tm-reset2">Reset</button></div></div>' + '<p class="rv-caption">Opponents each team has gained the most Elo from, and lost the most Elo to, over all matches. Net Elo is the total rating change in those matches. Click an opponent to compare the two teams.</p>';
+      html += '<h2 class="rv-head" style="font-size:20px">Rivals</h2>' + '<div class="tm-range"><div class="chartwrap"><svg id="tm-brush2" viewBox="0 0 1100 70" aria-label="Time range"></svg></div><p class="rng-lab" id="tm-range-2"></p><div class="tm-reset-row"><button type="button" class="tm-reset" id="tm-reset2">Reset</button></div></div>';
       html += '<div class="pair-grid"><div class="pair-name">' + esc(TEAMS[ti]) + '</div><div class="pair-name">' + esc(TEAMS[cmp]) + '</div>' + pa.tf + pb.tf + pa.lt + pb.lt + '</div>';
       html += '<h2 class="rv-head" style="font-size:20px">Most frequent opponents</h2><div class="pair-grid">' + freqHtml(ti).replace('<h3 style="text-align:center;margin:0 0 4px;font-size:16px">Most frequent opponents</h3>', '<h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + esc(TEAMS[ti]) + '</h3>') + freqHtml(cmp).replace('<h3 style="text-align:center;margin:0 0 4px;font-size:16px">Most frequent opponents</h3>', '<h3 style="text-align:center;margin:0 0 4px;font-size:16px">' + esc(TEAMS[cmp]) + '</h3>') + '</div>';
     }

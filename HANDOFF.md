@@ -185,18 +185,18 @@ Other reports:
 - Team dropdown and "Compare with" dropdown, each with a small centered **Random** link underneath (no
   underline). Random picks from the current top 20 by rating 95% of the time and from any other team 5% of
   the time; Compare never picks the team already selected.
-- One team: summary cards (current Elo and rank, peak, best rank, W–D–L; the first-match card was removed),
+- One team: summary cards (current Elo and rank, peak, low, best rank, and the W–D–L record in bold with the match count in small gray italic underneath; the first-match card was removed),
   Elo chart with a time-range slider (defaults to the team's full span), "Time spent by world rank" chart
   (days in #1, 2–5, 6–10, 11–20, 21–50, 51 or lower, from the team's first match to the last data date),
   **Rivals** with "Taken From" (opponents the team gained the most total Elo from) and "Lost To" (opponents
   it lost the most total Elo to), top 5 with "Show top 10", and **Most frequent opponents** in the same box
   style, top 5 with "Show top 10".
 - Compare mode (a second country chosen): title "A vs B", both lines on the chart, a head-to-head summary
-  (matches, W–D–L from A's view, goals, biggest win for each side), the Meetings box (Games-style rows,
+  (W–D–L record from A's view with the match count in small gray italic underneath, goals, biggest win for each side), the Meetings box (Games-style rows,
   with a small centered sort control "Elo swing | Recent | Oldest"; Elo swing is the default, largest first),
   showing the top 5 with "Show all N" / "Show top 5", then one aligned comparison table: A value | stat | B value, with the better
   value bold in that team's colour. Rows: Current Elo, Current rank, Peak Elo (date), Best rank (date),
-  Matches, W–D–L, Win %, Goals for per game, Goals against per game, First match, then the six time-by-rank
+  Record (W–D–L with the match count in small gray italic underneath), Win %, Goals for per game, Goals against per game, First match, then the six time-by-rank
   brackets as mirrored bars. Below, Rivals and Most frequent opponents boxes are paired side by side
 - Head-to-head summary shows **n/a** where a value is not available: for two teams that never met, the
   W-D-L record and goals show n/a (matches shows 0); a biggest win for a side that never won shows n/a.
@@ -205,6 +205,7 @@ Other reports:
   as a whole number (Math.round, display only). Sorting (Rivals, Meetings by Elo swing, and so on) still uses
   the exact values. Small non-zero shares are no longer shown as "<1%".
 - The explanatory sentences under "Time spent by world rank" and under the Comparison heading were removed.
+- The explanatory sentence under the Rivals title was removed (single-team and compare modes).
 - **Time-range slider:** a second slider sits directly under the Rivals title. It looks and works like the chart slider
   at the top of the Teams tab, and the two are linked both ways (they share one range state, `TZ`). The selected range
   filters all Teams stats in single-team and compare modes: the cards (Elo and rank at the end of the range, peak and low
