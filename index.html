@@ -54,6 +54,9 @@
 #wintl-elo .suglist div { padding: 5px 10px; cursor: pointer; font-size: 14px; }
 #wintl-elo .suglist div:hover { background: rgba(0,0,0,0.06); }
 @media (max-width: 720px) { #wintl-elo .two { grid-template-columns: 1fr; } #wintl-elo h1 { font-size: 22px; } }
+#wintl-elo .datalinks { text-align: center; margin: -8px 0 18px; font-size: 13px; color: #444; }
+#wintl-elo .datalinks .btn { display: inline-block; text-decoration: none; color: #111; margin: 2px 4px; }
+#wintl-elo .datalinks .btn:hover { background: rgba(0,0,0,0.05); }
 </style>
 </head>
 <body>
@@ -67,6 +70,7 @@
     <button class="tab" data-tab="rankings">Rankings by date</button>
     <button class="tab" data-tab="teams">Teams</button>
   </div>
+  <div class="datalinks">All matches, simplified for reuse: <a class="btn" id="dl-txt" href="matches.txt" target="_blank" rel="noopener">All matches (plain text)</a> <a class="btn" id="dl-csv" href="matches.csv" download="wintl_matches.csv">Download CSV</a></div>
 
   <!-- RATINGS -->
   <div class="panel on" id="p-ratings">
