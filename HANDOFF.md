@@ -196,6 +196,12 @@ Other reports:
 then the "Data and method" section.
 
 The page reports its height to the parent frame with `postMessage` (type `wintl-elo-height`) so the embed can resize.
+The reported height is the real content height (bottom of `#wintl-elo` plus the body's bottom margin),
+not `document.documentElement.scrollHeight`. `scrollHeight` is never smaller than the iframe's viewport, so the
+frame could not shrink, and because the embed sets the frame to the reported height + 8 px, it grew by 8 px on every
+report (about 400 px per second) without end. The page re-measures on load, resize, content size changes
+(ResizeObserver on the html, body and app elements), and after clicks, changes and input events (tab switches,
+filters, paging). The embed code on Squarespace does not need to change.
 
 ## 8. How to update and rebuild
 

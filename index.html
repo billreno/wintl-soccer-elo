@@ -1009,12 +1009,22 @@
   if (window.parent === window) return;
   var last = 0;
   function send() {
-    var h = Math.ceil(Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0));
+    // Measure the real content height (bottom of the app plus the body's bottom margin), not
+    // documentElement.scrollHeight: that is never smaller than the iframe viewport, so the frame
+    // could never shrink, and the embed's +8 px made it grow without end.
+    var app = document.getElementById('wintl-elo') || document.body;
+    var h = Math.ceil(app.getBoundingClientRect().bottom + window.scrollY + (document.body ? parseFloat(getComputedStyle(document.body).marginBottom) || 0 : 0));
     if (h !== last) { last = h; try { window.parent.postMessage({ type: 'wintl-elo-height', height: h }, '*'); } catch (e) {} }
   }
   window.addEventListener('load', send);
   window.addEventListener('resize', send);
-  if (typeof ResizeObserver !== 'undefined') { new ResizeObserver(send).observe(document.documentElement); if (document.body) new ResizeObserver(send).observe(document.body); }
+  if (typeof ResizeObserver !== 'undefined') {
+    var ro = new ResizeObserver(send);
+    ro.observe(document.documentElement); if (document.body) ro.observe(document.body);
+    var appEl = document.getElementById('wintl-elo'); if (appEl) ro.observe(appEl);
+  }
+  // Re-measure after anything that can change the layout (tab switches, filters, paging, sorting).
+  ['click', 'change', 'input'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(send, 0); setTimeout(send, 300); }, true); });
   setInterval(send, 1000);
   send();
 })();
