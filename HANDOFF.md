@@ -253,7 +253,7 @@ filters, paging). The embed code on Squarespace does not need to change.
 ### Upcoming Games tab
 
 Bill asked (2026-12-16) for an **Upcoming Games** tab listing scheduled senior women's international matches in the
-next 60 days, sortable by date or by level of competition (average Elo of the two teams).
+next 90 days, sortable by date or by level of competition (average Elo of the two teams).
 
 - Source list: `tools/data/upcoming_games.csv`, columns `date,team1,team2,competition,location,neutral,source`.
   Team names must be the site's canonical names (see `tools/data/name_aliases.csv`). On a non-neutral match
@@ -261,7 +261,7 @@ next 60 days, sortable by date or by level of competition (average Elo of the tw
   `neutral` is `yes` and `location` is the host country. `source` is the URL that confirms the fixture.
   Only verified senior matches (no U-20/U-17/club games) with known opponents belong in the list.
 - `tools/build_site.py` reads the file, keeps rows dated `UPCOMING_FROM` (2026-12-16) to `UPCOMING_TO`
-  (2027-02-14) inclusive, and writes an `upcoming` object to both `data/wintl_compact.json` and
+  (2027-03-16) inclusive, and writes an `upcoming` object to both `data/wintl_compact.json` and
   `data/wintl_elo.json`: the window, `hfa`, and for each match the current Elo of both teams, the average Elo,
   and win/draw/loss probabilities (`pa`, `pd`, `pb`, from team1's view). Probabilities use the same model as
   `tools/wc2027.py` (`match_probs`): +50 home advantage on non-neutral matches,
@@ -275,9 +275,16 @@ next 60 days, sortable by date or by level of competition (average Elo of the tw
   each team; team names open the Teams tab and are not underlined. Neutral matches show the first-listed team on the
   left and mark the competition "neutral · location", as on the Games tab. The count line gives the number of
   matches, the window and the current order.
-- As of 2026-12-16 the list has one match: 2027-01-12 USA v Panama (Friendly, Carson, California). The next FIFA
-  window is 23 February - 6 March 2027, which holds the herLENS Cup (from 28 February), the UEFA Women's Nations
-  League and the World Cup inter-confederation play-off final phase.
+- Bill then asked (2026-12-16) to widen the window to 90 days (Dec 16, 2026 - Mar 16, 2027). As of 2026-12-16 the list
+  has 59 matches: 2027-01-12 USA v Panama (Friendly, Carson, California); the six 2027 herLENS Cup matches
+  (Feb 28, Mar 3, Mar 6; USA games at home, the Japan/Canada/Korea Republic games neutral in the USA); and the
+  52 UEFA Women's Nations League matches of Mar 2 and Mar 6, 2027 (Leagues A, B, C). Ukraine v Lithuania,
+  Belarus v Finland, Israel v Faroe Islands and Israel v Andorra are marked neutral because UEFA requires those
+  teams to play home matches at neutral venues; the host country is not announced, so `location` is blank.
+  Left out because exact dates are not settled: the World Cup inter-confederation play-off final phase
+  (Austria v El Salvador, Venezuela v South Africa, Haiti v Ghana; February/March 2027, day TBD), the CAF
+  Olympic qualifying third round (16 matches; sources disagree on the dates: Feb 23 / Mar 6, Feb 27 / Mar 3, or
+  Mar 2 / Mar 6), and the Dec 17, 2026 Ripsaw Cup final (finalists not confirmed by the fixture lists).
 
 ### 2027 World Cup tab
 

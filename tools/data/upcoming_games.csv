@@ -1,2 +1,60 @@
 date,team1,team2,competition,location,neutral,source
 2027-01-12,USA,Panama,Friendly,USA,no,https://www.ussoccer.com/stories/2026/11/uswnt/us-womens-national-team-southern-california-training-camp-panama
+2027-02-28,Japan,South Korea,herLENS Cup,USA,yes,https://www.ussoccer.com/stories/2026/11/uswnt/introducing-herlens-cup-presented-by-visa
+2027-02-28,USA,Canada,herLENS Cup,USA,no,https://www.ussoccer.com/stories/2026/11/uswnt/introducing-herlens-cup-presented-by-visa
+2027-03-02,Albania,Romania,UEFA Nations League,Albania,no,https://www.uefa.com/womensnationsleague/match/2050727
+2027-03-02,Armenia,Kazakhstan,UEFA Nations League,Armenia,no,https://www.uefa.com/womensnationsleague/match/2050737
+2027-03-02,Azerbaijan,Liechtenstein,UEFA Nations League,Azerbaijan,no,https://www.uefa.com/womensnationsleague/match/2050735
+2027-03-02,Belarus,Finland,UEFA Nations League,,yes,https://www.uefa.com/womensnationsleague/match/2050731
+2027-03-02,Cyprus,Moldova,UEFA Nations League,Cyprus,no,https://www.uefa.com/womensnationsleague/match/2050736
+2027-03-02,Denmark,Italy,UEFA Nations League,Denmark,no,https://www.uefa.com/womensnationsleague/match/2050717
+2027-03-02,France,Austria,UEFA Nations League,France,no,https://www.uefa.com/womensnationsleague/match/2050718
+2027-03-02,Georgia,Latvia,UEFA Nations League,Georgia,no,https://www.uefa.com/womensnationsleague/match/2050738
+2027-03-02,Gibraltar,Bulgaria,UEFA Nations League,Gibraltar,no,https://www.uefa.com/womensnationsleague/match/2050740
+2027-03-02,Greece,Czechia,UEFA Nations League,Greece,no,https://www.uefa.com/womensnationsleague/match/2050730
+2027-03-02,Hungary,Kosovo,UEFA Nations League,Hungary,no,https://www.uefa.com/womensnationsleague/match/2050729
+2027-03-02,Ireland,Switzerland,UEFA Nations League,Ireland,no,https://www.uefa.com/womensnationsleague/match/2050719
+2027-03-02,Israel,Faroe Islands,UEFA Nations League,,yes,https://www.uefa.com/womensnationsleague/match/2050733
+2027-03-02,Luxembourg,Bosnia and Herzegovina,UEFA Nations League,Luxembourg,no,https://www.uefa.com/womensnationsleague/match/2050734
+2027-03-02,Macedonia,Andorra,UEFA Nations League,Macedonia,no,https://www.uefa.com/womensnationsleague/match/2050739
+2027-03-02,Northern Ireland,Poland,UEFA Nations League,Northern Ireland,no,https://www.uefa.com/womensnationsleague/match/2050728
+2027-03-02,Portugal,England,UEFA Nations League,Portugal,no,https://www.uefa.com/womensnationsleague/match/2050721
+2027-03-02,San Marino,Estonia,UEFA Nations League,San Marino,no,https://www.uefa.com/womensnationsleague/match/2050741
+2027-03-02,Scotland,Netherlands,UEFA Nations League,Scotland,no,https://www.uefa.com/womensnationsleague/match/2050722
+2027-03-02,Serbia,Belgium,UEFA Nations League,Serbia,no,https://www.uefa.com/womensnationsleague/match/2050725
+2027-03-02,Slovakia,Croatia,UEFA Nations League,Slovakia,no,https://www.uefa.com/womensnationsleague/match/2050732
+2027-03-02,Slovenia,Turkey,UEFA Nations League,Slovenia,no,https://www.uefa.com/womensnationsleague/match/2050724
+2027-03-02,Spain,Norway,UEFA Nations League,Spain,no,https://www.uefa.com/womensnationsleague/match/2050716
+2027-03-02,Sweden,Germany,UEFA Nations League,Sweden,no,https://www.uefa.com/womensnationsleague/match/2050720
+2027-03-02,Ukraine,Lithuania,UEFA Nations League,,yes,https://www.uefa.com/womensnationsleague/match/2050726
+2027-03-02,Wales,Iceland,UEFA Nations League,Wales,no,https://www.uefa.com/womensnationsleague/match/2050723
+2027-03-03,Japan,Canada,herLENS Cup,USA,yes,https://www.ussoccer.com/stories/2026/11/uswnt/introducing-herlens-cup-presented-by-visa
+2027-03-03,USA,South Korea,herLENS Cup,USA,no,https://www.ussoccer.com/stories/2026/11/uswnt/introducing-herlens-cup-presented-by-visa
+2027-03-06,Albania,Serbia,UEFA Nations League,Albania,no,https://www.uefa.com/womensnationsleague/match/2050753
+2027-03-06,Austria,Portugal,UEFA Nations League,Austria,no,https://www.uefa.com/womensnationsleague/match/2050747
+2027-03-06,Bosnia and Herzegovina,Estonia,UEFA Nations League,Bosnia and Herzegovina,no,https://www.uefa.com/womensnationsleague/match/2050762
+2027-03-06,Bulgaria,Slovakia,UEFA Nations League,Bulgaria,no,https://www.uefa.com/womensnationsleague/match/2050764
+2027-03-06,Canada,South Korea,herLENS Cup,USA,yes,https://www.ussoccer.com/stories/2026/11/uswnt/introducing-herlens-cup-presented-by-visa
+2027-03-06,Croatia,Gibraltar,UEFA Nations League,Croatia,no,https://www.uefa.com/womensnationsleague/match/2050760
+2027-03-06,Cyprus,Malta,UEFA Nations League,Cyprus,no,https://www.uefa.com/womensnationsleague/match/2050758
+2027-03-06,Czechia,Ukraine,UEFA Nations League,Czechia,no,https://www.uefa.com/womensnationsleague/match/2050751
+2027-03-06,England,France,UEFA Nations League,England,no,https://www.uefa.com/womensnationsleague/match/2050743
+2027-03-06,Georgia,Azerbaijan,UEFA Nations League,Georgia,no,https://www.uefa.com/womensnationsleague/match/2050763
+2027-03-06,Germany,Scotland,UEFA Nations League,Germany,no,https://www.uefa.com/womensnationsleague/match/2050742
+2027-03-06,Greece,Lithuania,UEFA Nations League,Greece,no,https://www.uefa.com/womensnationsleague/match/2050756
+2027-03-06,Hungary,Slovenia,UEFA Nations League,Hungary,no,https://www.uefa.com/womensnationsleague/match/2050755
+2027-03-06,Ireland,Norway,UEFA Nations League,Ireland,no,https://www.uefa.com/womensnationsleague/match/2050746
+2027-03-06,Israel,Andorra,UEFA Nations League,,yes,https://www.uefa.com/womensnationsleague/match/2050766
+2027-03-06,Italy,Iceland,UEFA Nations League,Italy,no,https://www.uefa.com/womensnationsleague/match/2050745
+2027-03-06,Liechtenstein,Latvia,UEFA Nations League,Liechtenstein,no,https://www.uefa.com/womensnationsleague/match/2050767
+2027-03-06,Macedonia,Faroe Islands,UEFA Nations League,Macedonia,no,https://www.uefa.com/womensnationsleague/match/2050765
+2027-03-06,Montenegro,Armenia,UEFA Nations League,Montenegro,no,https://www.uefa.com/womensnationsleague/match/2050761
+2027-03-06,Netherlands,Sweden,UEFA Nations League,Netherlands,no,https://www.uefa.com/womensnationsleague/match/2050744
+2027-03-06,Northern Ireland,Belarus,UEFA Nations League,Northern Ireland,no,https://www.uefa.com/womensnationsleague/match/2050754
+2027-03-06,Poland,Finland,UEFA Nations League,Poland,no,https://www.uefa.com/womensnationsleague/match/2050750
+2027-03-06,Romania,Belgium,UEFA Nations League,Romania,no,https://www.uefa.com/womensnationsleague/match/2050757
+2027-03-06,San Marino,Luxembourg,UEFA Nations League,San Marino,no,https://www.uefa.com/womensnationsleague/match/2050759
+2027-03-06,Switzerland,Spain,UEFA Nations League,Switzerland,no,https://www.uefa.com/womensnationsleague/match/2050748
+2027-03-06,Turkey,Kosovo,UEFA Nations League,Turkey,no,https://www.uefa.com/womensnationsleague/match/2050752
+2027-03-06,USA,Japan,herLENS Cup,USA,no,https://www.ussoccer.com/stories/2026/11/uswnt/introducing-herlens-cup-presented-by-visa
+2027-03-06,Wales,Denmark,UEFA Nations League,Wales,no,https://www.uefa.com/womensnationsleague/match/2050749

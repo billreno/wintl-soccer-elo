@@ -1296,7 +1296,7 @@
     var comps = {};
     (UP.games || []).forEach(function (g) { comps[g.comp] = 1; });
     $('up-comp').innerHTML = '<option value="">All competitions</option>' + Object.keys(comps).sort(function (a, b) { return a.localeCompare(b); }).map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
-    $('up-helpbox').innerHTML = '<p>Scheduled senior women\'s international matches from ' + upLong(UP['from']) + ' to ' + upLong(UP['to']) + ', the next 60 days. Matches are added as they are announced, each with its source.</p>' +
+    $('up-helpbox').innerHTML = '<p>Scheduled senior women\'s international matches from ' + upLong(UP['from']) + ' to ' + upLong(UP['to']) + ', the next 90 days. Matches are added as they are announced, each with its source.</p>' +
       '<p><b>Level of competition</b> is the average of the two teams\' current Elo ratings. Sort by Date (soonest first) or by Level of competition (highest first) with the buttons above, or click the Date or Avg Elo column header to sort; click again to reverse.</p>' +
       '<p>The small line under each team is its current Elo rating. Team names open the Teams tab.</p>' +
       '<p><b>Odds (H / D / A)</b> are the chances of a home win, a draw and an away win from the same Elo model as the 2027 World Cup tab. The home team gets a +' + (UP.hfa || 50) + ' Elo boost, except on neutral ground, where the first-listed team is shown on the left and the competition is marked "neutral".</p>';

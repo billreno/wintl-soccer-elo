@@ -23,7 +23,7 @@ FEDS = ['AFC', 'CAF', 'CONCACAF', 'CONMEBOL', 'OFC', 'UEFA']
 # Upcoming Games tab: scheduled senior women's internationals (tools/data/upcoming_games.csv).
 # Fixed window (not taken from the clock, so rebuilds stay deterministic).
 UPCOMING_FROM = '2026-12-16'
-UPCOMING_TO = '2027-02-14'
+UPCOMING_TO = '2027-03-16'
 
 def upcoming_games(R, teams, start_of):
     path = os.path.join(DATA, 'upcoming_games.csv')
