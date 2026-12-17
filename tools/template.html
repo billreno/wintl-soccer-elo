@@ -172,6 +172,18 @@
 #wintl-elo #wc-table td.tm { white-space: nowrap; }
 #wintl-elo .wc-note { text-align: center; font-size: 12px; color: #888; margin: 8px 0 0; font-style: italic; }
 @media (max-width: 560px) { #wintl-elo #wc-table { font-size: 11px; } #wintl-elo #wc-table th, #wintl-elo #wc-table td { padding: 6px 2px; } #wintl-elo #wc-table th { white-space: normal; line-height: 14px; } #wintl-elo .tabs { border-radius: 22px; } }
+#wintl-elo #up-table th, #wintl-elo #up-table td { text-align: center; vertical-align: middle; font-variant-numeric: tabular-nums; }
+#wintl-elo #up-table th.sortable { cursor: pointer; user-select: none; }
+#wintl-elo #up-table th.sortable:hover { color: #000; }
+#wintl-elo #up-table th .arr { font-size: 10px; color: #777; margin-left: 2px; }
+#wintl-elo #up-table .lnk, #wintl-elo #up-table .lnk:hover { text-decoration: none; }
+#wintl-elo #up-table td.uodds { white-space: nowrap; }
+#wintl-elo #up-table td.uavg { font-weight: 600; background: rgba(31, 90, 160, 0.05); }
+#wintl-elo #up-table td.gdate { white-space: nowrap; }
+#wintl-elo .up-odds { display: inline-grid; grid-template-columns: 3.2em 0.8em 3.2em 0.8em 3.2em; }
+#wintl-elo .up-odds .sep { color: #999; }
+#wintl-elo .up-empty { text-align: center; color: #666; font-size: 13px; margin: 14px 0; }
+@media (max-width: 560px) { #wintl-elo #up-table th, #wintl-elo #up-table td { padding: 5px 2px; font-size: 11px; } #wintl-elo #up-table th { white-space: normal; line-height: 14px; } #wintl-elo #up-table .gsub { font-size: 10px; } #wintl-elo #up-table td.gdate { white-space: normal; } #wintl-elo .up-odds { grid-template-columns: 2.6em 0.6em 2.6em 0.6em 2.6em; } }
 </style>
 </head>
 <body>
@@ -181,6 +193,7 @@
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="ratings">Ratings</button>
     <button class="tab" data-tab="games">Games</button>
+    <button class="tab" data-tab="upcoming">Upcoming Games</button>
     <button class="tab" data-tab="rankings">Rankings by Date</button>
     <button class="tab" data-tab="teams">Teams</button>
     <button class="tab" data-tab="wc">2027 World Cup</button>
@@ -221,6 +234,22 @@
     <div class="gm-helpbox" id="gm-helpbox" hidden></div>
     <div class="tblwrap"><table id="gm-table" class="gm-new"></table></div>
     <div class="pager"><button class="btn" id="gm-prev">‹ Prev</button><span id="gm-page"></span><button class="btn" id="gm-next">Next ›</button></div>
+  </div>
+
+  <!-- UPCOMING GAMES -->
+  <div class="panel" id="p-upcoming">
+    <h2>Upcoming Games</h2>
+    <div class="controls">
+      <span class="ctl">Sort by <span class="seg" id="up-sort" role="group" aria-label="Sort upcoming games"><button type="button" data-upsort="date" class="on">Date</button><button type="button" data-upsort="avg">Level of competition (Avg Elo)</button></span></span>
+      <label class="ctl">Team <select id="up-team"><option value="">Any team</option></select></label>
+      <label class="ctl">Competition <select id="up-comp"><option value="">All competitions</option></select></label>
+      <button class="btn" id="up-clear">Clear</button>
+    </div>
+    <p class="caption" id="up-count"></p>
+    <div class="gm-help-row"><button type="button" class="qbtn" id="up-help" aria-expanded="false" aria-controls="up-helpbox" title="How to read this table">?</button></div>
+    <div class="gm-helpbox" id="up-helpbox" hidden></div>
+    <div class="tblwrap"><table id="up-table" class="gm-new"></table></div>
+    <p class="up-empty" id="up-empty" hidden></p>
   </div>
 
   <!-- RANKINGS -->
@@ -1192,6 +1221,108 @@
   (function () { var i = TEAMS.indexOf('USA'); if (i >= 0) $('tm-sel').value = i; })();
 
   $('we-method').innerHTML = "\n<p><b>Sources.</b> Bill's games: 1968-02-23 to 2004-12-17 from the published Google Sheet linked from the article (gamelog tab), 3,758 matches; 2005-01-27 to 2022-10-11 from Bill's workbook elo.womens.xlsx (tabs ELO.05-13 and ELO.14-22), 7,805 matches. Added from martj42's public women's international results dataset (source \"martj42\"): 803 matches on or before 2022-10-11 that were missing from Bill's data (1956-09-23 onwards, including Island Games and CONIFA matches), plus all 2,799 martj42 matches after 2022-10-11. 74 score disagreements with martj42 were checked against outside sources and corrected. Ratings are computed from the first match (1956-09-23) with these games included.</p>\n<p><b>Method.</b> Expected score = 1 / (1 + 10^((opponent − team − HA) / 400)), where HA is +50 for the team playing at home and 0 on neutral ground. Change = K × G × (result − expected); result is 1 win, 0.5 draw, 0 loss. G = 1 for a margin of 0 or 1, 1.5 for 2, and (11 + margin) / 8 for 3 or more. K = 20 friendly, 60 World Cup or Olympics, 50 continental championships and similar tournaments, 40 qualifiers and invitational cups, 30 other tournaments. Starting ratings are Bill's own per-team values (Sweden 1700).</p>\n<p><b>Home advantage.</b> The home advantage of 50 was chosen by re-running the full rating history with home-advantage values from 0 to 200 and picking the value whose pre-match expected scores best predicted the actual results of non-neutral matches (lowest mean squared error, the Brier score; log loss gives nearly the same answer). The best fit was about 50–55 overall and on matches from 1990 and from 2005 onward, clearly below the +100 used before, so it was rounded to 50.</p>\n<p>Teams that appear only in the added martj42 games (mostly Island Games and CONIFA sides) have no starting rating from Bill; they start at 100, the lowest starting rating Bill assigned to any team.</p>\n<p>Team names follow Bill's conventions (e.g. Czechoslovakia and Czech Republic shown as Czechia; West Germany as Germany; USSR as Russia; Yugoslavia and Serbia and Montenegro as Serbia; Great Britain as England). Flags: \"repeat?\" marks the same two teams listed twice on the same date with the same score in Bill's data; \"conflict?\" marks the same case with different scores.</p>\n";
+
+  // ---------- Upcoming Games ----------
+  var UP = D.upcoming || { games: [], 'from': '', 'to': '' };
+  var upSort = { k: 'date', dir: 1 }; // date: 1 = soonest first; avg: -1 = highest average Elo first
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function upLong(s) { if (!s) return ''; var p = s.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; }
+  function upTeam(name, elo, isNew) {
+    var ti = TEAMS.indexOf(name);
+    var nm = ti >= 0 ? '<button class="lnk" data-team="' + ti + '">' + esc(name) + '</button>' : esc(name);
+    return '<td class="gteam">' + nm + '<span class="gsub">' + r0(elo) + (isNew ? ' *' : '') + '</span></td>';
+  }
+  // whole-number percentages that add up to 100 (largest remainder)
+  function upPcts(ps) {
+    var raw = ps.map(function (p) { return p * 100; }), fl = raw.map(Math.floor);
+    var left = 100 - fl.reduce(function (a, b) { return a + b; }, 0);
+    var order = raw.map(function (v, i) { return [v - fl[i], i]; }).sort(function (a, b) { return b[0] - a[0]; });
+    for (var i = 0; i < left && i < 3; i++) fl[order[i][1]]++;
+    return fl;
+  }
+  function upList() {
+    var t = $('up-team').value, c = $('up-comp').value;
+    var list = (UP.games || []).filter(function (g) {
+      if (t && g.a !== t && g.b !== t) return false;
+      if (c && g.comp !== c) return false;
+      return true;
+    });
+    list.sort(function (x, y) {
+      var r;
+      if (upSort.k === 'avg') r = (x.avg - y.avg) * upSort.dir || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+      else r = (x.d < y.d ? -1 : x.d > y.d ? 1 : 0) * upSort.dir || (y.avg - x.avg);
+      return r || x.a.localeCompare(y.a);
+    });
+    return list;
+  }
+  function renderUpcoming() {
+    if (!$('up-table')) return;
+    var list = upList();
+    root.querySelectorAll('#up-sort button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-upsort') === upSort.k); });
+    function th(k, label) {
+      if (!k) return '<th>' + label + '</th>';
+      var on = upSort.k === k;
+      return '<th class="sortable" data-upcol="' + k + '" title="Sort by ' + (k === 'date' ? 'date' : 'average Elo') + '"' + (on ? ' aria-sort="' + (upSort.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + label + (on ? '<span class="arr">' + (upSort.dir > 0 ? '▲' : '▼') + '</span>' : '') + '</th>';
+    }
+    var html = '<thead><tr>' + th('date', 'Date') + th('', 'Home') + th('', 'Odds (H / D / A)') + th('', 'Away') + th('avg', 'Avg Elo') + th('', 'Competition') + '</tr></thead><tbody>';
+    var anyNew = false;
+    list.forEach(function (g) {
+      var nw = g.new || [];
+      if (nw.length) anyNew = true;
+      var pc = upPcts([g.pa, g.pd, g.pb]);
+      var odds = '<span class="up-odds"><span>' + pc[0] + '%</span><span class="sep">·</span><span>' + pc[1] + '%</span><span class="sep">·</span><span>' + pc[2] + '%</span></span>';
+      var loc = g.loc === 'FInland' ? 'Finland' : g.loc;
+      var comp = esc(g.comp) + (g.neutral ? '<span class="gsub">neutral' + (loc ? ' · ' + esc(loc) : '') + '</span>' : '');
+      html += '<tr><td class="gdate">' + esc(g.d) + '</td>' + upTeam(g.a, g.ra, nw.indexOf(g.a) >= 0) + '<td class="uodds">' + odds + '</td>' +
+        upTeam(g.b, g.rb, nw.indexOf(g.b) >= 0) + '<td class="uavg">' + r0(g.avg) + '</td><td class="gcomp">' + comp + '</td></tr>';
+    });
+    $('up-table').innerHTML = html + '</tbody>';
+    $('up-table').hidden = list.length === 0;
+    var win = upLong(UP['from']) + ' – ' + upLong(UP['to']);
+    var filtered = !!($('up-team').value || $('up-comp').value);
+    var order = upSort.k === 'avg' ? (upSort.dir < 0 ? 'highest average Elo first' : 'lowest average Elo first') : (upSort.dir > 0 ? 'soonest first' : 'latest first');
+    var n = list.length;
+    $('up-count').textContent = n ? n.toLocaleString() + ' scheduled match' + (n === 1 ? '' : 'es') + ' · ' + win + ' · ' + order
+      : 'No scheduled matches listed for ' + win + (filtered ? ' with these filters' : '') + '.';
+    $('up-empty').hidden = n !== 0;
+    $('up-empty').textContent = 'No upcoming matches to show.';
+    if (anyNew) $('up-count').textContent += ' · * new team, starting Elo 100';
+  }
+  (function () {
+    if (!$('up-table')) return;
+    var names = {};
+    (UP.games || []).forEach(function (g) { names[g.a] = 1; names[g.b] = 1; });
+    $('up-team').innerHTML = '<option value="">Any team</option>' + Object.keys(names).sort(function (a, b) { return a.localeCompare(b); }).map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+    var comps = {};
+    (UP.games || []).forEach(function (g) { comps[g.comp] = 1; });
+    $('up-comp').innerHTML = '<option value="">All competitions</option>' + Object.keys(comps).sort(function (a, b) { return a.localeCompare(b); }).map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
+    $('up-helpbox').innerHTML = '<p>Scheduled senior women\'s international matches from ' + upLong(UP['from']) + ' to ' + upLong(UP['to']) + ', the next 60 days. Matches are added as they are announced, each with its source.</p>' +
+      '<p><b>Level of competition</b> is the average of the two teams\' current Elo ratings. Sort by Date (soonest first) or by Level of competition (highest first) with the buttons above, or click the Date or Avg Elo column header to sort; click again to reverse.</p>' +
+      '<p>The small line under each team is its current Elo rating. Team names open the Teams tab.</p>' +
+      '<p><b>Odds (H / D / A)</b> are the chances of a home win, a draw and an away win from the same Elo model as the 2027 World Cup tab. The home team gets a +' + (UP.hfa || 50) + ' Elo boost, except on neutral ground, where the first-listed team is shown on the left and the competition is marked "neutral".</p>';
+    $('up-help').addEventListener('click', function () {
+      var box = $('up-helpbox'); box.hidden = !box.hidden;
+      this.setAttribute('aria-expanded', box.hidden ? 'false' : 'true'); this.classList.toggle('on', !box.hidden);
+    });
+    ['up-team', 'up-comp'].forEach(function (id) { $(id).addEventListener('change', renderUpcoming); });
+    $('up-clear').addEventListener('click', function () { $('up-team').value = ''; $('up-comp').value = ''; upSort = { k: 'date', dir: 1 }; renderUpcoming(); });
+    function setSort(k) {
+      if (upSort.k === k) upSort.dir = -upSort.dir;
+      else upSort = { k: k, dir: k === 'avg' ? -1 : 1 };
+      renderUpcoming();
+    }
+    $('up-sort').addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-upsort]');
+      if (!b) return;
+      var k = b.getAttribute('data-upsort');
+      if (upSort.k !== k) { upSort = { k: k, dir: k === 'avg' ? -1 : 1 }; renderUpcoming(); }
+    });
+    $('up-table').addEventListener('click', function (ev) {
+      var th = ev.target.closest && ev.target.closest('th[data-upcol]');
+      if (th) setSort(th.getAttribute('data-upcol'));
+    });
+    renderUpcoming();
+  })();
 
   // ---------- 2027 World Cup ----------
   var WC = D.wc2027 || { teams: [] };

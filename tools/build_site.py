@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the published files from the corrected game list.
 
-Input:  tools/build/games_corrected.csv, tools/data/confederations.csv, tools/template.html
+Input:  tools/build/games_corrected.csv, tools/data/confederations.csv, tools/data/upcoming_games.csv, tools/template.html
 Output: index.html, data/wintl_compact.json, data/wintl_elo.json, matches.txt, matches.csv in the repo root
         (or in --out DIR).
 
@@ -15,10 +15,49 @@ ROOT = os.path.dirname(HERE)
 DATA = os.path.join(HERE, 'data')
 BUILD = os.path.join(HERE, 'build')
 sys.path.insert(0, HERE)
-from elo import run, HFA
+from elo import run, HFA, starting_ratings
 import wc2027
 
 FEDS = ['AFC', 'CAF', 'CONCACAF', 'CONMEBOL', 'OFC', 'UEFA']
+
+# Upcoming Games tab: scheduled senior women's internationals (tools/data/upcoming_games.csv).
+# Fixed window (not taken from the clock, so rebuilds stay deterministic).
+UPCOMING_FROM = '2026-12-16'
+UPCOMING_TO = '2027-02-14'
+
+def upcoming_games(R, teams, start_of):
+    path = os.path.join(DATA, 'upcoming_games.csv')
+    out = {'from': UPCOMING_FROM, 'to': UPCOMING_TO, 'hfa': HFA, 'games': []}
+    if not os.path.exists(path):
+        return out
+    known = set(teams)
+    for r in csv.DictReader(open(path, encoding='utf-8')):
+        d = r['date'].strip()
+        if not (UPCOMING_FROM <= d <= UPCOMING_TO):
+            continue
+        a, b = r['team1'].strip(), r['team2'].strip()
+        neu = r['neutral'].strip().lower() in ('yes', 'true', '1')
+        loc = r['location'].strip()
+        if not neu and loc.lower() != a.lower():
+            raise SystemExit('upcoming_games.csv: non-neutral match %s %s v %s must list the home team first (location %s)' % (d, a, b, loc))
+        ra = R[a] if a in R else start_of.get(a, 100.0)
+        rb = R[b] if b in R else start_of.get(b, 100.0)
+        hfa = 0 if neu else HFA
+        pa, pd, pb = wc2027.match_probs(ra, rb, hfa)
+        tot = pa + pd + pb
+        pa, pd, pb = pa / tot, pd / tot, pb / tot
+        g = dict(d=d, a=a, b=b, comp=r['competition'].strip(), loc=loc, neutral=neu, src=r['source'].strip(),
+                 ra=round(ra, 2), rb=round(rb, 2), avg=round((ra + rb) / 2, 2),
+                 pa=round(pa, 6), pd=round(pd, 6), pb=round(pb, 6))
+        new = [t for t in (a, b) if t not in R]
+        if new:
+            g['new'] = new
+        unk = [t for t in (a, b) if t not in known]
+        if unk:
+            g['unlisted'] = unk
+        out['games'].append(g)
+    out['games'].sort(key=lambda g: (g['d'], g['a'], g['b']))
+    return out
 
 def main():
     ap = argparse.ArgumentParser()
@@ -67,6 +106,10 @@ def main():
     E = dict(meta=dict(meta), games=games)
     # 2027 Women's World Cup odds (deterministic Monte Carlo simulation from the current ratings)
     E['wc2027'] = wc
+    # Upcoming Games: scheduled matches with current Elo, average Elo and win/draw/loss odds
+    up = upcoming_games(R, teams, starting_ratings())
+    C['upcoming'] = up
+    E['upcoming'] = up
     os.makedirs(os.path.join(a.out, 'data'), exist_ok=True)
     cj = json.dumps(C, separators=(',', ':'), ensure_ascii=False)
     open(os.path.join(a.out, 'data', 'wintl_compact.json'), 'w', encoding='utf-8').write(cj)

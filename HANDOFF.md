@@ -250,6 +250,35 @@ report (about 400 px per second) without end. The page re-measures on load, resi
 (ResizeObserver on the html, body and app elements), and after clicks, changes and input events (tab switches,
 filters, paging). The embed code on Squarespace does not need to change.
 
+### Upcoming Games tab
+
+Bill asked (2026-12-16) for an **Upcoming Games** tab listing scheduled senior women's international matches in the
+next 60 days, sortable by date or by level of competition (average Elo of the two teams).
+
+- Source list: `tools/data/upcoming_games.csv`, columns `date,team1,team2,competition,location,neutral,source`.
+  Team names must be the site's canonical names (see `tools/data/name_aliases.csv`). On a non-neutral match
+  `team1` is the home team and `location` is `team1` (the build stops if it is not); on a neutral match
+  `neutral` is `yes` and `location` is the host country. `source` is the URL that confirms the fixture.
+  Only verified senior matches (no U-20/U-17/club games) with known opponents belong in the list.
+- `tools/build_site.py` reads the file, keeps rows dated `UPCOMING_FROM` (2026-12-16) to `UPCOMING_TO`
+  (2027-02-14) inclusive, and writes an `upcoming` object to both `data/wintl_compact.json` and
+  `data/wintl_elo.json`: the window, `hfa`, and for each match the current Elo of both teams, the average Elo,
+  and win/draw/loss probabilities (`pa`, `pd`, `pb`, from team1's view). Probabilities use the same model as
+  `tools/wc2027.py` (`match_probs`): +50 home advantage on non-neutral matches,
+  P(draw) = 0.2225 * exp(-(|diff| / 504.1)^2), normalised to sum to 1. A team with no rating yet gets the
+  starting Elo 100 and is listed under `new`; the page marks it with *. The window is fixed, not taken from the
+  clock, so rebuilds stay deterministic. Move both constants forward when the list is refreshed.
+- Page: tab **Upcoming Games** after **Games**. Controls: "Sort by" buttons **Date** (default, soonest first) and
+  **Level of competition (Avg Elo)** (highest first), Team and Competition filters, Clear, and a ? explainer.
+  The Date and Avg Elo column headers are also clickable and toggle ascending/descending.
+  Columns: Date | Home | Odds (H / D / A) | Away | Avg Elo | Competition, centered, whole numbers; current Elo under
+  each team; team names open the Teams tab and are not underlined. Neutral matches show the first-listed team on the
+  left and mark the competition "neutral · location", as on the Games tab. The count line gives the number of
+  matches, the window and the current order.
+- As of 2026-12-16 the list has one match: 2027-01-12 USA v Panama (Friendly, Carson, California). The next FIFA
+  window is 23 February - 6 March 2027, which holds the herLENS Cup (from 28 February), the UEFA Women's Nations
+  League and the World Cup inter-confederation play-off final phase.
+
 ### 2027 World Cup tab
 
 Bill asked for a World Cup tab with Elo-based estimates of leaving the group and of winning the Round of 16,
@@ -323,6 +352,7 @@ python3 tools/rebuild.py --hfa      # also re-run the home-advantage study
 | `tools/build_site.py` | write index.html, data JSON, matches.txt, matches.csv |
 | `tools/wc2027.py` | 2027 Women's World Cup odds (Monte Carlo simulation from the current ratings) |
 | `tools/template.html` | page template with `__WINTL_DATA__` placeholder |
+| `tools/data/upcoming_games.csv` | scheduled matches for the Upcoming Games tab |
 
 ## 9. How to publish
 
