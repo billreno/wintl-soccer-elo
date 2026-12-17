@@ -268,7 +268,7 @@ next 90 days, sortable by date or by level of competition (average Elo of the tw
   P(draw) = 0.2225 * exp(-(|diff| / 504.1)^2), normalised to sum to 1. A team with no rating yet gets the
   starting Elo 100 and is listed under `new`; the page marks it with *. The window is fixed, not taken from the
   clock, so rebuilds stay deterministic. Move both constants forward when the list is refreshed.
-- Page: tab **Upcoming Games** after **Games**. Controls: "Sort by" buttons **Date** (default, soonest first) and
+- Page: tab **Upcoming Games** between **Teams** and **2027 World Cup** (moved there at Bill's request, 2026-12-16). Controls: "Sort by" buttons **Date** (default, soonest first) and
   **Level of competition (Avg Elo)** (highest first), Team and Competition filters, Clear, and a ? explainer.
   The Date and Avg Elo column headers are also clickable and toggle ascending/descending.
   Columns: Date | Home | Odds (H / D / A) | Away | Avg Elo | Competition, centered, whole numbers; current Elo under
