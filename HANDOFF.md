@@ -250,6 +250,39 @@ report (about 400 px per second) without end. The page re-measures on load, resi
 (ResizeObserver on the html, body and app elements), and after clicks, changes and input events (tab switches,
 filters, paging). The embed code on Squarespace does not need to change.
 
+### 2027 World Cup tab
+
+Bill asked for a World Cup tab with Elo-based estimates of leaving the group and of winning the Round of 16,
+quarterfinal, semifinal and final. The tab is **2027 World Cup** (the 2027 FIFA Women's World Cup in Brazil,
+24 June - 25 July 2027; draw held 11 December 2026).
+
+- `tools/wc2027.py` simulates the tournament 100,000 times with `random.Random(2027)`, so the result is deterministic.
+  `tools/build_site.py` calls it and stores the result under the `wc2027` key in both `data/wintl_elo.json` and
+  `data/wintl_compact.json` (the page reads the compact data embedded in `index.html`). The simulation adds about
+  15 seconds to a rebuild. When new matches change the ratings, the next rebuild updates the odds.
+- Each simulation starts from the current ratings. Ratings are updated inside the tournament: K 40 for the
+  play-offs, K 60 for World Cup matches, goal-margin multiplier 1 (simulated results have no scores).
+- Play-offs (Austria v El Salvador for Group A, Venezuela v South Africa for Group D, Haiti v Ghana for Group E):
+  one neutral match, no draws, P = 1 / (1 + 10^((Rb - Ra) / 400)).
+- Group matches: E_A = 1 / (1 + 10^((Rb - Ra - hfa) / 400)), with hfa +50 when A is Brazil, -50 when B is Brazil,
+  0 otherwise. Draw probability P(draw) = 0.2225 * exp(-(|diff| / 504.1)^2), fitted by maximum likelihood to all
+  matches in the data; P(A win) = E_A - P(draw)/2 and P(B win) = 1 - E_A - P(draw)/2.
+- Group tiebreakers: points, then head-to-head points among the tied teams (re-applied within smaller tied sets),
+  then a goal-difference and goals-scored proxy (each simulated match is given a goal margin drawn from the
+  historical margins for that result and Elo-difference band), then lots. The top 2 in each group advance.
+- Knockout bracket: M49 1A-2B, M50 1C-2D, M51 1B-2A, M52 1D-2C, M53 1E-2F, M54 1G-2H, M55 1F-2E, M56 1H-2G;
+  QF M57 M49-M50, M58 M53-M54, M59 M51-M52, M60 M55-M56; SF M61 M57-M58, M62 M59-M60; final M61-M62.
+  Knockout matches have no draws: P(advance) is the Elo expected score (Brazil +50).
+- Checks: Leave Group sums to 1600% (200% per group), Win R16 to 800%, Win QF to 400%, Win SF to 200%,
+  Win Final to 100%.
+- Table columns: # (overall rank by the default order), Team (small italic PO for the 6 play-off teams), Group,
+  Elo, Leave Group, Win R16, Win QF, Win SF, Win Final. Whole-number percentages; `<1%` for a nonzero value
+  below 0.5%; `0%` for zero. The JSON keeps exact fractions. Probability cells have a very light blue tint.
+  Group filter (All groups, Group A-H); click a column header to sort, click again to reverse. Default order:
+  Win Final, then Win SF, Win QF, Win R16, Leave Group, Elo, all descending. Team names open the Teams tab.
+- When the play-off winners are known (February 2027), replace the play-off pair in `GROUPS` in `tools/wc2027.py`
+  with the qualified team and rebuild. Update `GROUPS` if the bracket or groups change.
+
 ## 8. How to update and rebuild
 
 ```
@@ -281,6 +314,7 @@ python3 tools/rebuild.py --hfa      # also re-run the home-advantage study
 | `tools/elo.py` | Elo engine |
 | `tools/hfa_study.py` | home-advantage study |
 | `tools/build_site.py` | write index.html, data JSON, matches.txt, matches.csv |
+| `tools/wc2027.py` | 2027 Women's World Cup odds (Monte Carlo simulation from the current ratings) |
 | `tools/template.html` | page template with `__WINTL_DATA__` placeholder |
 
 ## 9. How to publish

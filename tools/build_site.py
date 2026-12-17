@@ -16,6 +16,7 @@ DATA = os.path.join(HERE, 'data')
 BUILD = os.path.join(HERE, 'build')
 sys.path.insert(0, HERE)
 from elo import run, HFA
+import wc2027
 
 FEDS = ['AFC', 'CAF', 'CONCACAF', 'CONMEBOL', 'OFC', 'UEFA']
 
@@ -59,8 +60,13 @@ def main():
     meta = dict(first=rows[0][0], last=rows[-1][0], stop='2022-10-11', counts={k: counts[k] for k in order if k in counts},
                 added_pre_stop=sum(1 for g in G if g['added_before_stop'] == '1' and g['date'] <= '2022-10-11'),
                 new_team_start=100, hfa=HFA)
+    margins = wc2027.margin_tables((e[0] - e[2] + HFA * int(g['home_side']), int(g['score1']) - int(g['score2'])) for g, e in zip(G, elo))
+    wc = wc2027.simulate(R, margins)
     C = dict(teams=teams, fed=[FEDS.index(fed[t]) for t in teams], feds=FEDS, comps=comps, srcs=srcs, locs=locs, meta=meta, rows=rows)
+    C['wc2027'] = wc  # 2027 Women's World Cup odds: read by the page
     E = dict(meta=dict(meta), games=games)
+    # 2027 Women's World Cup odds (deterministic Monte Carlo simulation from the current ratings)
+    E['wc2027'] = wc
     os.makedirs(os.path.join(a.out, 'data'), exist_ok=True)
     cj = json.dumps(C, separators=(',', ':'), ensure_ascii=False)
     open(os.path.join(a.out, 'data', 'wintl_compact.json'), 'w', encoding='utf-8').write(cj)

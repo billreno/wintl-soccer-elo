@@ -163,6 +163,15 @@
 #wintl-elo .pair-grid.bw-pair { margin-top: 16px; }
 #wintl-elo .pair-name { text-align: center; font-size: 17px; font-weight: 600; }
 @media (max-width: 760px) { #wintl-elo .pair-grid { grid-template-columns: minmax(0, 1fr); } #wintl-elo .pair-grid > .pair-name + .pair-name { display: none; } #wintl-elo table.ct .ct-val { width: 37%; } #wintl-elo table.ct .ct-lab { width: 26%; font-size: 12px; } #wintl-elo .ct-mwrap { grid-template-columns: minmax(0, 1fr) 62px; gap: 4px; } #wintl-elo td.ct-b .ct-mwrap { grid-template-columns: 62px minmax(0, 1fr); } #wintl-elo .pair-grid table th, #wintl-elo .pair-grid table td { font-size: 12px; padding: 6px 2px; } }
+#wintl-elo #wc-table th, #wintl-elo #wc-table td { text-align: center; vertical-align: middle; font-variant-numeric: tabular-nums; }
+#wintl-elo #wc-table th { cursor: pointer; user-select: none; white-space: nowrap; }
+#wintl-elo #wc-table th:hover { color: #000; }
+#wintl-elo #wc-table th .arr { font-size: 10px; color: #777; margin-left: 2px; }
+#wintl-elo #wc-table .lnk, #wintl-elo #wc-table .lnk:hover { text-decoration: none; }
+#wintl-elo #wc-table .po { font-size: 10px; font-style: italic; color: #888; margin-left: 3px; vertical-align: 1px; }
+#wintl-elo #wc-table td.tm { white-space: nowrap; }
+#wintl-elo .wc-note { text-align: center; font-size: 12px; color: #888; margin: 8px 0 0; font-style: italic; }
+@media (max-width: 560px) { #wintl-elo #wc-table { font-size: 11px; } #wintl-elo #wc-table th, #wintl-elo #wc-table td { padding: 6px 2px; } #wintl-elo #wc-table th { white-space: normal; line-height: 14px; } #wintl-elo .tabs { border-radius: 22px; } }
 </style>
 </head>
 <body>
@@ -174,6 +183,7 @@
     <button class="tab" data-tab="games">Games</button>
     <button class="tab" data-tab="rankings">Rankings by Date</button>
     <button class="tab" data-tab="teams">Teams</button>
+    <button class="tab" data-tab="wc">2027 World Cup</button>
   </div>
 
   <!-- RATINGS -->
@@ -225,6 +235,16 @@
       <button class="btn" id="rk-csv">Download CSV</button>
     </div>
     <div style="max-width: 900px; margin: 10px auto 0;"><div class="tblwrap"><table id="rk-table"></table></div></div>
+  </div>
+
+  <!-- 2027 WORLD CUP -->
+  <div class="panel" id="p-wc">
+    <h2>2027 World Cup</h2>
+    <div class="controls">
+      <label class="ctl">Group <select id="wc-group"><option value="">All groups</option><option value="A">Group A</option><option value="B">Group B</option><option value="C">Group C</option><option value="D">Group D</option><option value="E">Group E</option><option value="F">Group F</option><option value="G">Group G</option><option value="H">Group H</option></select></label>
+    </div>
+    <div style="max-width: 900px; margin: 6px auto 0;"><div class="tblwrap"><table id="wc-table"></table></div></div>
+    <p class="wc-note">PO = play-off contender</p>
   </div>
 
   <!-- TEAMS -->
@@ -1172,6 +1192,67 @@
 
   $('we-method').innerHTML = "\n<p><b>Sources.</b> Bill's games: 1968-02-23 to 2004-12-17 from the published Google Sheet linked from the article (gamelog tab), 3,758 matches; 2005-01-27 to 2022-10-11 from Bill's workbook elo.womens.xlsx (tabs ELO.05-13 and ELO.14-22), 7,805 matches. Added from martj42's public women's international results dataset (source \"martj42\"): 803 matches on or before 2022-10-11 that were missing from Bill's data (1956-09-23 onwards, including Island Games and CONIFA matches), plus all 2,799 martj42 matches after 2022-10-11. 74 score disagreements with martj42 were checked against outside sources and corrected. Ratings are computed from the first match (1956-09-23) with these games included.</p>\n<p><b>Method.</b> Expected score = 1 / (1 + 10^((opponent − team − HA) / 400)), where HA is +50 for the team playing at home and 0 on neutral ground. Change = K × G × (result − expected); result is 1 win, 0.5 draw, 0 loss. G = 1 for a margin of 0 or 1, 1.5 for 2, and (11 + margin) / 8 for 3 or more. K = 20 friendly, 60 World Cup or Olympics, 50 continental championships and similar tournaments, 40 qualifiers and invitational cups, 30 other tournaments. Starting ratings are Bill's own per-team values (Sweden 1700).</p>\n<p><b>Home advantage.</b> The home advantage of 50 was chosen by re-running the full rating history with home-advantage values from 0 to 200 and picking the value whose pre-match expected scores best predicted the actual results of non-neutral matches (lowest mean squared error, the Brier score; log loss gives nearly the same answer). The best fit was about 50–55 overall and on matches from 1990 and from 2005 onward, clearly below the +100 used before, so it was rounded to 50.</p>\n<p>Teams that appear only in the added martj42 games (mostly Island Games and CONIFA sides) have no starting rating from Bill; they start at 100, the lowest starting rating Bill assigned to any team.</p>\n<p>Team names follow Bill's conventions (e.g. Czechoslovakia and Czech Republic shown as Czechia; West Germany as Germany; USSR as Russia; Yugoslavia and Serbia and Montenegro as Serbia; Great Britain as England). Flags: \"repeat?\" marks the same two teams listed twice on the same date with the same score in Bill's data; \"conflict?\" marks the same case with different scores.</p>\n";
 
+  // ---------- 2027 World Cup ----------
+  var WC = D.wc2027 || { teams: [] };
+  var WC_COLS = [
+    { k: 'rank', label: '#' },
+    { k: 'team', label: 'Team' },
+    { k: 'group', label: 'Group' },
+    { k: 'elo', label: 'Elo' },
+    { k: 'leave', label: 'Leave Group' },
+    { k: 'r16', label: 'Win R16' },
+    { k: 'qf', label: 'Win QF' },
+    { k: 'sf', label: 'Win SF' },
+    { k: 'final', label: 'Win Final' }
+  ];
+  var WC_TIE = ['final', 'sf', 'qf', 'r16', 'leave', 'elo'];
+  var wcSort = { k: 'final', dir: -1 };
+  function wcPct(p) {
+    if (p <= 0) return '0%';
+    if (p < 0.005) return '&lt;1%';
+    return Math.round(p * 100) + '%';
+  }
+  function wcShade(p) {
+    if (p <= 0) return '';
+    return 'background: rgba(31, 90, 160, ' + (0.02 + 0.16 * Math.pow(p, 0.6)).toFixed(3) + ');';
+  }
+  function wcCmp(a, b, k, dir) {
+    var va = a[k], vb = b[k];
+    if (k === 'team' || k === 'group') { var c = String(va).localeCompare(String(vb)); if (c) return c * dir; }
+    else if (va !== vb) return (va - vb) * dir;
+    for (var i = 0; i < WC_TIE.length; i++) { var t = WC_TIE[i]; if (a[t] !== b[t]) return b[t] - a[t]; }
+    return a.team.localeCompare(b.team);
+  }
+  function renderWC() {
+    var g = $('wc-group').value;
+    var rows = WC.teams.map(function (o) { var x = {}; for (var k in o) x[k] = o[k]; x.ti = TEAMS.indexOf(o.team); return x; });
+    var base = rows.slice().sort(function (a, b) { return wcCmp(a, b, 'final', -1); });
+    base.forEach(function (o, i) { o.rank = i + 1; });
+    if (g) rows = rows.filter(function (o) { return o.group === g; });
+    rows.sort(function (a, b) { return wcCmp(a, b, wcSort.k === 'rank' ? 'final' : wcSort.k, wcSort.k === 'rank' ? -wcSort.dir : wcSort.dir); });
+    var html = '<thead><tr>' + WC_COLS.map(function (c) {
+      return '<th data-wc="' + c.k + '"' + (c.k === 'rank' ? ' class="num"' : '') + '>' + c.label + ((wcSort.k === c.k || (c.k === 'final' && wcSort.k === 'rank')) ? '<span class="arr">' + (wcSort.dir < 0 ? '▼' : '▲') + '</span>' : '') + '</th>';
+    }).join('') + '</tr></thead><tbody>';
+    rows.forEach(function (o) {
+      html += '<tr><td class="num">' + o.rank + '</td><td class="tm">' + (o.ti >= 0 ? '<button class="lnk" data-team="' + o.ti + '">' + esc(o.team) + '</button>' : esc(o.team)) + (o.playoff ? '<span class="po" title="Play-off contender">PO</span>' : '') + '</td><td>' + o.group + '</td><td class="num">' + r0(o.elo) + '</td>' +
+        ['leave', 'r16', 'qf', 'sf', 'final'].map(function (k) { return '<td class="num" style="' + wcShade(o[k]) + '">' + wcPct(o[k]) + '</td>'; }).join('') + '</tr>';
+    });
+    $('wc-table').innerHTML = html + '</tbody>';
+  }
+  if ($('wc-table')) {
+    $('wc-group').addEventListener('change', renderWC);
+    $('wc-table').addEventListener('click', function (ev) {
+      var th = ev.target.closest && ev.target.closest('th[data-wc]');
+      if (!th) return;
+      var k = th.getAttribute('data-wc');
+      var cur = wcSort.k === 'rank' ? 'final' : wcSort.k, curdir = wcSort.k === 'rank' ? -wcSort.dir : wcSort.dir;
+      var kk = k === 'rank' ? 'final' : k;
+      if (cur === kk) wcSort = { k: k, dir: k === 'rank' ? curdir : -curdir };
+      else wcSort = { k: k, dir: (k === 'team' || k === 'group' || k === 'rank') ? 1 : -1 };
+      renderWC();
+    });
+    renderWC();
+  }
   drawRatings(); renderGames(); renderRankings(); renderTeam();
   window.addEventListener('resize', function () { drawRatings(); });
 })();
