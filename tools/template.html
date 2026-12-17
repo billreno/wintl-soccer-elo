@@ -406,7 +406,8 @@
   $('gm-y2').value = YN;
   $('rk-date').min = fdate(T0); $('rk-date').max = fdate(T1 + DAY); $('rk-date').value = fdate(T1 + DAY);
 
-  $('we-sub').textContent = G.length.toLocaleString() + ' matches · ' + TEAMS.length + ' teams · ' + fshort(T0) + ' to ' + fshort(T1);
+  var UPDATED_THROUGH = '2026-12-16'; // fixed date shown in the header subtitle (not derived from the clock)
+  $('we-sub').textContent = G.length.toLocaleString() + ' matches · ' + TEAMS.length + ' teams · Updated through ' + fshort(Date.parse(UPDATED_THROUGH + 'T00:00:00Z'));
 
   // ---------- ratings chart ----------
   var XS = Math.max(T0, Date.UTC(2006, 0, 1));

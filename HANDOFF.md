@@ -283,6 +283,13 @@ quarterfinal, semifinal and final. The tab is **2027 World Cup** (the 2027 FIFA 
 - When the play-off winners are known (February 2027), replace the play-off pair in `GROUPS` in `tools/wc2027.py`
   with the qualified team and rebuild. Update `GROUPS` if the bracket or groups change.
 
+### Header subtitle
+
+`#we-sub` reads `15,175 matches · 238 teams · Updated through 12/16/26`. The date comes from the fixed
+constant `UPDATED_THROUGH = '2026-12-16'` in `tools/template.html` (Bill asked for a later date than the last match,
+because the last-match date made the page look unchecked). Change that constant when the site is updated again.
+It is never taken from the clock, so rebuilds stay deterministic. `T1` (last match date) is unchanged.
+
 ## 8. How to update and rebuild
 
 ```
