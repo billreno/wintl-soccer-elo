@@ -72,6 +72,9 @@
 #wintl-elo table.gm-new th, #wintl-elo table.gm-new td { text-align: center; vertical-align: middle; }
 #wintl-elo table.gm-new td.gdate { white-space: nowrap; }
 #wintl-elo table.gm-new td.gscore { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#wintl-elo .card .csub, #wintl-elo .card .rec-n:not(.cmid) { display: block; line-height: 19px; min-height: 19px; }
+@media (max-width: 560px) { #wintl-elo .cards.h2h-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } #wintl-elo .cards.h2h-cards .card { min-width: 0; padding-left: 8px; padding-right: 8px; } }
+#wintl-elo .card .cmid { display: block; height: 16px; line-height: 16px; overflow: hidden; }
 #wintl-elo .rec-n { display: block; font-size: 12px; line-height: 16px; color: #888; font-style: italic; font-weight: 400; }
 #wintl-elo .gsub { display: block; font-size: 11px; line-height: 15px; color: #888; font-variant-numeric: tabular-nums; }
 #wintl-elo .gm-help-row { text-align: right; max-width: 100%; margin: -4px 0 4px; }
@@ -881,11 +884,11 @@
     var curR = ratingBefore(ti, endT);
     var cur = curR === null ? null : rankingAt(endT).filter(function (o) { return o.ti === ti; })[0];
     var eloLab = rangeFull() ? 'current Elo' : 'Elo at end of range';
-    return '<div class="cards"><div class="card"><b>' + (cur ? r0(cur.r) : NA) + '</b>' + eloLab + ' · #' + (cur ? cur.rank : NA) + '</div>' +
-      '<div class="card"><b>' + (peak ? r0(peak.r) : NA) + '</b>peak' + (peak ? ' · ' + fdate(peak.t) : '') + '</div>' +
-      '<div class="card"><b>' + (low ? r0(low.r) : NA) + '</b>low' + (low ? ' · ' + fdate(low.t) : '') + '</div>' +
-      '<div class="card"><b>' + (bestRankT ? '#' + bestRank : NA) + '</b>best rank' + (bestRankT ? ' · ' + fdate(bestRankT) : '') + '</div>' +
-      '<div class="card"><b>' + (games.length ? w + '–' + d + '–' + l : NA) + '</b>' + (games.length ? '<span class="rec-n">' + games.length + (games.length === 1 ? ' match' : ' matches') + '</span>' : '') + '</div></div>';
+    return '<div class="cards"><div class="card"><b>' + (cur ? r0(cur.r) : NA) + '</b><span class="csub">' + eloLab + ' · #' + (cur ? cur.rank : NA) + '</span></div>' +
+      '<div class="card"><b>' + (peak ? r0(peak.r) : NA) + '</b><span class="csub">peak' + (peak ? ' · ' + fdate(peak.t) : '') + '</span></div>' +
+      '<div class="card"><b>' + (low ? r0(low.r) : NA) + '</b><span class="csub">low' + (low ? ' · ' + fdate(low.t) : '') + '</span></div>' +
+      '<div class="card"><b>' + (bestRankT ? '#' + bestRank : NA) + '</b><span class="csub">best rank' + (bestRankT ? ' · ' + fdate(bestRankT) : '') + '</span></div>' +
+      '<div class="card"><b>' + (games.length ? w + '–' + d + '–' + l : NA) + '</b>' + (games.length ? '<span class="rec-n">' + games.length + (games.length === 1 ? ' match' : ' matches') + '</span>' : '<span class="csub">record</span>') + '</div></div>';
   }
   function teamNumbers(ti) {
     var pts = rangePoints(ti);
@@ -1018,9 +1021,10 @@
     });
     var leadLab = !ms.length ? 'n/a' : w > l ? esc(TEAMS[A]) + ' leading' : l > w ? esc(TEAMS[Bt]) + ' leading' : 'Series tied';
     var recTxt = l > w ? l + '–' + d + '–' + w : w + '–' + d + '–' + l;
-    function bw(x) { return x ? x.f + '–' + x.fo + '<span class="gsub">' + x.g.d + '</span>' : 'n/a'; }
+    function bw(x) { return x ? x.f + '–' + x.fo : 'n/a'; }
+    function bwd(x) { return '<span class="cmid gsub">' + (x ? x.g.d : '') + '</span>'; }
     var out = '<h2 class="rv-head" style="font-size:20px">Head-to-Head</h2>';
-    out += '<div class="cards"><div class="card"><b>' + (ms.length ? recTxt : 'n/a') + '</b>' + (ms.length ? '<span class="rec-n">' + ms.length + (ms.length === 1 ? ' match' : ' matches') + '</span>' : '') + leadLab + '</div><div class="card"><b>' + (ms.length ? gf + '–' + ga : 'n/a') + '</b>Goals Scored</div><div class="card"><b>' + bw(bestA) + '</b>Best ' + esc(TEAMS[A]) + ' Result</div><div class="card"><b>' + bw(bestB) + '</b>Best ' + esc(TEAMS[Bt]) + ' Result</div></div>';
+    out += '<div class="cards h2h-cards"><div class="card"><b>' + (ms.length ? recTxt : 'n/a') + '</b>' + '<span class="cmid rec-n">' + (ms.length ? ms.length + (ms.length === 1 ? ' match' : ' matches') : '') + '</span><span class="csub">' + leadLab + '</span></div><div class="card"><b>' + (ms.length ? gf + '–' + ga : 'n/a') + '</b><span class="cmid"></span><span class="csub">Goals Scored</span></div><div class="card"><b>' + bw(bestA) + '</b>' + bwd(bestA) + '<span class="csub">Best ' + esc(TEAMS[A]) + ' Result</span></div><div class="card"><b>' + bw(bestB) + '</b>' + bwd(bestB) + '<span class="csub">Best ' + esc(TEAMS[Bt]) + ' Result</span></div></div>';
     var fk = 'mt:' + A + ':' + Bt, showAll = !!RVMORE[fk];
     out += '<div class="rv-box mt-box"><h3 style="text-align:center;margin:0 0 4px;font-size:16px">Meetings</h3>';
     if (!ms.length) out += '<p class="muted" style="text-align:center">' + (rangeFull() ? 'These two teams have never played.' : 'These two teams did not play in the selected range.') + '</p>';
