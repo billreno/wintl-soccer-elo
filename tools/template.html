@@ -240,7 +240,7 @@
   <div class="panel" id="p-upcoming">
     <h2>Upcoming Games</h2>
     <div class="controls">
-      <span class="ctl">Sort by <span class="seg" id="up-sort" role="group" aria-label="Sort upcoming games"><button type="button" data-upsort="date" class="on">Date</button><button type="button" data-upsort="avg">Level of competition (Avg Elo)</button></span></span>
+      <span class="ctl">Sort by <span class="seg" id="up-sort" role="group" aria-label="Sort upcoming games"><button type="button" data-upsort="date" class="on">Date</button><button type="button" data-upsort="comp">Competitive</button></span></span>
       <label class="ctl">Team <select id="up-team"><option value="">Any team</option></select></label>
       <label class="ctl">Competition <select id="up-comp"><option value="">All competitions</option></select></label>
       <button class="btn" id="up-clear">Clear</button>
@@ -250,6 +250,7 @@
     <div class="gm-helpbox" id="up-helpbox" hidden></div>
     <div class="tblwrap"><table id="up-table" class="gm-new"></table></div>
     <p class="up-empty" id="up-empty" hidden></p>
+    <p class="caption up-legend" id="up-legend">Competitive: 0–100 rating combining average Elo and closeness of the odds.</p>
   </div>
 
   <!-- RANKINGS -->
@@ -1224,7 +1225,7 @@
 
   // ---------- Upcoming Games ----------
   var UP = D.upcoming || { games: [], 'from': '', 'to': '' };
-  var upSort = { k: 'date', dir: 1 }; // date: 1 = soonest first; avg: -1 = highest average Elo first
+  var upSort = { k: 'date', dir: 1 }; // date: 1 = soonest first; comp: -1 = highest Competitive rating first
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function upLong(s) { if (!s) return ''; var p = s.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]) + ', ' + p[0]; }
   function upTeam(name, elo, isNew) {
@@ -1249,8 +1250,8 @@
     });
     list.sort(function (x, y) {
       var r;
-      if (upSort.k === 'avg') r = (x.avg - y.avg) * upSort.dir || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
-      else r = (x.d < y.d ? -1 : x.d > y.d ? 1 : 0) * upSort.dir || (y.avg - x.avg);
+      if (upSort.k === 'comp') r = (x.competitive - y.competitive) * upSort.dir || (x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+      else r = (x.d < y.d ? -1 : x.d > y.d ? 1 : 0) * upSort.dir || (y.competitive - x.competitive);
       return r || x.a.localeCompare(y.a);
     });
     return list;
@@ -1262,9 +1263,9 @@
     function th(k, label) {
       if (!k) return '<th>' + label + '</th>';
       var on = upSort.k === k;
-      return '<th class="sortable" data-upcol="' + k + '" title="Sort by ' + (k === 'date' ? 'date' : 'average Elo') + '"' + (on ? ' aria-sort="' + (upSort.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + label + (on ? '<span class="arr">' + (upSort.dir > 0 ? '▲' : '▼') + '</span>' : '') + '</th>';
+      return '<th class="sortable" data-upcol="' + k + '" title="Sort by ' + (k === 'date' ? 'date' : 'Competitive rating') + '"' + (on ? ' aria-sort="' + (upSort.dir > 0 ? 'ascending' : 'descending') + '"' : '') + '>' + label + (on ? '<span class="arr">' + (upSort.dir > 0 ? '▲' : '▼') + '</span>' : '') + '</th>';
     }
-    var html = '<thead><tr>' + th('date', 'Date') + th('', 'Home') + th('', 'Odds (H / D / A)') + th('', 'Away') + th('avg', 'Avg Elo') + th('', 'Competition') + '</tr></thead><tbody>';
+    var html = '<thead><tr>' + th('date', 'Date') + th('', 'Home') + th('', 'Odds (H / D / A)') + th('', 'Away') + th('comp', 'Competitive') + th('', 'Competition') + '</tr></thead><tbody>';
     var anyNew = false;
     list.forEach(function (g) {
       var nw = g.new || [];
@@ -1274,13 +1275,13 @@
       var loc = g.loc === 'FInland' ? 'Finland' : g.loc;
       var comp = esc(g.comp) + (g.neutral ? '<span class="gsub">neutral' + (loc ? ' · ' + esc(loc) : '') + '</span>' : '');
       html += '<tr><td class="gdate">' + esc(g.d) + '</td>' + upTeam(g.a, g.ra, nw.indexOf(g.a) >= 0) + '<td class="uodds">' + odds + '</td>' +
-        upTeam(g.b, g.rb, nw.indexOf(g.b) >= 0) + '<td class="uavg">' + r0(g.avg) + '</td><td class="gcomp">' + comp + '</td></tr>';
+        upTeam(g.b, g.rb, nw.indexOf(g.b) >= 0) + '<td class="uavg" title="0–100 rating combining average Elo and closeness of the odds">' + g.competitive + '</td><td class="gcomp">' + comp + '</td></tr>';
     });
     $('up-table').innerHTML = html + '</tbody>';
     $('up-table').hidden = list.length === 0;
     var win = upLong(UP['from']) + ' – ' + upLong(UP['to']);
     var filtered = !!($('up-team').value || $('up-comp').value);
-    var order = upSort.k === 'avg' ? (upSort.dir < 0 ? 'highest average Elo first' : 'lowest average Elo first') : (upSort.dir > 0 ? 'soonest first' : 'latest first');
+    var order = upSort.k === 'comp' ? (upSort.dir < 0 ? 'highest Competitive rating first' : 'lowest Competitive rating first') : (upSort.dir > 0 ? 'soonest first' : 'latest first');
     var n = list.length;
     $('up-count').textContent = n ? n.toLocaleString() + ' scheduled match' + (n === 1 ? '' : 'es') + ' · ' + win + ' · ' + order
       : 'No scheduled matches listed for ' + win + (filtered ? ' with these filters' : '') + '.';
@@ -1297,7 +1298,7 @@
     (UP.games || []).forEach(function (g) { comps[g.comp] = 1; });
     $('up-comp').innerHTML = '<option value="">All competitions</option>' + Object.keys(comps).sort(function (a, b) { return a.localeCompare(b); }).map(function (n) { return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('');
     $('up-helpbox').innerHTML = '<p>Scheduled senior women\'s international matches from ' + upLong(UP['from']) + ' to ' + upLong(UP['to']) + ', the next 90 days. Matches are added as they are announced, each with its source.</p>' +
-      '<p><b>Level of competition</b> is the average of the two teams\' current Elo ratings. Sort by Date (soonest first) or by Level of competition (highest first) with the buttons above, or click the Date or Avg Elo column header to sort; click again to reverse.</p>' +
+      '<p><b>Competitive</b> is a 0–100 rating combining average Elo and closeness of the odds: it is high when both teams are strong and the match is close, and low for lopsided matches or weaker teams. Sort by Date (soonest first) or by Competitive (highest first) with the buttons above, or click the Date or Competitive column header to sort; click again to reverse.</p>' +
       '<p>The small line under each team is its current Elo rating. Team names open the Teams tab.</p>' +
       '<p><b>Odds (H / D / A)</b> are the chances of a home win, a draw and an away win from the same Elo model as the 2027 World Cup tab. The home team gets a +' + (UP.hfa || 50) + ' Elo boost, except on neutral ground, where the first-listed team is shown on the left and the competition is marked "neutral".</p>';
     $('up-help').addEventListener('click', function () {
@@ -1308,14 +1309,14 @@
     $('up-clear').addEventListener('click', function () { $('up-team').value = ''; $('up-comp').value = ''; upSort = { k: 'date', dir: 1 }; renderUpcoming(); });
     function setSort(k) {
       if (upSort.k === k) upSort.dir = -upSort.dir;
-      else upSort = { k: k, dir: k === 'avg' ? -1 : 1 };
+      else upSort = { k: k, dir: k === 'comp' ? -1 : 1 };
       renderUpcoming();
     }
     $('up-sort').addEventListener('click', function (ev) {
       var b = ev.target.closest && ev.target.closest('button[data-upsort]');
       if (!b) return;
       var k = b.getAttribute('data-upsort');
-      if (upSort.k !== k) { upSort = { k: k, dir: k === 'avg' ? -1 : 1 }; renderUpcoming(); }
+      if (upSort.k !== k) { upSort = { k: k, dir: k === 'comp' ? -1 : 1 }; renderUpcoming(); }
     });
     $('up-table').addEventListener('click', function (ev) {
       var th = ev.target.closest && ev.target.closest('th[data-upcol]');

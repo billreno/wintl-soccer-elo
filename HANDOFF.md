@@ -253,7 +253,8 @@ filters, paging). The embed code on Squarespace does not need to change.
 ### Upcoming Games tab
 
 Bill asked (2026-12-16) for an **Upcoming Games** tab listing scheduled senior women's international matches in the
-next 90 days, sortable by date or by level of competition (average Elo of the two teams).
+next 90 days, sortable by date or by level of competition. Since 2026-12-16 the level of competition is shown as a
+**Competitive** rating (0-100) instead of the average Elo.
 
 - Source list: `tools/data/upcoming_games.csv`, columns `date,team1,team2,competition,location,neutral,source`.
   Team names must be the site's canonical names (see `tools/data/name_aliases.csv`). On a non-neutral match
@@ -262,19 +263,26 @@ next 90 days, sortable by date or by level of competition (average Elo of the tw
   Only verified senior matches (no U-20/U-17/club games) with known opponents belong in the list.
 - `tools/build_site.py` reads the file, keeps rows dated `UPCOMING_FROM` (2026-12-16) to `UPCOMING_TO`
   (2027-03-16) inclusive, and writes an `upcoming` object to both `data/wintl_compact.json` and
-  `data/wintl_elo.json`: the window, `hfa`, and for each match the current Elo of both teams, the average Elo,
+  `data/wintl_elo.json`: the window, `hfa`, and for each match the current Elo of both teams, the average Elo, the Competitive rating (`competitive`),
   and win/draw/loss probabilities (`pa`, `pd`, `pb`, from team1's view). Probabilities use the same model as
   `tools/wc2027.py` (`match_probs`): +50 home advantage on non-neutral matches,
   P(draw) = 0.2225 * exp(-(|diff| / 504.1)^2), normalised to sum to 1. A team with no rating yet gets the
   starting Elo 100 and is listed under `new`; the page marks it with *. The window is fixed, not taken from the
   clock, so rebuilds stay deterministic. Move both constants forward when the list is refreshed.
+  **Competitive** (0-100 integer, Bill's request 2026-12-16): `E_A = 1 / (1 + 10 ** ((rb - ra - hfa) / 400))`, the
+  home-adjusted expected score (`hfa` = 50, or 0 if neutral); `closeness = 4 * E_A * (1 - E_A)` (1 for a 50/50 match,
+  near 0 for a blowout); `quality = clamp((avg_elo - 800) / 1100, 0, 1)` (0 at average Elo 800, 1 at 1900 or more);
+  `competitive = round(100 * quality * closeness)`, rounded half up.
 - Page: tab **Upcoming Games** between **Teams** and **2027 World Cup** (moved there at Bill's request, 2026-12-16). Controls: "Sort by" buttons **Date** (default, soonest first) and
-  **Level of competition (Avg Elo)** (highest first), Team and Competition filters, Clear, and a ? explainer.
-  The Date and Avg Elo column headers are also clickable and toggle ascending/descending.
-  Columns: Date | Home | Odds (H / D / A) | Away | Avg Elo | Competition, centered, whole numbers; current Elo under
+  **Competitive** (highest first), Team and Competition filters, Clear, and a ? explainer.
+  The Date and Competitive column headers are also clickable and toggle ascending/descending. Within the same date,
+  matches are ordered by Competitive (highest first).
+  Columns: Date | Home | Odds (H / D / A) | Away | Competitive | Competition, centered, whole numbers; current Elo under
   each team; team names open the Teams tab and are not underlined. Neutral matches show the first-listed team on the
   left and mark the competition "neutral · location", as on the Games tab. The count line gives the number of
   matches, the window and the current order.
+  A one-line legend under the table reads "Competitive: 0-100 rating combining average Elo and closeness of the odds."
+  Each Competitive cell has the same text as a tooltip.
 - Bill then asked (2026-12-16) to widen the window to 90 days (Dec 16, 2026 - Mar 16, 2027). As of 2026-12-16 the list
   has 59 matches: 2027-01-12 USA v Panama (Friendly, Carson, California); the six 2027 herLENS Cup matches
   (Feb 28, Mar 3, Mar 6; USA games at home, the Japan/Canada/Korea Republic games neutral in the USA); and the

@@ -8,7 +8,7 @@ Output: index.html, data/wintl_compact.json, data/wintl_elo.json, matches.txt, m
 tools/template.html is the live page with the embedded JSON replaced by the placeholder __WINTL_DATA__.
 Page/layout changes are made in tools/template.html (or copied back into it from index.html before rebuilding).
 """
-import csv, io, json, os, sys, collections, argparse
+import csv, io, json, math, os, sys, collections, argparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -46,9 +46,14 @@ def upcoming_games(R, teams, start_of):
         pa, pd, pb = wc2027.match_probs(ra, rb, hfa)
         tot = pa + pd + pb
         pa, pd, pb = pa / tot, pd / tot, pb / tot
+        # Competitive (0-100): quality of the two teams (average Elo) x closeness of the match
+        e_a = 1.0 / (1.0 + 10.0 ** ((rb - ra - hfa) / 400.0))
+        closeness = 4.0 * e_a * (1.0 - e_a)
+        quality = max(0.0, min(1.0, ((ra + rb) / 2.0 - 800.0) / 1100.0))
+        comp_rating = int(math.floor(100.0 * quality * closeness + 0.5))
         g = dict(d=d, a=a, b=b, comp=r['competition'].strip(), loc=loc, neutral=neu, src=r['source'].strip(),
                  ra=round(ra, 2), rb=round(rb, 2), avg=round((ra + rb) / 2, 2),
-                 pa=round(pa, 6), pd=round(pd, 6), pb=round(pb, 6))
+                 pa=round(pa, 6), pd=round(pd, 6), pb=round(pb, 6), competitive=comp_rating)
         new = [t for t in (a, b) if t not in R]
         if new:
             g['new'] = new
