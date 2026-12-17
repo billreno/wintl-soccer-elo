@@ -11909,3 +11909,13 @@ date,home_team,away_team,home_score,away_score,tournament,city,country,neutral
 2026-12-05,Taiwan,Ecuador,1,2,FIFA World Cup qualification,Salé,Morocco,TRUE
 2026-12-05,Papua New Guinea,Ghana,0,7,FIFA World Cup qualification,Salé,Morocco,TRUE
 2026-12-05,South Africa,Uzbekistan,3,0,FIFA World Cup qualification,Salé,Morocco,TRUE
+2026-11-27,Jamaica,Costa Rica,3,0,CONCACAF Championship,Mansfield,United States,TRUE
+2026-11-27,USA,El Salvador,8,0,CONCACAF Championship,Mansfield,United States,FALSE
+2026-11-28,Canada,Panama,4,0,CONCACAF Championship,Mansfield,United States,TRUE
+2026-11-28,Mexico,Haiti,4,2,CONCACAF Championship,Mansfield,United States,TRUE
+2026-12-01,Canada,Mexico,1,0,CONCACAF Championship,Mansfield,United States,TRUE
+2026-12-01,USA,Jamaica,0,1,CONCACAF Championship,Mansfield,United States,FALSE
+2026-12-02,El Salvador,Costa Rica,1,1,CONCACAF Championship,Mansfield,United States,TRUE
+2026-12-02,Panama,Haiti,0,6,CONCACAF Championship,Mansfield,United States,TRUE
+2026-12-05,USA,Mexico,3,1,CONCACAF Championship,Houston,United States,FALSE
+2026-12-05,Jamaica,Canada,1,3,CONCACAF Championship,Houston,United States,TRUE

@@ -25,8 +25,8 @@ Requirements: Python 3.8+ standard library. extract_bill.py needs openpyxl (pip 
 |---|---|
 | bill_games.csv | Bill's 11,564 games extracted from the published sheet (1968-2004) and his workbook (2005-2022), with raw and normalised names, K values and workbook home advantage |
 | martj42_results_snapshot.csv | martj42 results.csv snapshot (commit f5b425a, 2026-12-06) |
-| martj42_added_games.csv | the 3,611 martj42 games added to the site |
-| games_merged_before_corrections.csv | canonical merged list, 15,175 rows, with derived fields (location, K, k_engine, flags, home side) |
+| martj42_added_games.csv | the 3,621 martj42 games added to the site (including 10 manually added 2026 CONCACAF W Championship matches) |
+| games_merged_before_corrections.csv | canonical merged list, 15,185 rows, with derived fields (location, K, k_engine, flags, home side) |
 | score_verification.csv, score_corrections_applied.csv | copies of the correction files in reports/ |
 | name_aliases.csv | team-name mappings for Bill's data and martj42 |
 | competition_k.csv | K value by competition for martj42 games (30 if not listed) |

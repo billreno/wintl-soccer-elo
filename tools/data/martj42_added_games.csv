@@ -3527,6 +3527,8 @@ snapshot_row,date,home_team,away_team,home_score,away_score,tournament,city,coun
 11824,2026-11-27,Peru,Dominican Republic,2,0,Friendly,Pucallpa,Peru,FALSE,Peru,Dominican Republic,0
 11825,2026-11-27,Bolivia,Uruguay,0,8,Friendly,Santa Cruz,Bolivia,FALSE,Bolivia,Uruguay,0
 11826,2026-11-27,Mauritania,Gambia,0,2,Friendly,Nouakchott,Mauritania,FALSE,Mauritania,Gambia,0
+11910,2026-11-27,Jamaica,Costa Rica,3,0,CONCACAF Championship,Mansfield,United States,TRUE,Jamaica,Costa Rica,0
+11911,2026-11-27,USA,El Salvador,8,0,CONCACAF Championship,Mansfield,United States,FALSE,USA,El Salvador,0
 11827,2026-11-28,Malawi,Albania,4,3,Friendly,Chongqing,China,TRUE,Malawi,Albania,0
 11828,2026-11-28,Australia,Colombia,3,1,Friendly,Canberra,Australia,FALSE,Australia,Colombia,0
 11829,2026-11-28,Catalonia,South Korea,2,2,Friendly,Barcelona,Spain,FALSE,Catalonia,South Korea,0
@@ -3538,6 +3540,8 @@ snapshot_row,date,home_team,away_team,home_score,away_score,tournament,city,coun
 11835,2026-11-28,Taiwan,South Africa,0,1,FIFA World Cup qualification,Salé,Morocco,TRUE,Taiwan,South Africa,0
 11836,2026-11-28,Uzbekistan,Papua New Guinea,3,0,FIFA World Cup qualification,Salé,Morocco,TRUE,Uzbekistan,Papua New Guinea,0
 11837,2026-11-28,Ghana,Ecuador,2,1,FIFA World Cup qualification,Salé,Morocco,TRUE,Ghana,Ecuador,0
+11912,2026-11-28,Canada,Panama,4,0,CONCACAF Championship,Mansfield,United States,TRUE,Canada,Panama,0
+11913,2026-11-28,Mexico,Haiti,4,2,CONCACAF Championship,Mansfield,United States,TRUE,Mexico,Haiti,0
 11838,2026-11-29,New Zealand,Philippines,3,0,Friendly,Porirua,New Zealand,FALSE,New Zealand,Philippines,0
 11839,2026-11-29,Japan,Brazil,2,2,Friendly,Hiroshima,Japan,FALSE,Japan,Brazil,0
 11840,2026-11-29,Indonesia,Bhutan,2,0,Friendly,Jakarta,Indonesia,FALSE,Indonesia,Bhutan,0
@@ -3573,11 +3577,15 @@ snapshot_row,date,home_team,away_team,home_score,away_score,tournament,city,coun
 11870,2026-12-01,Papua New Guinea,Taiwan,1,5,FIFA World Cup qualification,Salé,Morocco,TRUE,Papua New Guinea,Taiwan,0
 11871,2026-12-01,Uzbekistan,Ghana,0,3,FIFA World Cup qualification,Salé,Morocco,TRUE,Uzbekistan,Ghana,0
 11872,2026-12-01,South Africa,Ecuador,1,0,FIFA World Cup qualification,Salé,Morocco,TRUE,South Africa,Ecuador,0
+11914,2026-12-01,Canada,Mexico,1,0,CONCACAF Championship,Mansfield,United States,TRUE,Canada,Mexico,0
+11915,2026-12-01,USA,Jamaica,0,1,CONCACAF Championship,Mansfield,United States,FALSE,USA,Jamaica,0
 11873,2026-12-02,Indonesia,Bhutan,0,0,Friendly,Jakarta,Indonesia,FALSE,Indonesia,Bhutan,0
 11874,2026-12-02,Australia,Colombia,1,1,Friendly,Geelong,Australia,FALSE,Australia,Colombia,0
 11875,2026-12-02,Azerbaijan,Saudi Arabia,3,0,Friendly,Baku,Azerbaijan,FALSE,Azerbaijan,Saudi Arabia,0
 11876,2026-12-02,Montenegro,Moldova,5,0,Friendly,Podgorica,Montenegro,FALSE,Montenegro,Moldova,0
 11877,2026-12-02,Kosovo,Israel,2,1,Friendly,Burton-upon-Trent,England,TRUE,Kosovo,Israel,0
+11916,2026-12-02,El Salvador,Costa Rica,1,1,CONCACAF Championship,Mansfield,United States,TRUE,El Salvador,Costa Rica,0
+11917,2026-12-02,Panama,Haiti,0,6,CONCACAF Championship,Mansfield,United States,TRUE,Panama,Haiti,0
 11878,2026-12-04,New Zealand,Philippines,3,0,Friendly,Porirua,New Zealand,FALSE,New Zealand,Philippines,0
 11879,2026-12-04,Albania,Thailand,1,1,Friendly,Chongqing,China,TRUE,Albania,Thailand,0
 11880,2026-12-04,Myanmar,Hong Kong,3,0,Friendly,Yangon,Myanmar,FALSE,Myanmar,Hong Kong,0
@@ -3610,3 +3618,5 @@ snapshot_row,date,home_team,away_team,home_score,away_score,tournament,city,coun
 11907,2026-12-05,Taiwan,Ecuador,1,2,FIFA World Cup qualification,Salé,Morocco,TRUE,Taiwan,Ecuador,0
 11908,2026-12-05,Papua New Guinea,Ghana,0,7,FIFA World Cup qualification,Salé,Morocco,TRUE,Papua New Guinea,Ghana,0
 11909,2026-12-05,South Africa,Uzbekistan,3,0,FIFA World Cup qualification,Salé,Morocco,TRUE,South Africa,Uzbekistan,0
+11918,2026-12-05,USA,Mexico,3,1,CONCACAF Championship,Houston,United States,FALSE,USA,Mexico,0
+11919,2026-12-05,Jamaica,Canada,1,3,CONCACAF Championship,Houston,United States,TRUE,Jamaica,Canada,0

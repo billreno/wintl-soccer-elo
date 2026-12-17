@@ -39,7 +39,7 @@ HANDOFF.md          this file
 
 ## 4. Data sources and coverage
 
-The live site has **15,165 matches, 238 teams, 1956-09-23 to 2026-12-05**.
+The live site has **15,175 matches, 238 teams, 1956-09-23 to 2026-12-05**.
 
 | Source | Matches on the live site | Coverage |
 |---|---|---|
@@ -56,6 +56,14 @@ The live site has **15,165 matches, 238 teams, 1956-09-23 to 2026-12-05**.
   `tools/data/martj42_results_snapshot.csv`.
 - Before the score corrections the merged list had 15,175 rows (11,564 Bill + 3,611 martj42). The corrections
   removed 10 rows (1 wrong-opponent row and 9 duplicate martj42 copies), leaving 15,165.
+- **Manually added: 10 matches of the 2026 CONCACAF W Championship (2026-11-27 to 2026-12-05)**, approved by Bill,
+  as competition "CONCACAF Championship" (K = 50). They were not yet in martj42's results.csv. They were appended to
+  `martj42_results_snapshot.csv` (snapshot rows 11910-11919) and added in date order to `martj42_added_games.csv` and
+  `games_merged_before_corrections.csv`, so the merge check still passes. Venues (Wikipedia): Texas Health Mansfield Stadium,
+  Mansfield, Texas (quarter-finals, semi-finals, play-ins) and Shell Energy Stadium, Houston (third-place match and final).
+  USA's three matches are home games (USA listed first, not neutral, location USA); the other seven are neutral
+  (location "United States", as martj42 names the country). El Salvador 1-1 Costa Rica (play-in, El Salvador won 3-1 on
+  penalties) counts as a 1-1 draw. With these 10 games the site has 15,175 matches.
 - Team names follow Bill's conventions: Czechoslovakia and Czech Republic are shown as Czechia; West Germany as
   Germany; USSR as Russia; Yugoslavia and Serbia and Montenegro as Serbia; Great Britain as England. The full
   alias list is `tools/data/name_aliases.csv`.
