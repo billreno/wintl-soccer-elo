@@ -188,7 +188,6 @@
     <div style="max-width: 760px; margin: 10px auto 0;">
       <div class="tblwrap"><table id="rt-table"></table></div>
     </div>
-    <p class="note" id="rt-note"></p>
   </div>
 
   <!-- GAMES -->
@@ -507,7 +506,6 @@
     });
     html += '</tbody>';
     $('rt-table').innerHTML = html;
-    $('rt-note').textContent = 'Rankings on ' + fdate(t) + (RS.hoverT === null ? ' (end of the visible range)' : '') + '. 1 yr change = rating now minus rating 365 days earlier. Home advantage: +50 Elo for the team playing at home (none on neutral ground).';
   }
   function drawChips(list) {
     var html = '';
